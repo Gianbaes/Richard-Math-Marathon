@@ -28,6 +28,10 @@ class Game:
         self.livestime =  0
         self.lives_y = 0
 
+        self.starsfade = False 
+        self.starstime =  0
+        self.stars_y = 0
+
         self.running = True
         self.clicking = False
         self.loselives = False
@@ -243,6 +247,10 @@ class Game:
             if self.input == self.answerforquest and self.delayBetweenQuest == 0 :
                 self.delayBetweenQuest = pygame.time.get_ticks()
                 self.questionanswered += 1
+
+                self.starsfade = True
+                self.starstime =  1
+                self.stars_y = 0
                 
             elif self.input == None:
                 
@@ -456,29 +464,8 @@ class Game:
             self.display_surface.blit(self.midg, (0,0))
             self.display_surface.blit(self.foreg, (0,0))
 
-
+            #basic scores
             self.display_surface.blit(lives, ( 10,30))
-                
-
-            
-                
-            if self.livestime > 0 :
-
-                self.livestime -= dt
-
-                font = pygame.font.Font(None, 50)
-                lives = font.render("Lives: -1", True, "Red")
-                
-
-                lives.set_alpha(int(255 * (self.livestime)))
-
-                
-
-
-                self.display_surface.blit(lives, (10, self.lives_y) )
-
-                
-            
             self.display_surface.blit(timer, ( 300,30))
             self.display_surface.blit(highesttimer, ( 600,30))
             self.display_surface.blit(star, ( 1000,30))
@@ -486,6 +473,30 @@ class Game:
             
             self.display_surface.blit(self.player.image, self.player.rect)
             self.display_surface.blit(self.richard.image, self.richard.rect)
+
+            #fading text for lives    
+            if self.livestime > 0 :
+
+                self.livestime -= dt
+
+                font = pygame.font.Font(None, 50)
+                lives = font.render("Lives: -1", True, "Red")
+
+                lives.set_alpha(int(255 * (self.livestime)))
+
+                self.display_surface.blit(lives, (10, self.lives_y) )
+
+            #fading text for stars    
+            if self.starstime > 0 :
+
+                self.starstime -= dt
+
+                font = pygame.font.Font(None, 50)
+                stars = font.render("stars +1", True, "Yellow")
+
+                stars.set_alpha(int(255 * (self.starstime)))
+
+                self.display_surface.blit(stars, (1000, self.stars_y) )
 
             if not self.state_lost :
                 self.player.update(dt)
