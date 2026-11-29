@@ -24,11 +24,9 @@ class Game:
         self.questspeed = 5
 
 
-        self.questpos_x = 0
-        self.questpos_y = 0
-
         self.livesfade = False 
-        self.livestime =  1
+        self.livestime =  0
+        self.lives_y = 0
 
         self.running = True
         self.clicking = False
@@ -258,6 +256,10 @@ class Game:
 
                 self.loselives = True
 
+                self.livesfade = True 
+                self.livestime = 1
+                self.lives_y = 0
+
             
 
             if self.delayBetweenQuest != 0 : #delayy before nect question
@@ -449,29 +451,37 @@ class Game:
             font = pygame.font.Font(None, 50)
             lives = font.render(f"Lives: {int(self.lives)}", True, "Red")
 
+
             self.display_surface.blit(self.bg, (0,0))
             self.display_surface.blit(self.midg, (0,0))
             self.display_surface.blit(self.foreg, (0,0))
 
 
-            if self.loselives:
-                self.livesfade = True 
-                self.livestime = 1
+            self.display_surface.blit(lives, ( 10,30))
                 
 
-            if self.livesfade :
-                self.livestime += dt
+            
                 
-                if self.livestime >= 1 :
-                    self.livesfade = False 
-                    self.livestime = 0
+            if self.livestime > 0 :
 
-            lives.set_alpha(int(255 * self.livestime))
+                self.livestime -= dt
 
-            self.display_surface.blit(lives, ( 10,20))
-            self.display_surface.blit(timer, ( 300,20))
-            self.display_surface.blit(highesttimer, ( 600,20))
-            self.display_surface.blit(star, ( 1000,20))
+                font = pygame.font.Font(None, 50)
+                lives = font.render("Lives: -1", True, "Red")
+                
+
+                lives.set_alpha(int(255 * (self.livestime)))
+
+                
+
+
+                self.display_surface.blit(lives, (10, self.lives_y) )
+
+                
+            
+            self.display_surface.blit(timer, ( 300,30))
+            self.display_surface.blit(highesttimer, ( 600,30))
+            self.display_surface.blit(star, ( 1000,30))
 
             
             self.display_surface.blit(self.player.image, self.player.rect)
