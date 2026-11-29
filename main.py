@@ -2,7 +2,7 @@ from config import *
 from sprites import Player, Richard
 import json
 import random
-import time
+
 
 class Game:
     def __init__(self):
@@ -497,6 +497,7 @@ class Game:
                 stars.set_alpha(int(255 * (self.starstime)))
 
                 self.display_surface.blit(stars, (1000, self.stars_y) )
+
 
             if not self.state_lost :
                 self.player.update(dt)
