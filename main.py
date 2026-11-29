@@ -27,6 +27,8 @@ class Game:
         self.questpos_x = 0
         self.questpos_y = 0
 
+        self.livesfade = False 
+        self.livestime =  1
 
         self.running = True
         self.clicking = False
@@ -252,6 +254,7 @@ class Game:
                 
                 self.delayBetweenQuest = pygame.time.get_ticks()
                 self.lives -= 1
+         
 
                 self.loselives = True
 
@@ -449,6 +452,22 @@ class Game:
             self.display_surface.blit(self.bg, (0,0))
             self.display_surface.blit(self.midg, (0,0))
             self.display_surface.blit(self.foreg, (0,0))
+
+
+            if self.loselives:
+                self.livesfade = True 
+                self.livestime = 1
+                
+
+            if self.livesfade :
+                self.livestime += dt
+                
+                if self.livestime >= 1 :
+                    self.livesfade = False 
+                    self.livestime = 0
+
+            lives.set_alpha(int(255 * self.livestime))
+
             self.display_surface.blit(lives, ( 10,20))
             self.display_surface.blit(timer, ( 300,20))
             self.display_surface.blit(highesttimer, ( 600,20))
@@ -458,7 +477,7 @@ class Game:
             self.display_surface.blit(self.player.image, self.player.rect)
             self.display_surface.blit(self.richard.image, self.richard.rect)
 
-            if not self.state_lost:
+            if not self.state_lost :
                 self.player.update(dt)
                 self.buttons()
                 self.questmovement()
