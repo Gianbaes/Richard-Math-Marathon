@@ -364,6 +364,7 @@ class Game:
         
 
         if mouse_alligned_retry and clicking == True :
+                pygame.quit()
                 game = Game ()
                 game.run()             
             
@@ -419,6 +420,7 @@ class Game:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     self.running = False
+                    sys.exit(1)
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if event.button == 1:
                             self.clicking = True
@@ -428,6 +430,8 @@ class Game:
                 
 
             dt = self.clock.tick() / 1000
+
+            mouse_X, mouse_Y = pygame.mouse.get_pos()
 
             if not self.state_lost:
                 self.score += dt * 2
@@ -459,6 +463,11 @@ class Game:
             font = pygame.font.Font(None, 50)
             lives = font.render(f"Lives: {int(self.lives)}", True, "Red")
 
+            font = pygame.font.Font(None, 65)
+            book = font.render("Book(learn)", True, "Green")
+            book_rect = book.get_rect (
+                  center = (120,275))
+
 
             self.display_surface.blit(self.bg, (0,0))
             self.display_surface.blit(self.midg, (0,0))
@@ -466,6 +475,7 @@ class Game:
 
             #basic scores
             self.display_surface.blit(lives, ( 10,30))
+            self.display_surface.blit(book, book_rect)
             self.display_surface.blit(timer, ( 300,30))
             self.display_surface.blit(highesttimer, ( 600,30))
             self.display_surface.blit(star, ( 1000,30))
@@ -473,6 +483,15 @@ class Game:
             
             self.display_surface.blit(self.player.image, self.player.rect)
             self.display_surface.blit(self.richard.image, self.richard.rect)
+
+            mouse_alligned_book = book_rect.collidepoint((mouse_X, mouse_Y))
+
+            if mouse_alligned_book and self.clicking :
+                from book import Book
+                pygame.quit()
+                book = Book()
+                book.book()
+                
 
             #fading text for lives    
             if self.livestime > 0 :
