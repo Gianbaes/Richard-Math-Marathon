@@ -52,7 +52,6 @@ class Game:
 
         self.setup()
         
-
     def setup(self):
         self.difficultyProgression()        
 
@@ -372,8 +371,6 @@ class Game:
         pygame.display.update()
 
     def questmovement(self):
-        
-       
 
         target = pygame.math.Vector2(self.player.rect.center)
         questpos = pygame.math.Vector2(self.formula)
