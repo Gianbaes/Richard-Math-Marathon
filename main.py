@@ -32,9 +32,12 @@ class Game:
         self.starstime =  0
         self.stars_y = 0
 
+        self.starcollected = 0     
+
         self.running = True
         self.clicking = False
         self.loselives = False
+        self.pause = False
         self.losethegame = False
         self.state_lost = False
         self.gamerunning = True
@@ -154,9 +157,7 @@ class Game:
         random.shuffle(self.optionsforquest)
 
     def buttons (self):
-
-            
-                       
+        
             mouse_X, mouse_Y = pygame.mouse.get_pos()
 
 
@@ -341,6 +342,10 @@ class Game:
                     if event.button == 1:
                         clicking = True
 
+        self.losetransparent_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+        self.losetransparent_dark.fill ((40, 0, 0, 120))
+        self.display_surface.blit(self.losetransparent_dark, (0,0))
+
         LOSEdow = pygame.image.load(os.path.join(BASE_DIR,'data', 'images', 'LoseDOW.png')).convert_alpha()
         LOSEdow = pygame.transform.scale(LOSEdow, (1000, 500))
 
@@ -397,6 +402,47 @@ class Game:
         else:
                 pass
 
+    def pausemenu(self):
+        
+        clicking = False
+        returning = False 
+        for event in pygame.event.get():
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if event.button == 1:
+                    clicking = True
+            if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_SPACE :
+                            returning = True
+
+        self.pausebg_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+        self.pausebg_dark.fill ((0, 0, 0, 100))
+        self.display_surface.blit(self.pausebg_dark, (0,0))
+
+        menupause = pygame.Rect(0, 0, 400, 550)
+        menupause.center = (
+                WINDOW_WIDTH // 2,
+                WINDOW_HEIGHT // 2
+        )
+
+        pygame.draw.rect(self.display_surface,(0, 0, 15), menupause, border_radius = 20)
+
+        mouse_X, mouse_Y = pygame.mouse.get_pos()
+        
+
+        font = pygame.font.Font(None, 90)
+        resume_text = font.render(f"Resume", True, "white")
+        resume_rect = resume_text.get_rect(center =
+                                            (600,230)
+                                    )
+
+        self.display_surface.blit(resume_text, resume_rect)
+        
+
+        mouse_alligned_resume = resume_rect.collidepoint((mouse_X, mouse_Y))
+        
+        if mouse_alligned_resume and clicking == True or returning:
+            self.pause = False
+
     def difficultyProgression(self):
         if self.score >= 30:
             self.questspeed += 2
@@ -424,17 +470,20 @@ class Game:
                 if event.type == pygame.MOUSEBUTTONUP:
                     if event.button == 1:
                             self.clicking = False
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_SPACE :
+                            self.pause = True
                 
 
             dt = self.clock.tick() / 1000
 
             mouse_X, mouse_Y = pygame.mouse.get_pos()
 
-            if not self.state_lost:
+            if not self.state_lost and not self.pause:
                 self.score += dt * 2
 
             font = pygame.font.Font(None, 50)
-            timer = font.render(f"Score: {int(self.score)}", True, "Blue")
+            timer = font.render(f"Score: {int(self.questionanswered)}", True, "Blue")
 
             
                        
@@ -442,10 +491,10 @@ class Game:
             font = pygame.font.Font(None, 50)
             highesttimer = font.render(f"HighScore: {int(self.highscore)}", True, "Blue")
 
-            if self.highscore <= self.score :
-                self.highscore = self.score
+            if self.highscore <= self.questionanswered :
+                self.highscore = self.questionanswered
                 with open("score.json", "w") as highscore :
-                    json.dump({"HIGH_SCORE" : self.score}, highscore)
+                    json.dump({"HIGH_SCORE" : self.questionanswered}, highscore)
 
             if self.lives <= 0 :
                 self.losethegame = True
@@ -455,7 +504,7 @@ class Game:
                 
 
             font = pygame.font.Font(None, 50)
-            star = font.render(f"Star: {int(self.questionanswered)}", True, "Yellow")
+            star = font.render(f"Star: {int(self.starcollected)}", True, "Yellow")
 
             font = pygame.font.Font(None, 50)
             lives = font.render(f"Lives: {int(self.lives)}", True, "Red")
@@ -515,13 +564,16 @@ class Game:
                 self.display_surface.blit(stars, (1000, self.stars_y) )
 
 
-            if not self.state_lost :
+            if not self.state_lost and not self.pause :
                 self.player.update(dt)
                 self.buttons()
                 self.questmovement()
                 self.questionsfunc()
-            else:
+            elif self.state_lost:
                 self.lose()
+            elif self.pause:
+                self.pausemenu()
+                
 
             
             pygame.display.update()
