@@ -437,15 +437,57 @@ class Game:
         resume_rect = resume_text.get_rect(center =
                                             (600,230)
                                     )
+        font = pygame.font.Font(None, 100)
+        return_text = font.render(f"Return", True, "white")
+        return_rect = return_text.get_rect(center =
+                                            (600,430)
+                                    )
+
+        font = pygame.font.Font(None, 100)
+        reset_text = font.render(f"Reset", True, "white")
+        reset_rect = reset_text.get_rect(center =
+                                            (600,330)
+                                    )
+
+        font = pygame.font.Font(None, 100)
+        quit_text = font.render(f"Quit", True, "white")
+        quit_rect = quit_text.get_rect(center =
+                                            (600,530)
+                                    )
 
         self.display_surface.blit(resume_text, resume_rect)
+        self.display_surface.blit(return_text, return_rect)
+        self.display_surface.blit(reset_text, reset_rect)
+        self.display_surface.blit(quit_text, quit_rect)
+        
         
 
         mouse_alligned_resume = resume_rect.collidepoint((mouse_X, mouse_Y))
+        mouse_alligned_return = return_rect.collidepoint((mouse_X, mouse_Y))
+        mouse_alligned_reset = reset_rect.collidepoint((mouse_X, mouse_Y))
+        mouse_alligned_quit = quit_rect.collidepoint((mouse_X, mouse_Y))
+
         
         if mouse_alligned_resume and clicking == True or returning:
             self.pause = False
+        if mouse_alligned_reset and clicking == True :
+            pygame.quit()
+            game = Game ()
+            game.run() 
+            self.pause = False
+        if mouse_alligned_return and clicking == True  :
+            self.running = False
+            from main import Menu
+            menu = Menu()
+            menu.runmenu()  
 
+            pygame.quit()    
+        if mouse_alligned_quit and clicking == True :
+            
+            self.running = False
+            pygame.quit()
+            sys.exit(1)
+            
     def difficultyProgression(self):
         if self.score >= 30:
             self.questspeed += 2

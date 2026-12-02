@@ -107,8 +107,7 @@ class Menu :
             self.running = False
             pygame.quit()
             sys.exit(1)
-            
-       
+                
     def runmenu(self):
 
         self.clicking = False
