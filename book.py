@@ -179,7 +179,7 @@ class Book():
             
 
             if mouse_alligned_BACKbutton and clicking :
-                from main import Game
+                from game import Game
                 pygame.quit
                 game = Game ()
                 game.run() 
