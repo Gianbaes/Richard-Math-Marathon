@@ -62,10 +62,13 @@ class Game:
         self.bg = pygame.transform.scale(self.bg,(WINDOW_WIDTH, WINDOW_HEIGHT))
 
         self.midg = pygame.image.load(os.path.join(BASE_DIR, 'data', 'images', 'Midground.png')).convert_alpha()
-        self.midg = pygame.transform.scale(self.midg,(WINDOW_WIDTH, WINDOW_HEIGHT - 100))
+        self.midg = pygame.transform.scale(self.midg,(WINDOW_WIDTH, WINDOW_HEIGHT - 300))
 
         self.foreg = pygame.image.load(os.path.join(BASE_DIR, 'data', 'images', 'Foreground.png')).convert_alpha()
         self.foreg = pygame.transform.scale(self.foreg,(WINDOW_WIDTH, WINDOW_HEIGHT))
+
+        self.ui = pygame.image.load(os.path.join(BASE_DIR, 'data', 'images', 'UI.png')).convert_alpha()
+        self.ui = pygame.transform.scale(self.ui,(WINDOW_WIDTH, (WINDOW_HEIGHT - 200)))
 
         self.buttonslist = [
             pygame.image.load(os.path.join(BASE_DIR, 'data', 'buttons', 'Normal.png')).convert_alpha(),
@@ -483,13 +486,13 @@ class Game:
                 self.score += dt * 2
 
             font = pygame.font.Font(None, 50)
-            timer = font.render(f"Score: {int(self.questionanswered)}", True, "Blue")
+            timer = font.render(f"Score: {int(self.questionanswered)}", True, "white")
 
             
                        
 
-            font = pygame.font.Font(None, 50)
-            highesttimer = font.render(f"HighScore: {int(self.highscore)}", True, "Blue")
+            font = pygame.font.Font(None, 38)
+            highesttimer = font.render(f"HighScore: {int(self.highscore)}", True, "white")
 
             if self.highscore <= self.questionanswered :
                 self.highscore = self.questionanswered
@@ -509,22 +512,25 @@ class Game:
             font = pygame.font.Font(None, 50)
             lives = font.render(f"Lives: {int(self.lives)}", True, "Red")
 
-            font = pygame.font.Font(None, 65)
-            book = font.render("Book(learn)", True, "Green")
+            font = pygame.font.Font(None, 55)
+            book = font.render("Book", True, "Green")
             book_rect = book.get_rect (
-                  center = (120,275))
+                  center = (60,90))
+
+            book_rect = book_rect.inflate(40,80)
 
 
             self.display_surface.blit(self.bg, (0,0))
-            self.display_surface.blit(self.midg, (0,0))
+            self.display_surface.blit(self.midg, (0,100))
             self.display_surface.blit(self.foreg, (0,0))
+            self.display_surface.blit(self.ui, (0,0))
 
             #basic scores
-            self.display_surface.blit(lives, ( 10,30))
-            self.display_surface.blit(book, book_rect)
-            self.display_surface.blit(timer, ( 300,30))
-            self.display_surface.blit(highesttimer, ( 600,30))
-            self.display_surface.blit(star, ( 1000,30))
+            self.display_surface.blit(lives, ( 270,30))
+            self.display_surface.blit(book, (15,100))
+            self.display_surface.blit(timer, ( 550,30))
+            self.display_surface.blit(highesttimer, ( 800,30))
+            self.display_surface.blit(star, ( 1105,30))
 
             
             self.display_surface.blit(self.player.image, self.player.rect)
