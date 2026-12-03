@@ -410,7 +410,7 @@ class Game:
         
         if self.countdowntimer != 0 : 
                 self.elapsed = pygame.time.get_ticks() - self.countdowntimer 
-                print(self.elapsed)
+                
 
         if self.elapsed < 2000 :
             self.display_surface.blit(threebg, (0,0))
@@ -456,6 +456,13 @@ class Game:
                 pass
 
     def pausemenu(self):
+
+        self.colorbutton = "white"
+        
+        self.colorbutton_resume = self.colorbutton
+        self.colorbutton_reset = self.colorbutton
+        self.colorbutton_return = self.colorbutton
+        self.colorbutton_quit = self.colorbutton
         
         clicking = False
         returning = False 
@@ -483,56 +490,80 @@ class Game:
         
 
         font = pygame.font.Font(None, 90)
-        resume_text = font.render(f"Resume", True, "white")
+        resume_text = font.render(f"Resume", True, self.colorbutton_resume)
         resume_rect = resume_text.get_rect(center =
                                             (600,230)
                                     )
         font = pygame.font.Font(None, 100)
-        return_text = font.render(f"Return", True, "white")
+        return_text = font.render(f"Return", True, self.colorbutton_return)
         return_rect = return_text.get_rect(center =
                                             (600,430)
                                     )
 
         font = pygame.font.Font(None, 100)
-        reset_text = font.render(f"Reset", True, "white")
+        reset_text = font.render(f"Reset", True, self.colorbutton_reset)
         reset_rect = reset_text.get_rect(center =
                                             (600,330)
                                     )
 
         font = pygame.font.Font(None, 100)
-        quit_text = font.render(f"Quit", True, "white")
+        quit_text = font.render(f"Quit", True, self.colorbutton_quit)
         quit_rect = quit_text.get_rect(center =
                                             (600,530)
                                     )
+
+        
+        self.mouse_alligned_resume = resume_rect.collidepoint((mouse_X, mouse_Y))
+        self.mouse_alligned_return = return_rect.collidepoint((mouse_X, mouse_Y))
+        self.mouse_alligned_reset = reset_rect.collidepoint((mouse_X, mouse_Y))
+        self.mouse_alligned_quit = quit_rect.collidepoint((mouse_X, mouse_Y))
+
+        if self.mouse_alligned_resume:
+            self.colorbutton_resume = "yellow"
+        else:
+            self.colorbutton_resume = self.colorbutton 
+
+        if self.mouse_alligned_return :
+            self.colorbutton_return = "yellow"
+        else:
+            self.colorbutton_return = self.colorbutton
+
+        if self.mouse_alligned_reset :
+            self.colorbutton_reset = "yellow"
+        else:
+            self.colorbutton_reset = self.colorbutton
+
+        if self.mouse_alligned_quit :
+            self.colorbutton_quit = "yellow"
+        else:
+            self.colorbutton_quit = self.colorbutton 
+
+        resume_text = font.render(f"Resume", True, self.colorbutton_resume)
+        return_text = font.render(f"Return", True, self.colorbutton_return)
+        reset_text = font.render(f"Reset", True, self.colorbutton_reset)
+        quit_text = font.render(f"Quit", True, self.colorbutton_quit)
 
         self.display_surface.blit(resume_text, resume_rect)
         self.display_surface.blit(return_text, return_rect)
         self.display_surface.blit(reset_text, reset_rect)
         self.display_surface.blit(quit_text, quit_rect)
-        
-        
-
-        mouse_alligned_resume = resume_rect.collidepoint((mouse_X, mouse_Y))
-        mouse_alligned_return = return_rect.collidepoint((mouse_X, mouse_Y))
-        mouse_alligned_reset = reset_rect.collidepoint((mouse_X, mouse_Y))
-        mouse_alligned_quit = quit_rect.collidepoint((mouse_X, mouse_Y))
 
         
-        if mouse_alligned_resume and clicking == True or returning:
+        if self.mouse_alligned_resume and clicking == True or returning:
             self.pause = False
-        if mouse_alligned_reset and clicking == True :
+        if self.mouse_alligned_reset and clicking == True :
             pygame.quit()
             game = Game ()
             game.run() 
             self.pause = False
-        if mouse_alligned_return and clicking == True  :
+        if self.mouse_alligned_return and clicking == True  :
             self.running = False
             from main import Menu
             menu = Menu()
             menu.runmenu()  
 
             pygame.quit()    
-        if mouse_alligned_quit and clicking == True :
+        if self.mouse_alligned_quit and clicking == True :
             
             self.running = False
             pygame.quit()

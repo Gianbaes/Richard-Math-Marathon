@@ -123,8 +123,6 @@ class Book():
         self.display_surface.blit (Modeexamp_text, Modeexamp_rect)
 
     def book(self):
-        
-
 
         running = True
 
