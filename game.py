@@ -392,29 +392,41 @@ class Game:
         font = pygame.font.Font(None, 900)
         one = font.render("1", True, "Red")
 
-        font = pygame.font.Font(None, 900)
+        font = pygame.font.Font(None, 700)
         go = font.render("GOOO !", True, "Green")
 
-        
-                    
+        threebg = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+        threebg.fill ((0, 0, 100, 100))
+
+        twobg = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+        twobg.fill ((255, 255, 0, 100))
+
+        onebg = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+        onebg.fill ((100, 0, 0, 100))
+
+        gobg = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+        gobg.fill ((0, 100, 0, 100))
+               
         
         if self.countdowntimer != 0 : 
                 self.elapsed = pygame.time.get_ticks() - self.countdowntimer 
                 print(self.elapsed)
 
         if self.elapsed < 2000 :
-            self.display_surface.blit(three, (WINDOW_WIDTH // 2 - 200, WINDOW_HEIGHT // 2 - 200))
+            self.display_surface.blit(threebg, (0,0))
+            self.display_surface.blit(three, (WINDOW_WIDTH // 2 - 200, WINDOW_HEIGHT // 2 - 300))
+            
         elif self.elapsed < 3000 :
-            self.display_surface.blit(two, (WINDOW_WIDTH // 2 - 200, WINDOW_HEIGHT // 2  - 200 ))
+            self.display_surface.blit(two, (WINDOW_WIDTH // 2 - 200, WINDOW_HEIGHT // 2  - 300 ))
+            self.display_surface.blit(twobg, (0,0))
         elif self.elapsed < 4000 :
-            self.display_surface.blit(one, (WINDOW_WIDTH // 2 - 200 , WINDOW_HEIGHT // 2  - 200 ))
+            self.display_surface.blit(one, (WINDOW_WIDTH // 2 - 200 , WINDOW_HEIGHT // 2  - 300 ))
+            self.display_surface.blit(onebg, (0,0))
         elif self.elapsed < 5000 :
-            self.display_surface.blit(go, (WINDOW_WIDTH // 2 - 400,  WINDOW_HEIGHT // 2  - 200))
+            self.display_surface.blit(go, (WINDOW_WIDTH // 2 - 600,  WINDOW_HEIGHT // 2  - 300))
+            self.display_surface.blit(gobg, (0,0))
+        elif self.elapsed < 5100 :
             self.start = True
-
-        
-
-
 
     def questmovement(self):
 
@@ -539,7 +551,6 @@ class Game:
         print(self.questspeed)
 
     def run (self):
-
 
         self.clicking = False
         while self.running:
