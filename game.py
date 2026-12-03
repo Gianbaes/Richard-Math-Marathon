@@ -251,6 +251,7 @@ class Game:
                 self.delayBetweenQuest = pygame.time.get_ticks()
                 self.questionanswered += 1
 
+                #temporary
                 self.starsfade = True
                 self.starstime =  1
                 self.stars_y = 0
