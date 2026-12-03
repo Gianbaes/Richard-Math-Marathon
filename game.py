@@ -41,8 +41,10 @@ class Game:
         self.losethegame = False
         self.state_lost = False
         self.gamerunning = True
-        
+        self.start = False
 
+        self.countdowntimer = pygame.time.get_ticks()
+        self.elapsed = 0
         
 
         self.player = Player((WINDOW_WIDTH//2 - 500, WINDOW_HEIGHT//2 + 100), [])
@@ -54,6 +56,7 @@ class Game:
                     self.highscore = json.load(highscore)["HIGH_SCORE"]
 
         self.setup()
+        
         
     def setup(self):
         self.difficultyProgression()        
@@ -379,6 +382,40 @@ class Game:
 
         pygame.display.update()
 
+    def countdown(self):
+        font = pygame.font.Font(None, 900)
+        three = font.render("3", True, "Blue")
+
+        font = pygame.font.Font(None, 900)
+        two = font.render("2", True, "Yellow")
+
+        font = pygame.font.Font(None, 900)
+        one = font.render("1", True, "Red")
+
+        font = pygame.font.Font(None, 900)
+        go = font.render("GOOO !", True, "Green")
+
+        
+                    
+        
+        if self.countdowntimer != 0 : 
+                self.elapsed = pygame.time.get_ticks() - self.countdowntimer 
+                print(self.elapsed)
+
+        if self.elapsed < 2000 :
+            self.display_surface.blit(three, (WINDOW_WIDTH // 2 - 200, WINDOW_HEIGHT // 2 - 200))
+        elif self.elapsed < 3000 :
+            self.display_surface.blit(two, (WINDOW_WIDTH // 2 - 200, WINDOW_HEIGHT // 2  - 200 ))
+        elif self.elapsed < 4000 :
+            self.display_surface.blit(one, (WINDOW_WIDTH // 2 - 200 , WINDOW_HEIGHT // 2  - 200 ))
+        elif self.elapsed < 5000 :
+            self.display_surface.blit(go, (WINDOW_WIDTH // 2 - 400,  WINDOW_HEIGHT // 2  - 200))
+            self.start = True
+
+        
+
+
+
     def questmovement(self):
 
         target = pygame.math.Vector2(self.player.rect.center)
@@ -612,12 +649,18 @@ class Game:
 
                 self.display_surface.blit(stars, (1105, self.stars_y) )
 
+            self.countdown()
 
-            if not self.state_lost and not self.pause :
+
+            
+
+
+            if not self.state_lost and not self.pause and self.start:
                 self.player.update(dt)
                 self.buttons()
                 self.questmovement()
                 self.questionsfunc()
+                
             elif self.state_lost:
                 self.lose()
             elif self.pause:
