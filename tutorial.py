@@ -16,7 +16,25 @@ class Tutorial():
         self.img = pygame.image.load(os.path.join(BASE_DIR, 'data', 'images', 'preview.png')).convert_alpha()
         self.img = pygame.transform.scale(self.img, (WINDOW_WIDTH - 700, WINDOW_HEIGHT - 325))
 
-        
+    def text(self):
+        font = pygame.font.Font(None, 45)
+
+        line_space = [65, 65, 65, 75, 65, 75, 75, 75, 65]
+
+        text_text = "--In this game you need _-_to correctly answer_-_ " \
+        "a question by using the 3 buttons_-_" \
+        "--you get 3 tries, 3 hearts to survive_-_ and collect items to restore_-_" \
+        "--collect stars _-_" \
+        "--master statistic and math with a fun game_-_" \
+        "--use book to learn formulas"
+
+        for i, textlines in enumerate(text_text.split("_-_")):
+
+            text = font.render(textlines, True, "White")
+            rect = text.get_rect(
+                topleft = (750, 125 + line_space[i] * i ))
+
+            self.display_surface.blit(text, rect)
 
 
     def run(self):
@@ -53,11 +71,14 @@ class Tutorial():
             self.display_surface.blit (Title_text, Title_rect)
             self.display_surface.blit (self.img, (100, 100))
 
+            self.text()
+
+
             if mouse_alligned_BACKbutton and clicking :
-                from game import Game
+                from main import Menu
                 pygame.quit
-                game = Game ()
-                game.run() 
+                menu = Menu()
+                menu.runmenu() 
             else:
                 pass  
 
