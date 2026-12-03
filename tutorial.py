@@ -86,8 +86,6 @@ class Tutorial():
 
 tut = Tutorial()
 tut.run()
-    
-
 pygame.quit()
             
 

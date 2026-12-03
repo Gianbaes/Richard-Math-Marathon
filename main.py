@@ -101,7 +101,10 @@ class Menu :
             book.book()
             
         elif self.mouse_alligned_tutorial and self.clicking == True:
-            pass
+            from tutorial import Tutorial
+            tut = Tutorial()
+            tut.run()
+            pygame.quit()
 
         elif self.mouse_alligned_quit and self.clicking == True:
             self.running = False
