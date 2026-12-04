@@ -46,10 +46,11 @@ class Game:
         self.state_lost = False
         self.gamerunning = True
         self.start = False
+        self.hitbyobstacle = False
 
-        self.obstacle_x = 1100
-        self.obstacle_y =  400
-        self.obstaclespeed = 3
+        self.obstacle_pos = (1100, 400)
+       
+        self.obstaclespeed = 5
 
         self.countdowntimer = pygame.time.get_ticks()
         self.elapsed = 0
@@ -64,6 +65,8 @@ class Game:
                     self.highscore = json.load(highscore)["HIGH_SCORE"]
 
         self.setup()
+        self.obstacle_setup()
+        
                
     def setup(self):
         self.difficultyProgression()        
@@ -169,7 +172,7 @@ class Game:
 
         random.shuffle(self.optionsforquest) #random coices
 
-
+    def obstacle_setup(self):
         self.obstacle = {
             "car_g" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'obstacle', 'green_car.png')).convert_alpha(), (200, 100)),
             "car_b" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'obstacle', 'blue_car.png')).convert_alpha(), (200, 100)),
@@ -613,12 +616,12 @@ class Game:
         
         image = self.obstacle[self.theobstacle]
 
-        self.display_surface.blit(image, (self.obstacle_x , self.obstacle_y))
+        self.display_surface.blit(image, (self.obstacle_pos))
 
     def obstaclemovement(self):
         target = pygame.math.Vector2(self.player.rect.center)
-        obstaclepos = pygame.math.Vector2(self.obstacle_x , self.obstacle_y)
-        newquestpos = pygame.math.Vector2(self.obstacle_x , self.obstacle_y)
+        obstaclepos = pygame.math.Vector2(self.obstacle_pos)
+        newquestpos = pygame.math.Vector2(self.obstacle_pos)
         min_d = 25
         
 
@@ -626,25 +629,33 @@ class Game:
 
         
 
-        if not self.state_lost and not self.input == self.answerforquest and self.input != self.answerforquest and self.input == None  and not self.delayBetweenobstacle != 0: 
+        #if not self.state_lost and not self.input == self.answerforquest and self.input != self.answerforquest and self.input == None  and not self.delayBetweenobstacle != 0: 
 
-            if distance > min_d :
+        if distance > min_d :
                     direction = (target - obstaclepos)/ distance 
 
                     newobstaclepos = obstaclepos + direction * self.obstaclespeed
 
-                    self.formula = newobstaclepos 
+                    self.obstacle_pos = newobstaclepos 
         if distance <= min_d :
-            self.loselives = True
+            self.hitbyobstacle = True
             self.delayBetweenQuest = pygame.time.get_ticks()
-            self.nextobstacle
+            
 
 
         else:
                 pass
 
-    def obstacle(self):
-        pass
+    def nextobstacle(self):
+        self.obstaclesetup()
+        
+
+        self.buttonpressed = 0
+        self.input = None
+        
+        self.loselives = False
+    
+        self.loadingobstacle()
 
     def difficultyProgression(self):
         if self.score >= 30:
