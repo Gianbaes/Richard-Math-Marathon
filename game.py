@@ -60,8 +60,7 @@ class Game:
                     self.highscore = json.load(highscore)["HIGH_SCORE"]
 
         self.setup()
-        
-        
+               
     def setup(self):
         self.difficultyProgression()        
 
@@ -157,14 +156,23 @@ class Game:
                     list(self.questions_formulas.keys()) +
                     list(self.questions_examples.keys())
         
-        )
+        )   #puck a question from the type of question
 
-        self.thequestion = random.choice(self.questions)
+        self.thequestion = random.choice(self.questions) #pick what type ofquestion
 
         self.optionsforquest = self.options[self.thequestion]
         self.answerforquest = self.answers[self.thequestion]
 
-        random.shuffle(self.optionsforquest)
+        random.shuffle(self.optionsforquest) #random coices
+
+
+        self.obstacle = {
+            "car_g" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'obstacle', 'green_car.png')).convert_alpha(), (200, 100)),
+            "car_b" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'obstacle', 'blue_car.png')).convert_alpha(), (200, 100)),
+            "cone"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'obstacle', 'cone.png')).convert_alpha(),  (50, 100))
+        }
+
+        self.theobstacle = random.choice(list(self.obstacle.keys())) #random obsta
 
     def buttons (self):
         
@@ -596,7 +604,17 @@ class Game:
             self.running = False
             pygame.quit()
             sys.exit(1)
-            
+
+    def loadingobstacle(self):
+        
+        image = self.obstacle[self.theobstacle]
+
+        self.display_surface.blit(image, (700, 400))
+
+    def obstaclemovement(self):
+        pass
+
+
     def difficultyProgression(self):
         if self.score >= 30:
             self.questspeed += 2
@@ -734,6 +752,7 @@ class Game:
                 self.buttons()
                 self.questmovement()
                 self.questionsfunc()
+                self.loadingobstacle()
                 
                 
             elif self.state_lost:
