@@ -22,8 +22,14 @@ class Player(pygame.sprite.Sprite):
         self.image = pygame.transform.scale(self.image, (100,100))
         self.rect = self.image.get_frect(center = pos)
 
+        self.gravity = 2
+        self.jumpheight = -25
+        self.jumpspeed = 150
+        self.ground = self.rect.bottom
         
-
+    def jumping(self):
+        if self.rect.bottom == self.ground :
+            self.jumpspeed = self.jumpheight
 
     def animation(self, dt):
             
@@ -44,6 +50,13 @@ class Player(pygame.sprite.Sprite):
 
                          
     def update(self, dt):
+        self.jumpspeed += self.gravity
+        self.rect.y += self.jumpspeed
+
+        if self.rect.bottom >= self.ground :
+              self.rect.bottom = self.ground
+              self.jumpspeed = 0
+
         
         self.animation(dt)
 

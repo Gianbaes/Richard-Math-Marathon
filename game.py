@@ -38,6 +38,8 @@ class Game:
 
         self.running = True
         self.clicking = False
+
+      
         self.loselives = False
         self.pause = False
         self.losethegame = False
@@ -265,21 +267,23 @@ class Game:
             elif self.input == None:
                 
                 pass
+
             
-            if self.input != self.answerforquest and self.input is not None and not self.loselives  :
+            
+            if ((self.input != self.answerforquest and self.input is not None) or self.loselives) and not self.incorrect  :
                 
                 self.delayBetweenQuest = pygame.time.get_ticks()
                 self.incorrect = True
                 self.lives -= 1
          
-
-                self.loselives = True
+                
+                self.loselives = False
 
                 self.livesfade = True 
                 self.livestime = 1
                 self.lives_y = 0
 
-            
+          
 
             if self.delayBetweenQuest != 0 : #delayy before nect question
                     elapsed = pygame.time.get_ticks() - self.delayBetweenQuest 
@@ -338,9 +342,11 @@ class Game:
 
         self.correct = False
         self.incorrect = False
+
          
         self.buttonpressed = 0
         self.input = None
+        
         self.loselives = False
     
         self.questionsfunc()
@@ -467,10 +473,13 @@ class Game:
                     newquestpos = questpos + direction * self.questspeed
 
                     self.formula = newquestpos 
-        if distance <= min_d :
-                self.lives -= 1
-                self.nextquest()
-            
+        if distance <= min_d and not self.incorrect :
+               
+               
+               self.loselives = True
+               self.delayBetweenQuest = pygame.time.get_ticks()
+
+   
         else:
                 pass
 
@@ -490,7 +499,7 @@ class Game:
                 if event.button == 1:
                     clicking = True
             if event.type == pygame.KEYDOWN:
-                    if event.key == pygame.K_SPACE :
+                    if event.key == pygame.K_ESCAPE :
                             returning = True
 
         self.pausebg_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
@@ -615,8 +624,11 @@ class Game:
                     if event.button == 1:
                             self.clicking = False
                 if event.type == pygame.KEYDOWN:
-                    if event.key == pygame.K_SPACE :
+                    if event.key == pygame.K_ESCAPE :
                             self.pause = True
+               
+                    if event.key == pygame.K_SPACE :
+                        self.player.jumping()
                 
 
             dt = self.clock.tick() / 1000
