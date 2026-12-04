@@ -47,6 +47,10 @@ class Game:
         self.gamerunning = True
         self.start = False
 
+        self.obstacle_x = 1100
+        self.obstacle_y =  400
+        self.obstaclespeed = 3
+
         self.countdowntimer = pygame.time.get_ticks()
         self.elapsed = 0
         
@@ -609,11 +613,38 @@ class Game:
         
         image = self.obstacle[self.theobstacle]
 
-        self.display_surface.blit(image, (700, 400))
+        self.display_surface.blit(image, (self.obstacle_x , self.obstacle_y))
 
     def obstaclemovement(self):
-        pass
+        target = pygame.math.Vector2(self.player.rect.center)
+        obstaclepos = pygame.math.Vector2(self.obstacle_x , self.obstacle_y)
+        newquestpos = pygame.math.Vector2(self.obstacle_x , self.obstacle_y)
+        min_d = 25
+        
 
+        distance = obstaclepos.distance_to(target)
+
+        
+
+        if not self.state_lost and not self.input == self.answerforquest and self.input != self.answerforquest and self.input == None  and not self.delayBetweenobstacle != 0: 
+
+            if distance > min_d :
+                    direction = (target - obstaclepos)/ distance 
+
+                    newobstaclepos = obstaclepos + direction * self.obstaclespeed
+
+                    self.formula = newobstaclepos 
+        if distance <= min_d :
+            self.loselives = True
+            self.delayBetweenQuest = pygame.time.get_ticks()
+            self.nextobstacle
+
+
+        else:
+                pass
+
+    def obstacle(self):
+        pass
 
     def difficultyProgression(self):
         if self.score >= 30:
@@ -752,6 +783,7 @@ class Game:
                 self.buttons()
                 self.questmovement()
                 self.questionsfunc()
+                self.obstaclemovement()
                 self.loadingobstacle()
                 
                 
