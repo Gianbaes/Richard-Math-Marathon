@@ -36,7 +36,6 @@ class Tutorial():
 
             self.display_surface.blit(text, rect)
 
-
     def run(self):
         running = True
         

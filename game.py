@@ -18,6 +18,8 @@ class Game:
         
         self.input = None
         self.questionanswered = 0
+        self.correct = False
+        self.incorrect = False
         self.delayBetweenQuest = 0
         self.buttonpressed = 0
         self.lives = 3
@@ -253,6 +255,7 @@ class Game:
             if self.input == self.answerforquest and self.delayBetweenQuest == 0 :
                 self.delayBetweenQuest = pygame.time.get_ticks()
                 self.questionanswered += 1
+                self.correct = True
 
                 #temporary
                 self.starsfade = True
@@ -266,6 +269,7 @@ class Game:
             if self.input != self.answerforquest and self.input is not None and not self.loselives  :
                 
                 self.delayBetweenQuest = pygame.time.get_ticks()
+                self.incorrect = True
                 self.lives -= 1
          
 
@@ -331,7 +335,10 @@ class Game:
     def nextquest(self):
         self.setup()
         self.formula = (self.richard.rect.x, self.richard.rect.y)
-        
+
+        self.correct = False
+        self.incorrect = False
+         
         self.buttonpressed = 0
         self.input = None
         self.loselives = False
@@ -428,6 +435,18 @@ class Game:
         elif self.elapsed < 5100 :
             self.start = True
 
+    def answerseffect(self):
+
+
+        if self.correct :
+            self.correctbg = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+            self.correctbg.fill ((0, 100, 0, 70))
+            self.display_surface.blit(self.correctbg, (0,10))
+        if self.incorrect :
+            self.incorrectbg = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+            self.incorrectbg.fill ((100, 0, 0, 70))
+            self.display_surface.blit(self.incorrectbg, (0,10))
+            
     def questmovement(self):
 
         target = pygame.math.Vector2(self.player.rect.center)
@@ -645,6 +664,7 @@ class Game:
             self.display_surface.blit(self.bg, (0,0))
             self.display_surface.blit(self.midg, (0,100))
             self.display_surface.blit(self.foreg, (0,0))
+            self.answerseffect()
             self.display_surface.blit(self.ui, (0,0))
 
             #basic scores
@@ -702,6 +722,7 @@ class Game:
                 self.buttons()
                 self.questmovement()
                 self.questionsfunc()
+                
                 
             elif self.state_lost:
                 self.lose()
