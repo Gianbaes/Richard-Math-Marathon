@@ -46,11 +46,12 @@ class Game:
         self.state_lost = False
         self.gamerunning = True
         self.start = False
-        self.hitbyobstacle = False
+        
 
         self.obstacle_pos = (1100, 400)
+        self.obstacle_ENDpos = (-200, 400)
        
-        self.obstaclespeed = 5
+        self.obstaclespeed = 15
 
         self.countdowntimer = pygame.time.get_ticks()
         self.elapsed = 0
@@ -619,43 +620,40 @@ class Game:
         self.display_surface.blit(image, (self.obstacle_pos))
 
     def obstaclemovement(self):
-        target = pygame.math.Vector2(self.player.rect.center)
+        target = pygame.math.Vector2(self.obstacle_ENDpos)
         obstaclepos = pygame.math.Vector2(self.obstacle_pos)
         newquestpos = pygame.math.Vector2(self.obstacle_pos)
-        min_d = 25
+        min_d = 5
         
 
         distance = obstaclepos.distance_to(target)
 
         
 
-        #if not self.state_lost and not self.input == self.answerforquest and self.input != self.answerforquest and self.input == None  and not self.delayBetweenobstacle != 0: 
+        if not self.state_lost and not self.pause: 
 
-        if distance > min_d :
-                    direction = (target - obstaclepos)/ distance 
+            if distance > min_d :
+                        direction = (target - obstaclepos)/ distance 
 
-                    newobstaclepos = obstaclepos + direction * self.obstaclespeed
+                        newobstaclepos = obstaclepos + direction * self.obstaclespeed
 
-                    self.obstacle_pos = newobstaclepos 
+                        self.obstacle_pos = newobstaclepos 
         if distance <= min_d :
-            self.hitbyobstacle = True
-            self.delayBetweenQuest = pygame.time.get_ticks()
-            
-
+            self.nextobstacle()
+           
 
         else:
                 pass
 
     def nextobstacle(self):
-        self.obstaclesetup()
+    
+        self.obstacle_pos = (1100, 400)
+        self.obstacle_ENDpos = (-200, 400)
         
-
-        self.buttonpressed = 0
-        self.input = None
-        
-        self.loselives = False
+        self.obstaclespeed = 10
     
         self.loadingobstacle()
+        
 
     def difficultyProgression(self):
         if self.score >= 30:
