@@ -50,7 +50,7 @@ class Player(pygame.sprite.Sprite):
 
                          
     def update(self, dt):
-        self.jumpspeed += self.gravity
+        self.jumpspeed += self.gravity 
         self.rect.y += self.jumpspeed
 
         if self.rect.bottom >= self.ground :

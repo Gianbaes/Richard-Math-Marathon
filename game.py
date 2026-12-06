@@ -21,6 +21,7 @@ class Game:
         self.correct = False
         self.incorrect = False
         self.delayBetweenQuest = 0
+        self.delayBetweenobj = 0
         self.buttonpressed = 0
         self.lives = 3
         self.questspeed = 5
@@ -49,6 +50,7 @@ class Game:
         
 
         self.obstacle_pos = (1100, 400)
+        
         self.obstacle_ENDpos = (-200, 400)
        
         self.obstaclespeed = 15
@@ -175,12 +177,17 @@ class Game:
 
     def obstacle_setup(self):
         self.obstacle = {
-            "car_g" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'obstacle', 'green_car.png')).convert_alpha(), (200, 100)),
-            "car_b" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'obstacle', 'blue_car.png')).convert_alpha(), (200, 100)),
+            "car_g" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'obstacle', 'green_car.png')).convert_alpha(), (175, 100)),
+            "car_b" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'obstacle', 'blue_car.png')).convert_alpha(), (175, 100)),
             "cone"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'obstacle', 'cone.png')).convert_alpha(),  (50, 100))
         }
 
         self.theobstacle = random.choice(list(self.obstacle.keys())) #random obsta
+
+        self.obstaclerect = self.obstacle[self.theobstacle].get_rect()
+        self.obstaclerect.topleft = (self.obstacle_pos[0] + 10, self.obstacle_pos[1] + 30)
+
+        self.obstaclerect.inflate_ip(-40, -50)
 
     def buttons (self):
         
@@ -621,14 +628,16 @@ class Game:
 
     def obstaclemovement(self):
         target = pygame.math.Vector2(self.obstacle_ENDpos)
+        playerpos= pygame.math.Vector2(self.player.rect.center)
         obstaclepos = pygame.math.Vector2(self.obstacle_pos)
         newquestpos = pygame.math.Vector2(self.obstacle_pos)
         min_d = 5
         
 
         distance = obstaclepos.distance_to(target)
-
+        distancep = obstaclepos.distance_to(playerpos)
         
+        pygame.draw.rect(self.display_surface, (255,0,0), self.obstaclerect, 2) 
 
         if not self.state_lost and not self.pause: 
 
@@ -638,22 +647,54 @@ class Game:
                         newobstaclepos = obstaclepos + direction * self.obstaclespeed
 
                         self.obstacle_pos = newobstaclepos 
-        if distance <= min_d :
-            self.nextobstacle()
-           
+
+                        self.obstaclerect.topleft = (self.obstacle_pos[0] + 10, self.obstacle_pos[1] + 30)
+
+        if distance <= min_d :              
+            self.nextobstacle()           
+        if self.obstaclerect.colliderect(self.player.rect) :
+            self.delayBetweenobj = pygame.time.get_ticks()
+            self.incorrect = True
+            
+        
+            self.loselives = False
+
+            self.livesfade = True 
+            self.livestime = 1
+            self.lives_y = 0
+
+        if self.delayBetweenobj != 0 : #delayy before nect question
+            elapsed = pygame.time.get_ticks() - self.delayBetweenobj 
+
+            if elapsed >= 1000 :
+                self.lives -= 1
+                self.delayBetweenobj = 0
+                elapsed = 0
+                self.nextobstacle()
 
         else:
                 pass
 
     def nextobstacle(self):
+        self.theobstacle = random.choice(list(self.obstacle.keys()))
     
         self.obstacle_pos = (1100, 400)
         self.obstacle_ENDpos = (-200, 400)
+
+        self.incorrect = False
         
-        self.obstaclespeed = 10
+        self.obstaclespeed = 15
+
+        image = self.obstacle[self.theobstacle]
     
         self.loadingobstacle()
+
         
+        self.obstaclerect = self.obstacle[self.theobstacle].get_rect()
+        self.obstaclerect.topleft = (self.obstacle_pos[0] + 10, self.obstacle_pos[1] + 30)
+
+        self.obstaclerect.inflate_ip(-40, -50)
+
 
     def difficultyProgression(self):
         if self.score >= 30:
@@ -693,7 +734,7 @@ class Game:
 
             mouse_X, mouse_Y = pygame.mouse.get_pos()
 
-            if not self.state_lost and not self.pause:
+            if not self.state_lost and not self.pause and self.start :
                 self.score += dt * 2
 
             font = pygame.font.Font(None, 50)
