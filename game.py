@@ -193,7 +193,7 @@ class Game:
             "cone"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'obstacle', 'cone.png')).convert_alpha(),  (50, 100))
         }
 
-        self.theobstacle = random.choice(list(self.obstacle.keys())) #random obsta
+        self.theobstacle = random.choices(list(self.obstacle.keys()), weights = [2,2,6]) [0] #random obsta
 
         self.obstaclerect = self.obstacle[self.theobstacle].get_rect()
         self.obstaclerect.topleft = (self.obstacle_pos[0] + 10, self.obstacle_pos[1] + 30)
