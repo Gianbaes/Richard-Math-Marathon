@@ -10,24 +10,43 @@ A dedication for a teacher, who teaches maths and statistics. This game earns to
 Score and High Score(saves)
 Stars (correct answers)
 Click book to learn stats and math formulas
+Pause (esc)
+Jump(space)
+
+Avoid cars and cone to not lose a live
+Get lives and Stars 
+- Stars (80% chance of spawning)
+- Lives for regaining lives(20% chance of spawning)
+
 
 
 # Learnings 
-I learned how to use dictionary in python
+I learned how to use dictionary 
 Sometime "" is not needed specially for numbers in a dictionary, I learned the hard way wheb determining if an answer is correct
 
-# Assets made:
+Multiple lines text without long code
+
+Using weight
+
+#progress
+
+Assets made:
 -  Player (w/animations?)
 -  Background (if possible changing background synced with chasing)
 -  Road (space at rge bottom for choices)
 -  Sky
--  Richard (w/out animations) 
+-  Richard (w/animations 
 -  Button for choices (one normal version and one for highlight wheb mouse is hovering)
 -  Formulas 
+-  New  Ui
+-  Menu
+-  OBSTACLES (CARS, cone)
+-  Shield collectible
+-  Heart collectible
 
 
 
-# Features 
+Features 
 -  Showing the background and assets as well as Richard and the player
 -  Buttons showing
 -  Show formula
@@ -46,28 +65,48 @@ Sometime "" is not needed specially for numbers in a dictionary, I learned the h
 -  Animations for player
 -  Make score
 -  Save the best score
-
-Planned Features 
+-  Stars 
 -  Menu
--  Pause 
--  Better interface (hearts ,stars)
--  Other mechanics like jumping(dinosaur)
--  Music
--  Collectibles 
+-  Pause
+
+Week 7
+-  Pause dark bg (transparent)
+-  Lose red bg(transparent)
+-  Better user interface (hearts ,stars)
+-  Tutorial
 -  Countdown before start
--  Restart
+-  Countdown additional effects based on timee left before start
+-  Restart (under pause)
+-  Pause highlights button that is hovered by button
 -  Correct effect
 -  Incorrect effect
+-  Change scoring from tine to answered
+-  Other mechanics like jumping(dinosaur)
+-  Cactus like obstacle 
+-  Collectibles star
+-  Collectibles (immunity)
+-  Collectibles (regain heart)
+
+
+FUTURE PLANS
+-  Music
 -  Combos
 -  Sound effects 
--  Tutorial
 -  Power UP
+-  Time freeze
+-  Shield
 -  Star shop
+-   Character skins (unlock different player appearances)
 -  Achievements 
+-  Changing backgrounds 
+-  Json for loading choices instead of formula
+-  Boss fight
+-  Quicktime
 
-# Current Questions 
 
-# Formulas :
+Current Questions 
+
+Formulas :
 - T test
 - F test
 - Range
@@ -79,16 +118,20 @@ Planned Features
 - Standard deviation
 - Variance 
 
-# Equations:
+Equations:
 5 + (4 * 3)= 17
-
 3* 5/2 + 5= 12.5
-
 8÷4+5×3=17
-
 2×(4+2)=12
 
-# How to install
+Developer Notes
+
+- there is one bug right now if the countdown finishes it just stay there without anything happening , in this case just restart (I haven't fix it yet)
+- the hitbox of the cars cone and Road Elements(RdEL) is visible this is ti make sure you see where you should and a
+Where you shouldn't jump to not touch it 
+
+
+How to install
 
 You may download the Linux exe (no windows for now)
 
@@ -102,3 +145,4 @@ RichardMathMarathon
 
 or in at the terminal
 ./main.py
+
