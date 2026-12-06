@@ -186,6 +186,7 @@ class Game:
         random.shuffle(self.optionsforquest) #random coices
 
     def obstacle_setup(self):
+        
         self.obstacle = {
             "car_g" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'obstacle', 'green_car.png')).convert_alpha(), (175, 100)),
             "car_b" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'obstacle', 'blue_car.png')).convert_alpha(), (175, 100)),
@@ -763,7 +764,7 @@ class Game:
 
         RdEL["type"] = self.TheRdEL #use the new element fro the line above
             
-        RdEL["x"] = 1300 #for setting pos bck
+        RdEL["x"] = 1300 # for setting pos bck
         RdEL["y"] = 370
         
         self.RdELspeed = 10
