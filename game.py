@@ -49,11 +49,11 @@ class Game:
         self.start = False
         
 
-        self.obstacle_pos = (1100, 400)
+        self.obstacle_pos = (1300, 400)
 
-        self.RdEL_pos = (1100, 400)
+        self.RdEL_pos = (1300, 370)
         self.obstacle_ENDpos = (-200, 400)
-        self.RdEL_ENDpos = (-200, 400)
+        self.RdEL_ENDpos = (-200, 370)
 
         self.RdELspeed = 10
         self.obstaclespeed = 15
@@ -199,19 +199,19 @@ class Game:
         
 
         self.RdEL = {
-            "lives" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'lives.png')).convert_alpha(), (125, 50)),
+            "lives" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'lives.png')).convert_alpha(), (25, 50)),
             "star"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'stars.png')).convert_alpha(),  (25, 50))
         }
 
         self.RdEL_list = []
         
 
-        for i in range(random.randint(1, 3)):
-            self.TheRdEL = random.choice(list(self.RdEL.keys())) #random obsta
+        for i in range(random.randint(1, 1)):
+            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 2,8]) [0] #random obsta
 
             self.RdEL_list.append({"type": self.TheRdEL,
                                     "x": 1100 + (i * 50),
-                                    "y": 400 - (i * 50),
+                                    "y": 400 - (i ),
                                     "rect": self.RdEL[self.TheRdEL].get_rect()
                                     })
 
@@ -219,6 +219,8 @@ class Game:
                 self.RdEL_list[-1]["x"],
                 self.RdEL_list[-1]["y"]
             )
+
+            self.RdEL_list[i]["rect"].inflate_ip( 0, +30)
 
        
 
@@ -660,10 +662,10 @@ class Game:
         self.display_surface.blit(image, (self.obstacle_pos))
 
     def loadingRdEL(self):
-            
-        image = self.RdEL[self.TheRdEL]
-
-        self.display_surface.blit(image, (self.obstacle_pos))
+        for RdEL in self.RdEL_list:    
+            image = self.RdEL[RdEL["type"]]
+        
+            self.display_surface.blit(image, (RdEL["x"] - 40, RdEL["y"] + 50))
 
     def obstaclemovement(self):
         target = pygame.math.Vector2(self.obstacle_ENDpos)
@@ -738,17 +740,38 @@ class Game:
                             RdEL["x"] = newRdELpos[0]
                             RdEL["y"] = newRdELpos[1]
 
-                            RdEL["rect"].topleft = (RdEL["x"] + 10, RdEL["y"] + 30)
+                            RdEL["rect"].topleft = (RdEL["x"] - 40, RdEL["y"] + 50)
 
-            if distanced <= min_d and not self.incorrect :              
-                self.nextRdEL()           
+            if distanced <= min_d  :              
+                self.nextRdEL(RdEL)  
+
             if RdEL["rect"].colliderect(self.player.rect):
-                self.nextRdEL()
+                self.nextRdEL(RdEL)
+
+    def nextRdEL(self, RdEL):
+        self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 2,8]) [0]
+
+        RdEL["type"] = self.TheRdEL #use the new element fro the line above
+            
+        RdEL["x"] = 1300 #for setting pos bck
+        RdEL["y"] = 370
+        
+        self.RdELspeed = 10
+
+        
+        RdEL["rect"] = self.RdEL[RdEL['type']].get_rect()
+        RdEL["rect"].inflate_ip(0, +30)
+
+        RdEL["rect"].topleft = (RdEL["x"], RdEL["y"] )
+            
+        self.loadingRdEL()    
+
+
 
     def nextobstacle(self):
         self.theobstacle = random.choice(list(self.obstacle.keys()))
     
-        self.obstacle_pos = (1100, 400)
+        self.obstacle_pos = (1300, 400)
         self.obstacle_ENDpos = (-200, 400)
 
         self.incorrect = False
@@ -904,9 +927,9 @@ class Game:
                 self.questionsfunc()
                 self.obstaclemovement()
                 self.loadingobstacle()
-                self.RdELmovement()
+                
                 self.loadingRdEL()
-               
+                self.RdELmovement()
                 
                 
             elif self.state_lost:
