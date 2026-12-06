@@ -650,12 +650,12 @@ class Game:
 
                         self.obstaclerect.topleft = (self.obstacle_pos[0] + 10, self.obstacle_pos[1] + 30)
 
-        if distance <= min_d :              
+        if distance <= min_d and not self.incorrect :              
             self.nextobstacle()           
-        if self.obstaclerect.colliderect(self.player.rect) :
+        if self.obstaclerect.colliderect(self.player.rect) and not self.incorrect:
             self.delayBetweenobj = pygame.time.get_ticks()
             self.incorrect = True
-            
+            self.lives -= 1
         
             self.loselives = False
 
@@ -667,7 +667,7 @@ class Game:
             elapsed = pygame.time.get_ticks() - self.delayBetweenobj 
 
             if elapsed >= 1000 :
-                self.lives -= 1
+                
                 self.delayBetweenobj = 0
                 elapsed = 0
                 self.nextobstacle()
