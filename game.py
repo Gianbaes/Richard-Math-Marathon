@@ -50,9 +50,12 @@ class Game:
         
 
         self.obstacle_pos = (1100, 400)
-        
+
+        self.RdEL_pos = (1100, 400)
         self.obstacle_ENDpos = (-200, 400)
-       
+        self.RdEL_ENDpos = (-200, 400)
+
+        self.RdELspeed = 10
         self.obstaclespeed = 15
 
         self.countdowntimer = pygame.time.get_ticks()
@@ -67,8 +70,11 @@ class Game:
             with open("score.json", "r") as highscore :
                     self.highscore = json.load(highscore)["HIGH_SCORE"]
 
+        
+
         self.setup()
         self.obstacle_setup()
+        self.roadelements_setup()
         
                
     def setup(self):
@@ -188,6 +194,33 @@ class Game:
         self.obstaclerect.topleft = (self.obstacle_pos[0] + 10, self.obstacle_pos[1] + 30)
 
         self.obstaclerect.inflate_ip(-40, -50)
+
+    def roadelements_setup(self):
+        
+
+        self.RdEL = {
+            "lives" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'lives.png')).convert_alpha(), (125, 50)),
+            "star"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'stars.png')).convert_alpha(),  (25, 50))
+        }
+
+        self.RdEL_list = []
+        
+
+        for i in range(random.randint(1, 3)):
+            self.TheRdEL = random.choice(list(self.RdEL.keys())) #random obsta
+
+            self.RdEL_list.append({"type": self.TheRdEL,
+                                    "x": 1100 + (i * 50),
+                                    "y": 400 - (i * 50),
+                                    "rect": self.RdEL[self.TheRdEL].get_rect()
+                                    })
+
+            self.RdEL_list[-1]["rect"].topleft = (
+                self.RdEL_list[-1]["x"],
+                self.RdEL_list[-1]["y"]
+            )
+
+       
 
     def buttons (self):
         
@@ -626,16 +659,19 @@ class Game:
 
         self.display_surface.blit(image, (self.obstacle_pos))
 
+    def loadingRdEL(self):
+            
+        image = self.RdEL[self.TheRdEL]
+
+        self.display_surface.blit(image, (self.obstacle_pos))
+
     def obstaclemovement(self):
         target = pygame.math.Vector2(self.obstacle_ENDpos)
-        playerpos= pygame.math.Vector2(self.player.rect.center)
         obstaclepos = pygame.math.Vector2(self.obstacle_pos)
-        newquestpos = pygame.math.Vector2(self.obstacle_pos)
         min_d = 5
         
 
         distance = obstaclepos.distance_to(target)
-        distancep = obstaclepos.distance_to(playerpos)
         
         pygame.draw.rect(self.display_surface, (255,0,0), self.obstaclerect, 2) 
 
@@ -675,6 +711,40 @@ class Game:
         else:
                 pass
 
+    def RdELmovement(self):
+
+        for RdEL in self.RdEL_list:
+            target = pygame.math.Vector2(self.RdEL_ENDpos)
+
+            RdELpos = pygame.math.Vector2(
+                RdEL["x"],
+                RdEL["y"]
+
+            )
+            min_d = 5
+            
+
+            distanced = RdELpos.distance_to(target)
+            
+            pygame.draw.rect(self.display_surface, (255,0,0), RdEL["rect"], 2) 
+
+            if not self.state_lost and not self.pause: 
+
+                if distanced > min_d :
+                            direction = (target - RdELpos)/ distanced 
+
+                            newRdELpos = RdELpos + direction * self.RdELspeed
+
+                            RdEL["x"] = newRdELpos[0]
+                            RdEL["y"] = newRdELpos[1]
+
+                            RdEL["rect"].topleft = (RdEL["x"] + 10, RdEL["y"] + 30)
+
+            if distanced <= min_d and not self.incorrect :              
+                self.nextRdEL()           
+            if RdEL["rect"].colliderect(self.player.rect):
+                self.nextRdEL()
+
     def nextobstacle(self):
         self.theobstacle = random.choice(list(self.obstacle.keys()))
     
@@ -694,7 +764,6 @@ class Game:
         self.obstaclerect.topleft = (self.obstacle_pos[0] + 10, self.obstacle_pos[1] + 30)
 
         self.obstaclerect.inflate_ip(-40, -50)
-
 
     def difficultyProgression(self):
         if self.score >= 30:
@@ -835,6 +904,9 @@ class Game:
                 self.questionsfunc()
                 self.obstaclemovement()
                 self.loadingobstacle()
+                self.RdELmovement()
+                self.loadingRdEL()
+               
                 
                 
             elif self.state_lost:
