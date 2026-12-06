@@ -31,6 +31,10 @@ class Game:
         self.livestime =  0
         self.lives_y = 0
 
+        self.livesgainfade = False 
+        self.livesgaintime =  0
+        self.livesgain_y = 0
+
         self.starsfade = False 
         self.starstime =  0
         self.stars_y = 0
@@ -76,7 +80,7 @@ class Game:
         self.obstacle_setup()
         self.roadelements_setup()
         
-               
+              
     def setup(self):
         self.difficultyProgression()        
 
@@ -222,8 +226,6 @@ class Game:
 
             self.RdEL_list[i]["rect"].inflate_ip( 0, +30)
 
-       
-
     def buttons (self):
         
             mouse_X, mouse_Y = pygame.mouse.get_pos()
@@ -317,10 +319,6 @@ class Game:
                 self.questionanswered += 1
                 self.correct = True
 
-                #temporary
-                self.starsfade = True
-                self.starstime =  1
-                self.stars_y = 0
                 
             elif self.input == None:
                 
@@ -746,6 +744,18 @@ class Game:
                 self.nextRdEL(RdEL)  
 
             if RdEL["rect"].colliderect(self.player.rect):
+                if RdEL["type"] == "star":
+                    self.starcollected += 1
+                    self.starsfade = True 
+                    self.starstime = 1
+                    self.stars_y = 0
+
+                elif RdEL["type"] == "lives":
+                    self.lives += 1
+                    self.livesgainfade = True
+                    self.livesgaintime =  1
+                    self.livesgain_y = 0
+                    
                 self.nextRdEL(RdEL)
 
     def nextRdEL(self, RdEL):
@@ -765,8 +775,6 @@ class Game:
         RdEL["rect"].topleft = (RdEL["x"], RdEL["y"] )
             
         self.loadingRdEL()    
-
-
 
     def nextobstacle(self):
         self.theobstacle = random.choice(list(self.obstacle.keys()))
@@ -901,6 +909,18 @@ class Game:
                 lives.set_alpha(int(255 * (self.livestime)))
 
                 self.display_surface.blit(lives, (270, self.lives_y) )
+
+             #fading text for livesgain   
+            if self.livesgaintime > 0 :
+
+                self.livesgaintime -= dt
+
+                font = pygame.font.Font(None, 50)
+                livesg = font.render("Lives: +1", True, "Red")
+
+                livesg.set_alpha(int(255 * (self.livesgaintime)))
+
+                self.display_surface.blit(livesg, (270, self.lives_y) )
 
             #fading text for stars    
             if self.starstime > 0 :
