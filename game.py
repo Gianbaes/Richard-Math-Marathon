@@ -22,6 +22,7 @@ class Game:
         self.incorrect = False
         self.delayBetweenQuest = 0
         self.delayBetweenobj = 0
+        self.doublestarduration = 0
         self.buttonpressed = 0
         self.lives = 3
         self.questspeed = 5
@@ -756,7 +757,7 @@ class Game:
 
             if RdEL["rect"].colliderect(self.player.rect):
                 if RdEL["type"] == "star":
-                    self.starcollection(RdEL)
+                    self.starcollection()
                     self.starsfade = True 
                     self.starstime = 1
                     self.stars_y = 0
@@ -774,9 +775,10 @@ class Game:
                     self.livesgaintime =  1
                     self.livesgain_y = 0
 
-                elif RdEL["type"] == "2xStars":
+                elif RdEL["type"] == "2xStar":
                     self.doubledstars = True
-                    self.starcollection(RdEL)
+                    self.doublestarduration = pygame.time.get_ticks()
+                    
                     
                 self.nextRdEL(RdEL)
 
@@ -830,28 +832,12 @@ class Game:
 
         print(self.questspeed)
 
-    def starcollection(self, RdEL ):
-        if not self.doubledstars :
-            self.starcollected += 1
+    def starcollection(self ):
+
+        if self.doubledstars :
+            self.starcollected += 2
         else :
-            print("activeboost")
-            if RdEL["rect"].colliderect(self.player.rect):
-                if RdEL["type"] == "star" and self.doubledstars:
-                      
-                    self.starcollected += 2
-                    print("activeboost")
-
-            delay = pygame.time.get_ticks()
-
-            if self.delayBetweenQuest != 0 : #delayy before nect question
-                elapsed = pygame.time.get_ticks() - delay
-
-                if elapsed >= 200000 :
-                    self.doubledstars = False
-                      
-             
-
-
+            self.starcollected += 1
 
         
     def run (self):
@@ -947,6 +933,13 @@ class Game:
                 pygame.quit()
                 book = Book()
                 book.book()
+
+            if self.doublestarduration != 0 : #delayy before nect question
+                elapsed = pygame.time.get_ticks() - self.doublestarduration
+
+                if elapsed >= 200000 :
+                    self.doubledstars = False
+                    self.doublestarduration = 0
                 
 
             #fading text for lives    
