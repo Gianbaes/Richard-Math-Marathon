@@ -15,9 +15,9 @@ class Game:
         
         self.score = 0
         self.highscore = 0
-        
+        self.time = 0
         self.input = None
-        self.questionanswered = 0
+  
         self.correct = False
         self.incorrect = False
         self.delayBetweenQuest = 0
@@ -70,10 +70,18 @@ class Game:
         self.richard = Richard((WINDOW_WIDTH//2 + 500, WINDOW_HEIGHT//2 + 50), [])
         self.formula = (self.richard.rect.x, self.richard.rect.y)
 
-        if os.path.exists("score.json"):
-            with open("score.json", "r") as highscore :
-                    self.highscore = json.load(highscore)["HIGH_SCORE"]
+        if not os.path.exists("savefile.json") or os.path.getsize("savefile.json") == 0:
+            with open("savefile.json", "w") as f :  
+                    json.dump({"HIGH_SCORE": 0, "STARS" : 0}, f)     
 
+        if os.path.exists("savefile.json"):
+            with open("savefile.json", "r") as savedata :
+                    data = json.load(savedata)
+
+                    self.highscore = data["HIGH_SCORE"]
+                    self.starcollected = data["STARS"]
+
+        
         
 
         self.setup()
@@ -317,7 +325,7 @@ class Game:
 
             if self.input == self.answerforquest and self.delayBetweenQuest == 0 :
                 self.delayBetweenQuest = pygame.time.get_ticks()
-                self.questionanswered += 1
+                self.score += 1
                 self.correct = True
 
                 
@@ -750,6 +758,13 @@ class Game:
                     self.starsfade = True 
                     self.starstime = 1
                     self.stars_y = 0
+                    with open("savefile.json", "r") as savedata :
+                        data = json.load(savedata)
+
+                    data["STARS"] = self.starcollected
+
+                    with open("savefile.json", "w") as savedata :
+                        json.dump(data, savedata , indent = 4)
 
                 elif RdEL["type"] == "lives":
                     self.lives += 1
@@ -836,10 +851,10 @@ class Game:
             mouse_X, mouse_Y = pygame.mouse.get_pos()
 
             if not self.state_lost and not self.pause and self.start :
-                self.score += dt * 2
+                self.time += dt * 2
 
             font = pygame.font.Font(None, 50)
-            timer = font.render(f"Score: {int(self.questionanswered)}", True, "white")
+            timer = font.render(f"Score: {int(self.score)}", True, "white")
 
             
                        
@@ -847,10 +862,15 @@ class Game:
             font = pygame.font.Font(None, 38)
             highesttimer = font.render(f"HighScore: {int(self.highscore)}", True, "white")
 
-            if self.highscore <= self.questionanswered :
-                self.highscore = self.questionanswered
-                with open("score.json", "w") as highscore :
-                    json.dump({"HIGH_SCORE" : self.questionanswered}, highscore)
+            if self.highscore <= self.score :
+                self.highscore = self.score
+                with open("savefile.json", "r") as savedata :
+                    data = json.load(savedata)
+
+                data["HIGH_SCORE"] = self.score
+
+                with open("savefile.json", "w") as savedata :
+                    json.dump(data, savedata , indent = 4)
 
             if self.lives <= 0 :
                 self.losethegame = True
