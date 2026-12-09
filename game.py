@@ -223,7 +223,7 @@ class Game:
         
 
         for i in range(random.randint(1, 1)):
-            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 0,0,2]) [0] #random obsta
+            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 2,6,2]) [0] #percentage (note lso change NextRdEL)
 
             self.RdEL_list.append({"type": self.TheRdEL,
                                     "x": 1100 + (i * 50),
@@ -778,12 +778,19 @@ class Game:
                 elif RdEL["type"] == "2xStar":
                     self.doubledstars = True
                     self.doublestarduration = pygame.time.get_ticks()
-                    
-                    
+
+                    if self.doublestarduration != 0 : #delayy before nect question
+                        elapsed = pygame.time.get_ticks() - self.doublestarduration
+        
+                        if elapsed >= 200000 :
+                            self.doubledstars = False
+                            self.doublestarduration = 0
+        
+        
                 self.nextRdEL(RdEL)
 
     def nextRdEL(self, RdEL):
-        self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 0, 8, 2]) [0]
+        self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 2, 6, 2]) [0]
 
         RdEL["type"] = self.TheRdEL #use the new element fro the line above
             
@@ -934,12 +941,7 @@ class Game:
                 book = Book()
                 book.book()
 
-            if self.doublestarduration != 0 : #delayy before nect question
-                elapsed = pygame.time.get_ticks() - self.doublestarduration
-
-                if elapsed >= 200000 :
-                    self.doubledstars = False
-                    self.doublestarduration = 0
+            
                 
 
             #fading text for lives    
@@ -972,7 +974,10 @@ class Game:
                 self.starstime -= dt
 
                 font = pygame.font.Font(None, 50)
-                stars = font.render("stars +1", True, "Yellow")
+                if self.doubledstars:
+                    stars = font.render("stars +2", True, "Yellow")
+                else:
+                    stars = font.render("stars +1", True, "Yellow")
 
                 stars.set_alpha(int(255 * (self.starstime)))
 
