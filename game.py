@@ -51,6 +51,7 @@ class Game:
         self.state_lost = False
         self.gamerunning = True
         self.start = False
+        self.doubledstars = False
         
 
         self.obstacle_pos = (1300, 400)
@@ -101,7 +102,7 @@ class Game:
         self.foreg = pygame.image.load(os.path.join(BASE_DIR, 'data', 'images', 'Foreground.png')).convert_alpha()
         self.foreg = pygame.transform.scale(self.foreg,(WINDOW_WIDTH, WINDOW_HEIGHT))
 
-        self.ui = pygame.image.load(os.path.join(BASE_DIR, 'data', 'images', 'UI.png')).convert_alpha()
+        self.ui = pygame.image.load(os.path.join(BASE_DIR, 'data', 'images', 'UIelem.png')).convert_alpha()
         self.ui = pygame.transform.scale(self.ui,(WINDOW_WIDTH, (WINDOW_HEIGHT - 200)))
 
         self.buttonslist = [
@@ -213,14 +214,15 @@ class Game:
 
         self.RdEL = {
             "lives" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'lives.png')).convert_alpha(), (25, 50)),
-            "star"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'stars.png')).convert_alpha(),  (25, 50))
+            "star"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'stars.png')).convert_alpha(),  (25, 50)),
+            "2xStar" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', '2xStars.png')).convert_alpha(), (25, 50))
         }
 
         self.RdEL_list = []
         
 
         for i in range(random.randint(1, 1)):
-            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 2,8]) [0] #random obsta
+            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 0,0,2]) [0] #random obsta
 
             self.RdEL_list.append({"type": self.TheRdEL,
                                     "x": 1100 + (i * 50),
@@ -754,7 +756,7 @@ class Game:
 
             if RdEL["rect"].colliderect(self.player.rect):
                 if RdEL["type"] == "star":
-                    self.starcollected += 1
+                    self.starcollection(RdEL)
                     self.starsfade = True 
                     self.starstime = 1
                     self.stars_y = 0
@@ -771,11 +773,15 @@ class Game:
                     self.livesgainfade = True
                     self.livesgaintime =  1
                     self.livesgain_y = 0
+
+                elif RdEL["type"] == "2xStars":
+                    self.doubledstars = True
+                    self.starcollection(RdEL)
                     
                 self.nextRdEL(RdEL)
 
     def nextRdEL(self, RdEL):
-        self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 2,8]) [0]
+        self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 0, 8, 2]) [0]
 
         RdEL["type"] = self.TheRdEL #use the new element fro the line above
             
@@ -824,6 +830,30 @@ class Game:
 
         print(self.questspeed)
 
+    def starcollection(self, RdEL ):
+        if not self.doubledstars :
+            self.starcollected += 1
+        else :
+            print("activeboost")
+            if RdEL["rect"].colliderect(self.player.rect):
+                if RdEL["type"] == "star" and self.doubledstars:
+                      
+                    self.starcollected += 2
+                    print("activeboost")
+
+            delay = pygame.time.get_ticks()
+
+            if self.delayBetweenQuest != 0 : #delayy before nect question
+                elapsed = pygame.time.get_ticks() - delay
+
+                if elapsed >= 200000 :
+                    self.doubledstars = False
+                      
+             
+
+
+
+        
     def run (self):
 
         self.clicking = False
