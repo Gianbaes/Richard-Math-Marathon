@@ -24,6 +24,7 @@ class Game:
         self.delayBetweenobj = 0
         self.doublestarduration = 0
         self.slowtimeduration = 0
+        self.shieldduration = 0
         self.buttonpressed = 0
         self.lives = 3
         self.questspeed = 5
@@ -55,9 +56,11 @@ class Game:
         self.start = False
         self.doubledstars = False
         self.slowtime = False
+        self.shieldactive = False
 
         self.doublestarelapsed = 0
         self.slowtimelapsed = 0
+        self.shieldelapse = 0
 
         self.obstacle_pos = (1300, 400)
 
@@ -222,14 +225,15 @@ class Game:
             "lives" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'lives.png')).convert_alpha(), (50, 50)),
             "star"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'stars.png')).convert_alpha(),  (50, 50)),
             "2xStar" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', '2xStars.png')).convert_alpha(), (50, 50)),
-            "Slow" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'slow.png')).convert_alpha(), (50, 50))
+            "Slow" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'slow.png')).convert_alpha(), (50, 50)),
+            "Shield" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'Shield.png')).convert_alpha(), (75, 50))
         }
 
         self.RdEL_list = []
         
 
         for i in range(random.randint(1, 1)):
-            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 0,0,0,10]) [0] #percentage (note lso change NextRdEL)
+            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 0,0,0,0, 10 ]) [0] #percentage (note lso change NextRdEL)
 
             self.RdEL_list.append({"type": self.TheRdEL,
                                     "x": 1100 + (i * 50),
@@ -509,36 +513,6 @@ class Game:
             self.incorrectbg.fill ((100, 0, 0, 70))
             self.display_surface.blit(self.incorrectbg, (0,10))
             
-    def questmovement(self):
-
-        target = pygame.math.Vector2(self.player.rect.center)
-        questpos = pygame.math.Vector2(self.formula)
-        newquestpos = pygame.math.Vector2(self.formula)
-        min_d = 25
-        
-
-        distance = questpos.distance_to(target)
-
-        
-
-        if not self.state_lost and not self.input == self.answerforquest and self.input != self.answerforquest and self.input == None  and not self.delayBetweenQuest != 0: 
-
-            if distance > min_d :
-                    direction = (target - questpos)/ distance 
-
-                    newquestpos = questpos + direction * self.questspeed
-
-                    self.formula = newquestpos 
-        if distance <= min_d and not self.incorrect :
-               
-               
-               self.loselives = True
-               self.delayBetweenQuest = pygame.time.get_ticks()
-
-   
-        else:
-                pass
-
     def pausemenu(self):
 
         self.colorbutton = "white"
@@ -668,6 +642,35 @@ class Game:
             self.display_surface.blit(image, (RdEL["x"] - 40, RdEL["y"] + 50))
 
 
+    def questmovement(self):
+
+        target = pygame.math.Vector2(self.player.rect.center)
+        questpos = pygame.math.Vector2(self.formula)
+        newquestpos = pygame.math.Vector2(self.formula)
+        min_d = 25
+        
+
+        distance = questpos.distance_to(target)
+
+        
+
+        if not self.state_lost and not self.input == self.answerforquest and self.input != self.answerforquest and self.input == None  and not self.delayBetweenQuest != 0: 
+
+            if distance > min_d :
+                    direction = (target - questpos)/ distance 
+
+                    newquestpos = questpos + direction * self.questspeed
+
+                    self.formula = newquestpos 
+        if distance <= min_d and not self.incorrect :
+               
+               
+               self.loselives = True
+               self.delayBetweenQuest = pygame.time.get_ticks()
+
+   
+        else:
+                pass
 
     def obstaclemovement(self):
         target = pygame.math.Vector2(self.obstacle_ENDpos)
@@ -774,6 +777,9 @@ class Game:
                 elif RdEL["type"] == "Slow":
                     self.slowtime = True
                     self.slowtimeduration = pygame.time.get_ticks()
+                elif RdEL["type"] == "Shield":
+                    self.shieldactive = True
+                    self.shieldduration = pygame.time.get_ticks()
         
         
                 self.nextRdEL(RdEL)
@@ -796,7 +802,7 @@ class Game:
         self.questionsfunc()
 
     def nextRdEL(self, RdEL):
-        self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [0,6,0,4]) [0]
+        self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [1,6,1,1,1]) [0]
 
         RdEL["type"] = self.TheRdEL #use the new element fro the line above
             
@@ -1033,6 +1039,13 @@ class Game:
                     self.slowtime = False
                     self.slowtimeduration = 0
 
+            if self.shieldduration != 0 : #delayy before slowtime ruj out
+                self.shieldelapse = pygame.time.get_ticks() - self.shieldduration
+                
+                if self.shieldelapse >= 15000 :
+                    self.shieldactive = False
+                    self.shieldduration = 0
+
 
 
 #================== Duartion =======================================================================================================  
@@ -1085,6 +1098,34 @@ class Game:
                         pygame.draw.rect(self.display_surface, (0,191,255), fill_rect, border_radius = 4)
 
                 pygame.draw.rect(self.display_surface, (255, 255, 255), SlowTIMEBar_bg_rect, width=2, border_radius=4)
+
+
+            if self.shieldactive : #shield cooldown bar
+                for RdEL in self.RdEL_list:    
+                    image = self.RdEL["Shield"]
+                    image = pygame.transform.scale(image,(60, 50))
+                
+                    self.display_surface.blit(image, (7, 400))
+
+                    image = pygame.transform.scale(image,(100, 100))
+                    self.display_surface.blit(image, (WINDOW_WIDTH//2 - 500, WINDOW_HEIGHT//2 + 70))
+
+                shieldBar_width = 60
+                shieldBar_height = 13
+                duration = 15000 - self.shieldelapse
+                fill_ratio = duration / 15000
+                fill_width = int(shieldBar_width * fill_ratio)
+
+
+                shieldBar_bg_rect = pygame.Rect(7,445, shieldBar_width, shieldBar_height)
+                pygame.draw.rect(self.display_surface, (50, 50, 50), shieldBar_bg_rect, border_radius = 4)
+
+                if fill_width > 0 :
+                        fill_rect = pygame.Rect(7,445, fill_width, shieldBar_height)
+                        pygame.draw.rect(self.display_surface, (0,191,255), fill_rect, border_radius = 4)
+
+                pygame.draw.rect(self.display_surface, (255, 255, 255), shieldBar_bg_rect, width=2, border_radius=4)
+            
 
            
 #================================================================================================================================            
