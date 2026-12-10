@@ -233,7 +233,7 @@ class Game:
         
 
         for i in range(random.randint(1, 1)):
-            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 0,0,0,0, 10 ]) [0] #percentage (note lso change NextRdEL)
+            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [1,6,1,1,1 ]) [0] #percentage (note lso change NextRdEL)
 
             self.RdEL_list.append({"type": self.TheRdEL,
                                     "x": 1100 + (i * 50),
@@ -656,7 +656,7 @@ class Game:
         target = pygame.math.Vector2(self.player.rect.center)
         questpos = pygame.math.Vector2(self.formula)
         newquestpos = pygame.math.Vector2(self.formula)
-        min_d = 25
+        min_d = 50
         
 
         distance = questpos.distance_to(target)
@@ -672,10 +672,14 @@ class Game:
 
                     self.formula = newquestpos 
         if distance <= min_d and not self.incorrect :
-
-               
-               self.loselives = True
-               self.delayBetweenQuest = pygame.time.get_ticks()
+                if self.shieldactive:
+                    self.shieldactive = False
+                    self.incorrect = False
+                    self.loselives = False
+                    self.nextquest()
+                else:
+                    self.loselives = True
+                    self.delayBetweenQuest = pygame.time.get_ticks()
 
    
         else:
@@ -817,7 +821,7 @@ class Game:
         self.questionsfunc()
 
     def nextRdEL(self, RdEL):
-        self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [0,0,0,0,10]) [0]
+        self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [1,6,1,1,1]) [0]
 
         RdEL["type"] = self.TheRdEL #use the new element fro the line above
             
