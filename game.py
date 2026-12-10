@@ -53,6 +53,8 @@ class Game:
         self.gamerunning = True
         self.start = False
         self.doubledstars = False
+
+        self.doublestarelapsed = 0
         
 
         self.obstacle_pos = (1300, 400)
@@ -223,7 +225,7 @@ class Game:
         
 
         for i in range(random.randint(1, 1)):
-            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 2,6,2]) [0] #percentage (note lso change NextRdEL)
+            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 2,2,6]) [0] #percentage (note lso change NextRdEL)
 
             self.RdEL_list.append({"type": self.TheRdEL,
                                     "x": 1100 + (i * 50),
@@ -264,8 +266,7 @@ class Game:
                 self.showbuttons3 = self.buttonslist[1]
 
 
-            print(self.input)
-            print(self.answerforquest)
+           
             a, b, c = self.optionsforquest
 
             #assign self.input on button press
@@ -779,12 +780,7 @@ class Game:
                     self.doubledstars = True
                     self.doublestarduration = pygame.time.get_ticks()
 
-                    if self.doublestarduration != 0 : #delayy before nect question
-                        elapsed = pygame.time.get_ticks() - self.doublestarduration
-        
-                        if elapsed >= 200000 :
-                            self.doubledstars = False
-                            self.doublestarduration = 0
+                    
         
         
                 self.nextRdEL(RdEL)
@@ -974,6 +970,7 @@ class Game:
                 self.starstime -= dt
 
                 font = pygame.font.Font(None, 50)
+
                 if self.doubledstars:
                     stars = font.render("stars +2", True, "Yellow")
                 else:
@@ -985,7 +982,43 @@ class Game:
 
             self.countdown()
 
+            if self.doublestarduration != 0 : #delayy before 2xstar ruj out
+                self.doublestarelapsed = pygame.time.get_ticks() - self.doublestarduration
+                
+                if self.doublestarelapsed >= 20000 :
+                    self.doubledstars = False
+                    self.doublestarduration = 0
 
+
+
+
+
+
+            if self.doubledstars : #2xstar cooldown bar
+                for RdEL in self.RdEL_list:    
+                    image = self.RdEL["2xStar"]
+                    image = pygame.transform.scale(image,(60, 50))
+                
+                    self.display_surface.blit(image, (7, 230))
+
+                DoubleStarBar_width = 60
+                DoubleStarBar_height = 13
+                duration = 20000 - self.doublestarelapsed
+                fill_ratio = duration / 20000
+                fill_width = int(DoubleStarBar_width * fill_ratio)
+
+
+                DoubleStarBar_bg_rect = pygame.Rect(7,280, DoubleStarBar_width, DoubleStarBar_height)
+                pygame.draw.rect(self.display_surface, (50, 50, 50), DoubleStarBar_bg_rect, border_radius = 4)
+
+                if fill_width > 0 :
+                        fill_rect = pygame.Rect(7,280, fill_width, DoubleStarBar_height)
+                        pygame.draw.rect(self.display_surface, (0,191,255), fill_rect, border_radius = 4)
+
+                pygame.draw.rect(self.display_surface, (255, 255, 255), DoubleStarBar_bg_rect, width=2, border_radius=4)
+
+
+           
             
 
 
