@@ -23,6 +23,7 @@ class Game:
         self.delayBetweenQuest = 0
         self.delayBetweenobj = 0
         self.doublestarduration = 0
+        self.slowtimeduration = 0
         self.buttonpressed = 0
         self.lives = 3
         self.questspeed = 5
@@ -53,9 +54,10 @@ class Game:
         self.gamerunning = True
         self.start = False
         self.doubledstars = False
+        self.slowtime = False
 
         self.doublestarelapsed = 0
-        
+        self.slowtimelapsed = 0
 
         self.obstacle_pos = (1300, 400)
 
@@ -92,6 +94,7 @@ class Game:
         self.obstacle_setup()
         self.roadelements_setup()
         
+#=============SETUPS=================================================
               
     def setup(self):
         self.difficultyProgression()        
@@ -216,16 +219,17 @@ class Game:
         
 
         self.RdEL = {
-            "lives" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'lives.png')).convert_alpha(), (25, 50)),
-            "star"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'stars.png')).convert_alpha(),  (25, 50)),
-            "2xStar" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', '2xStars.png')).convert_alpha(), (25, 50))
+            "lives" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'lives.png')).convert_alpha(), (50, 50)),
+            "star"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'stars.png')).convert_alpha(),  (50, 50)),
+            "2xStar" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', '2xStars.png')).convert_alpha(), (50, 50)),
+            "Slow" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'slow.png')).convert_alpha(), (50, 50))
         }
 
         self.RdEL_list = []
         
 
         for i in range(random.randint(1, 1)):
-            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 2,2,6]) [0] #percentage (note lso change NextRdEL)
+            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 0,0,0,10]) [0] #percentage (note lso change NextRdEL)
 
             self.RdEL_list.append({"type": self.TheRdEL,
                                     "x": 1100 + (i * 50),
@@ -239,6 +243,8 @@ class Game:
             )
 
             self.RdEL_list[i]["rect"].inflate_ip( 0, +30)
+
+#====================================================================
 
     def buttons (self):
         
@@ -322,10 +328,6 @@ class Game:
                     print("inc")
                     self.showbuttons3 = self.buttonslist[3]
                     
-                    
-
-
-
 
             if self.input == self.answerforquest and self.delayBetweenQuest == 0 :
                 self.delayBetweenQuest = pygame.time.get_ticks()
@@ -405,21 +407,6 @@ class Game:
         
         self.display_surface.blit(image, self.formula)
   
-    def nextquest(self):
-        self.setup()
-        self.formula = (self.richard.rect.x, self.richard.rect.y)
-
-        self.correct = False
-        self.incorrect = False
-
-         
-        self.buttonpressed = 0
-        self.input = None
-        
-        self.loselives = False
-    
-        self.questionsfunc()
-
     def lose(self):
             
         clicking = False
@@ -666,6 +653,8 @@ class Game:
             pygame.quit()
             sys.exit(1)
 
+
+
     def loadingobstacle(self):
         
         image = self.obstacle[self.theobstacle]
@@ -677,6 +666,8 @@ class Game:
             image = self.RdEL[RdEL["type"]]
         
             self.display_surface.blit(image, (RdEL["x"] - 40, RdEL["y"] + 50))
+
+
 
     def obstaclemovement(self):
         target = pygame.math.Vector2(self.obstacle_ENDpos)
@@ -780,13 +771,32 @@ class Game:
                     self.doubledstars = True
                     self.doublestarduration = pygame.time.get_ticks()
 
-                    
+                elif RdEL["type"] == "Slow":
+                    self.slowtime = True
+                    self.slowtimeduration = pygame.time.get_ticks()
         
         
                 self.nextRdEL(RdEL)
 
+
+
+    def nextquest(self):
+        self.setup()
+        self.formula = (self.richard.rect.x, self.richard.rect.y)
+
+        self.correct = False
+        self.incorrect = False
+
+         
+        self.buttonpressed = 0
+        self.input = None
+        
+        self.loselives = False
+    
+        self.questionsfunc()
+
     def nextRdEL(self, RdEL):
-        self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 2, 6, 2]) [0]
+        self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [0,6,0,4]) [0]
 
         RdEL["type"] = self.TheRdEL #use the new element fro the line above
             
@@ -823,6 +833,8 @@ class Game:
 
         self.obstaclerect.inflate_ip(-40, -50)
 
+
+
     def difficultyProgression(self):
         if self.score >= 30:
             self.questspeed += 2
@@ -842,7 +854,27 @@ class Game:
         else :
             self.starcollected += 1
 
+    def slowdowntime(self):
+
+        if self.slowtime:
+            self.questspeed = 3
+            self.RdELspeed = 5
+            self.obstaclespeed = 5
+
+            self.player.gravity = 0.5
+            self.player.jumpheight = -15
+           
         
+        else:
+            self.questspeed = 5
+            self.RdELspeed = 10
+            self.obstaclespeed = 15
+
+            self.player.gravity = 2
+            self.player.jumpheight = -25
+
+#==================================MAIN======================================================================================================
+
     def run (self):
 
         self.clicking = False
@@ -865,7 +897,8 @@ class Game:
                         self.player.jumping()
                 
 
-            dt = self.clock.tick() / 1000
+            dt = self.clock.tick() / 1000 #clock--------------------------------------
+          
 
             mouse_X, mouse_Y = pygame.mouse.get_pos()
 
@@ -938,7 +971,7 @@ class Game:
                 book.book()
 
             
-                
+#==================FADING TEXT =======================================================================================================               
 
             #fading text for lives    
             if self.livestime > 0 :
@@ -982,6 +1015,9 @@ class Game:
 
             self.countdown()
 
+
+#=================ELAPSE============================================================================================================
+
             if self.doublestarduration != 0 : #delayy before 2xstar ruj out
                 self.doublestarelapsed = pygame.time.get_ticks() - self.doublestarduration
                 
@@ -990,9 +1026,17 @@ class Game:
                     self.doublestarduration = 0
 
 
+            if self.slowtimeduration != 0 : #delayy before slowtime ruj out
+                self.slowtimelapsed = pygame.time.get_ticks() - self.slowtimeduration
+                
+                if self.slowtimelapsed >= 10000 :
+                    self.slowtime = False
+                    self.slowtimeduration = 0
 
 
 
+#================== Duartion =======================================================================================================  
+        
 
             if self.doubledstars : #2xstar cooldown bar
                 for RdEL in self.RdEL_list:    
@@ -1018,8 +1062,32 @@ class Game:
                 pygame.draw.rect(self.display_surface, (255, 255, 255), DoubleStarBar_bg_rect, width=2, border_radius=4)
 
 
+
+            if self.slowtime : #slowtime cooldown bar
+                for RdEL in self.RdEL_list:    
+                    image = self.RdEL["Slow"]
+                    image = pygame.transform.scale(image,(60, 50))
+                
+                    self.display_surface.blit(image, (7, 310))
+
+                SlowTIMEBar_width = 60
+                SlowTIMEBar_height = 13
+                duration = 10000 - self.slowtimelapsed
+                fill_ratio = duration / 10000
+                fill_width = int(SlowTIMEBar_width * fill_ratio)
+
+
+                SlowTIMEBar_bg_rect = pygame.Rect(7,365, SlowTIMEBar_width, SlowTIMEBar_height)
+                pygame.draw.rect(self.display_surface, (50, 50, 50), SlowTIMEBar_bg_rect, border_radius = 4)
+
+                if fill_width > 0 :
+                        fill_rect = pygame.Rect(7,365, fill_width, SlowTIMEBar_height)
+                        pygame.draw.rect(self.display_surface, (0,191,255), fill_rect, border_radius = 4)
+
+                pygame.draw.rect(self.display_surface, (255, 255, 255), SlowTIMEBar_bg_rect, width=2, border_radius=4)
+
            
-            
+#================================================================================================================================            
 
 
             if not self.state_lost and not self.pause and self.start:
@@ -1032,6 +1100,7 @@ class Game:
                 
                 self.loadingRdEL()
                 self.RdELmovement()
+                self.slowdowntime()
                 
                 
             elif self.state_lost:

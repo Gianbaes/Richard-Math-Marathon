@@ -39,7 +39,7 @@ class Player(pygame.sprite.Sprite):
 
                     
                     if self.moving:
-                         self.frame_index += self.animation_speed *dt 
+                         self.frame_index += self.animation_speed * dt 
                          self.frame_index %= len(frames)
                     else:
                          self.frame_index = 0
