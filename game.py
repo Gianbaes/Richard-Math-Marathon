@@ -345,26 +345,33 @@ class Game:
 
             
             
-            if ((self.input != self.answerforquest and self.input is not None) or self.loselives) and not self.incorrect  :
+            if ((self.input != self.answerforquest and self.input is not None) or self.loselives) and not self.incorrect :
                 
                 self.delayBetweenQuest = pygame.time.get_ticks()
                 self.incorrect = True
-                self.lives -= 1
-         
-                
-                self.loselives = False
 
-                self.livesfade = True 
-                self.livestime = 1
-                self.lives_y = 0
+                if not self.shieldactive :
+                    
+                    self.lives -= 1
+                        
+                    self.livesfade = True 
+                    self.livestime = 1
+                    self.lives_y = 0
+
+                else:
+                    self.shieldactive = False
+                
+                self.loselives = False   
 
           
 
             if self.delayBetweenQuest != 0 : #delayy before nect question
                     elapsed = pygame.time.get_ticks() - self.delayBetweenQuest 
+                    
 
                     if elapsed >= 1000 :
                             self.nextquest()
+
                             self.delayBetweenQuest = 0
                             elapsed = 0
             
@@ -1108,7 +1115,7 @@ class Game:
                     self.display_surface.blit(image, (7, 400))
 
                     image = pygame.transform.scale(image,(100, 100))
-                    self.display_surface.blit(image, (WINDOW_WIDTH//2 - 500, WINDOW_HEIGHT//2 + 70))
+                    self.display_surface.blit(image, (self.player.rect.x + 65 , self.player.rect.y))
 
                 shieldBar_width = 60
                 shieldBar_height = 13
