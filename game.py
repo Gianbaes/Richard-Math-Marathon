@@ -348,19 +348,21 @@ class Game:
             if ((self.input != self.answerforquest and self.input is not None) or self.loselives) and not self.incorrect :
                 
                 self.delayBetweenQuest = pygame.time.get_ticks()
-                self.incorrect = True
+               
 
                 if not self.shieldactive :
                     
                     self.lives -= 1
-                        
+                    self.incorrect = True
                     self.livesfade = True 
                     self.livestime = 1
                     self.lives_y = 0
 
                 else:
                     self.shieldactive = False
-                
+                    self.incorrect = False
+                    self.input = None
+                    
                 self.loselives = False   
 
           
@@ -670,7 +672,7 @@ class Game:
 
                     self.formula = newquestpos 
         if distance <= min_d and not self.incorrect :
-               
+
                
                self.loselives = True
                self.delayBetweenQuest = pygame.time.get_ticks()
@@ -694,7 +696,7 @@ class Game:
             if distance > min_d :
                         direction = (target - obstaclepos)/ distance 
 
-                        newobstaclepos = obstaclepos + direction * self.obstaclespeed
+                        newobstaclepos = obstaclepos + direction * self.obstaclespeed 
 
                         self.obstacle_pos = newobstaclepos 
 
@@ -703,21 +705,27 @@ class Game:
         if distance <= min_d and not self.incorrect :              
             self.nextobstacle()           
         if self.obstaclerect.colliderect(self.player.rect) and not self.incorrect:
-            self.delayBetweenobj = pygame.time.get_ticks()
-            self.incorrect = True
-            self.lives -= 1
-        
-            self.loselives = False
 
-            self.livesfade = True 
-            self.livestime = 1
-            self.lives_y = 0
+            if not self.shieldactive  :
+                self.delayBetweenobj = pygame.time.get_ticks()               
+                self.lives -= 1
+                self.incorrect = True
+                self.livesfade = True 
+                self.livestime = 1
+                self.lives_y = 0
+
+            else:
+                self.shieldactive = False
+                self.incorrect = False
+                self.nextobstacle()
+             
+         
 
         if self.delayBetweenobj != 0 : #delayy before nect question
             elapsed = pygame.time.get_ticks() - self.delayBetweenobj 
 
             if elapsed >= 1000 :
-                
+              
                 self.delayBetweenobj = 0
                 elapsed = 0
                 self.nextobstacle()
@@ -809,7 +817,7 @@ class Game:
         self.questionsfunc()
 
     def nextRdEL(self, RdEL):
-        self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [1,6,1,1,1]) [0]
+        self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [0,0,0,0,10]) [0]
 
         RdEL["type"] = self.TheRdEL #use the new element fro the line above
             
