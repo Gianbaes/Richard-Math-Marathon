@@ -50,6 +50,7 @@ class Game:
       
         self.loselives = False
         self.pause = False
+        self.settings_open = False
         self.losethegame = False
         self.state_lost = False
         self.gamerunning = True
@@ -524,8 +525,10 @@ class Game:
             self.display_surface.blit(self.incorrectbg, (0,10))
             
     def pausemenu(self):
+        
 
         self.colorbutton = "white"
+
         
         self.colorbutton_resume = self.colorbutton
         self.colorbutton_settings = self.colorbutton
@@ -539,10 +542,13 @@ class Game:
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1:
                     clicking = True
+            if event.type == pygame.MOUSEBUTTONUP:
+                if event.button == 1:
+                    clicking = False
             if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_ESCAPE :
                             returning = True
-
+        
         self.pausebg_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
         self.pausebg_dark.fill ((0, 0, 0, 100))
         self.display_surface.blit(self.pausebg_dark, (0,0))
@@ -735,8 +741,9 @@ class Game:
         
         if self.mouse_alligned_resume and clicking == True or returning:
             self.pause = False
-        if self.mouse_alligned_settings and clicking == True:
-            pausemenu_settings()
+        if self.mouse_alligned_settings and clicking == True and not self.settings_open :
+            self.settings_open = True
+            
         if self.mouse_alligned_reset and clicking == True :
             pygame.quit()
             game = Game ()
@@ -755,8 +762,9 @@ class Game:
             pygame.quit()
             sys.exit(1)
 
-       
-    
+        if self.settings_open :
+            pausemenu_settings()
+        
 
 
 
