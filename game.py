@@ -528,6 +528,7 @@ class Game:
         self.colorbutton = "white"
         
         self.colorbutton_resume = self.colorbutton
+        self.colorbutton_settings = self.colorbutton
         self.colorbutton_reset = self.colorbutton
         self.colorbutton_return = self.colorbutton
         self.colorbutton_quit = self.colorbutton
@@ -560,8 +561,15 @@ class Game:
         font = pygame.font.Font(None, 90)
         resume_text = font.render(f"Resume", True, self.colorbutton_resume)
         resume_rect = resume_text.get_rect(center =
+                                            (600,130)
+                                    )
+
+        font = pygame.font.Font(None, 90)
+        settings_text = font.render(f"Settings", True, self.colorbutton_settings)
+        settings_rect = settings_text.get_rect(center =
                                             (600,230)
                                     )
+        
         font = pygame.font.Font(None, 100)
         return_text = font.render(f"Return", True, self.colorbutton_return)
         return_rect = return_text.get_rect(center =
@@ -582,6 +590,7 @@ class Game:
 
         
         self.mouse_alligned_resume = resume_rect.collidepoint((mouse_X, mouse_Y))
+        self.mouse_alligned_settings = settings_rect.collidepoint((mouse_X, mouse_Y))
         self.mouse_alligned_return = return_rect.collidepoint((mouse_X, mouse_Y))
         self.mouse_alligned_reset = reset_rect.collidepoint((mouse_X, mouse_Y))
         self.mouse_alligned_quit = quit_rect.collidepoint((mouse_X, mouse_Y))
@@ -590,6 +599,11 @@ class Game:
             self.colorbutton_resume = "yellow"
         else:
             self.colorbutton_resume = self.colorbutton 
+
+        if self.mouse_alligned_settings:
+            self.colorbutton_settings = "yellow"
+        else:
+            self.colorbutton_settings = self.colorbutton 
 
         if self.mouse_alligned_return :
             self.colorbutton_return = "yellow"
@@ -607,18 +621,122 @@ class Game:
             self.colorbutton_quit = self.colorbutton 
 
         resume_text = font.render(f"Resume", True, self.colorbutton_resume)
+        settings_text = font.render(f"Settings", True, self.colorbutton_settings)
         return_text = font.render(f"Return", True, self.colorbutton_return)
         reset_text = font.render(f"Reset", True, self.colorbutton_reset)
         quit_text = font.render(f"Quit", True, self.colorbutton_quit)
 
         self.display_surface.blit(resume_text, resume_rect)
+        self.display_surface.blit(settings_text, settings_rect)
         self.display_surface.blit(return_text, return_rect)
         self.display_surface.blit(reset_text, reset_rect)
         self.display_surface.blit(quit_text, quit_rect)
 
+        def pausemenu_settings():
+            self.colorbutton = "white"
+                        
+            self.colorbutton_Easy = self.colorbutton
+            self.colorbutton_Medium = self.colorbutton
+            self.colorbutton_Hard = self.colorbutton
+            self.colorbutton_Back = self.colorbutton
+            
+            
+            clicking = False
+            returning = False 
+            for event in pygame.event.get():
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    if event.button == 1:
+                        clicking = True
+                if event.type == pygame.KEYDOWN:
+                        if event.key == pygame.K_ESCAPE :
+                                returning = True
+    
+            self.pausebg_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+            self.pausebg_dark.fill ((0, 0, 0, 100))
+            self.display_surface.blit(self.pausebg_dark, (0,0))
+    
+            menupause = pygame.Rect(0, 0, 400, 550)
+            menupause.center = (
+                    WINDOW_WIDTH // 2,
+                    WINDOW_HEIGHT // 2
+            )
+    
+            pygame.draw.rect(self.display_surface,(0, 0, 15), menupause, border_radius = 20)
+    
+            mouse_X, mouse_Y = pygame.mouse.get_pos()
+            
+    
+            font = pygame.font.Font(None, 100)
+            Easy_text = font.render(f"Easy", True, self.colorbutton_Easy)
+            Easy_rect = Easy_text.get_rect(center =
+                                                (700,330)
+                                        )
+    
+            font = pygame.font.Font(None, 100)
+            Medium_text = font.render(f"Medium", True, self.colorbutton_Medium)
+            Medium_rect = Medium_text.get_rect(center =
+                                                (700,430)
+                                        )
+            
+            font = pygame.font.Font(None, 100)
+            Hard_text = font.render(f"Hard", True, self.colorbutton_Hard)
+            Hard_rect = Hard_text.get_rect(center =
+                                                (700,530)
+                                        )
+    
+            font = pygame.font.Font(None, 100)
+            Back_text = font.render(f"Back", True, self.colorbutton_Back)
+            Back_rect = Back_text.get_rect(center =
+                                                (600,130)
+                                        )
+    
+        
+    
+            
+            self.mouse_alligned_Easy = Easy_rect.collidepoint((mouse_X, mouse_Y))
+            self.mouse_alligned_Medium = Medium_rect.collidepoint((mouse_X, mouse_Y))
+            self.mouse_alligned_Hard = Hard_rect.collidepoint((mouse_X, mouse_Y))
+            self.mouse_alligned_Back = Back_rect.collidepoint((mouse_X, mouse_Y))
+            
+    
+            if self.mouse_alligned_Easy:
+                self.colorbutton_Easy = "yellow"
+            else:
+                self.colorbutton_Easy = self.colorbutton 
+    
+            if self.mouse_alligned_Medium:
+                self.colorbutton_Medium = "yellow"
+            else:
+                self.colorbutton_Medium = self.colorbutton 
+    
+            if self.mouse_alligned_Hard :
+                self.colorbutton_Hard = "yellow"
+            else:
+                self.colorbutton_Hard = self.colorbutton
+    
+            if self.mouse_alligned_Back :
+                self.colorbutton_Back = "yellow"
+            else:
+                self.colorbutton_Back = self.colorbutton
+        
+    
+            Easy_text = font.render(f"Easy", True, self.colorbutton_Easy)
+            Medium_text = font.render(f"Medium", True, self.colorbutton_Medium)
+            Hard_text = font.render(f"Hard", True, self.colorbutton_Hard)
+            Back_text = font.render(f"Back", True, self.colorbutton_Back)
+    
+    
+            self.display_surface.blit(Easy_text, Easy_rect)
+            self.display_surface.blit(Medium_text, Medium_rect)
+            self.display_surface.blit(Hard_text, Hard_rect)
+            self.display_surface.blit(Back_text, Back_rect)
+                 
+     #============IF conditions====================================
         
         if self.mouse_alligned_resume and clicking == True or returning:
             self.pause = False
+        if self.mouse_alligned_settings and clicking == True:
+            pausemenu_settings()
         if self.mouse_alligned_reset and clicking == True :
             pygame.quit()
             game = Game ()
@@ -636,6 +754,9 @@ class Game:
             self.running = False
             pygame.quit()
             sys.exit(1)
+
+       
+    
 
 
 
