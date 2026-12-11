@@ -38,7 +38,6 @@ class Menu :
                 )
 
 
-
     def menubuttons(self):
 
         mouse_X, mouse_Y = pygame.mouse.get_pos()
@@ -147,9 +146,33 @@ class Menu :
                 self.colorbutton_Hard = "yellow"
             else:
                 self.colorbutton_Hard = "white" 
+
+            if self.mouse_alligned_Easy and self.clicking == True:
+                self.difficulty = "Easy"
+            if self.mouse_alligned_Medium and self.clicking == True:
+                self.difficulty = "Medium"
+            if self.mouse_alligned_Hard and self.clicking == True:
+                self.difficulty = "Hard"
                      
-        
-    def button_higlights(self):
+    def difficultychoice_highlights(self):
+
+        if self.difficulty == "Easy":
+            self.colorbutton_Easy = "yellow"
+        else:
+            self.colorbutton_Easy = "white"
+
+        if self.difficulty == "Medium":
+            self.colorbutton_Medium = "yellow" 
+        else:
+            self.colorbutton_Medium = "white"
+
+        if self.difficulty == "Hard":
+            self.colorbutton_Hard = "yellow"
+        else:
+            self.colorbutton_Hard = "white"
+
+
+    def button_highlights(self):
         if self.mouse_alligned_start :
             self.colorbutton_start = "white"
         else:
@@ -229,11 +252,11 @@ class Menu :
 
             self.menubuttons()
 
-            self.button_higlights()
+            self.button_highlights()
 
             self.buttonfunctions()
 
-            
+            self.difficultychoice_highlights()
 
 
             pygame.display.update()                
