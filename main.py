@@ -267,7 +267,10 @@ class Menu :
             sys.exit(1)
 
         elif self.mouse_alligned_practice and self.clicking == True:
-            pass
+            from practice import Practice
+            prc = Practice()
+            prc.run()
+            pygame.quit()
             
                     
 
