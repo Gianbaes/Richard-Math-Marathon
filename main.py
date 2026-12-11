@@ -26,6 +26,7 @@ class Menu :
         self.colorbutton_book = self.colorbutton
         self.colorbutton_tutorial = self.colorbutton
         self.colorbutton_quit = self.colorbutton
+        self.colorbutton_practice = self.colorbutton
 
         self.colorbutton_Easy = "white" 
         self.colorbutton_Medium = "white" 
@@ -48,21 +49,19 @@ class Menu :
 
                     self.difficulty = data["DIFFICULTY"]
 
-                     
-
 
     def menubuttons(self):
 
         mouse_X, mouse_Y = pygame.mouse.get_pos()
 
-        font = pygame.font.Font(None, 80)
+        font = pygame.font.Font(None, 60)
         start_text = font.render(f"Start", True, self.colorbutton_start)
         start_rect = start_text.get_rect(
             center = (WINDOW_WIDTH//2 - 350,
                     WINDOW_HEIGHT//2 - 100)
         )
 
-        font = pygame.font.Font(None, 80)
+        font = pygame.font.Font(None, 60)
         difficulty_text = font.render(f"Difficulty", True, self.colorbutton_difficulty)
         difficulty_rect = difficulty_text.get_rect(
             center = (WINDOW_WIDTH//2 - 350,
@@ -70,27 +69,35 @@ class Menu :
         )
         
 
-        font = pygame.font.Font(None, 80)
+        font = pygame.font.Font(None, 60)
         book_text = font.render(f"Book", True, self.colorbutton_book)
         book_rect = book_text.get_rect(
         center = (WINDOW_WIDTH//2 - 350,
             WINDOW_HEIGHT//2 + 100 )
         )
 
-        font = pygame.font.Font(None, 80)
-        tutorial_text = font.render(f"Tutorial", True, self.colorbutton_tutorial)
+        font = pygame.font.Font(None, 60)
+        tutorial_text = font.render(f"Guide", True, self.colorbutton_tutorial)
         tutorial_rect = tutorial_text.get_rect(
             center = (WINDOW_WIDTH//2 - 350,
                     WINDOW_HEIGHT//2 + 200)
         )
 
+    #Lower Part =====================================================================
         font = pygame.font.Font(None, 80)
         quit_text = font.render(f"Quit", True, self.colorbutton_quit)
         quit_rect = quit_text.get_rect(
-            center = (WINDOW_WIDTH//2 - 350,
-                    WINDOW_HEIGHT//2 + 300)
+            center = (WINDOW_WIDTH//2 - 550,
+                    WINDOW_HEIGHT//2 + 325)
         )
 
+        font = pygame.font.Font(None, 80)
+        practice_text = font.render(f"Practice", True, self.colorbutton_practice)
+        practice_rect = practice_text.get_rect(
+            center = (WINDOW_WIDTH//2 - 150,
+                    WINDOW_HEIGHT//2 + 325)
+        )
+        
 
         
         self.display_surface.blit (start_text, start_rect)
@@ -98,6 +105,7 @@ class Menu :
         self.display_surface.blit (book_text, book_rect)
         self.display_surface.blit (tutorial_text, tutorial_rect)
         self.display_surface.blit (quit_text, quit_rect)
+        self.display_surface.blit (practice_text, practice_rect)
 
         self.mouse_alligned_choices = self.choice_rect.collidepoint((mouse_X , mouse_Y))
 
@@ -106,6 +114,7 @@ class Menu :
         self.mouse_alligned_book = book_rect.collidepoint((mouse_X, mouse_Y)) 
         self.mouse_alligned_tutorial = tutorial_rect.collidepoint((mouse_X, mouse_Y)) 
         self.mouse_alligned_quit = quit_rect.collidepoint((mouse_X, mouse_Y)) 
+        self.mouse_alligned_practice = practice_rect.collidepoint((mouse_X, mouse_Y)) 
 
     def difficultychoice(self):
     
@@ -217,7 +226,12 @@ class Menu :
         if self.mouse_alligned_quit :
             self.colorbutton_quit = "white"
         else:
-            self.colorbutton_quit = self.colorbutton    
+            self.colorbutton_quit = self.colorbutton
+
+        if self.mouse_alligned_practice :
+            self.colorbutton_practice = "white"
+        else:
+            self.colorbutton_practice = self.colorbutton  
 
     def buttonfunctions(self):
         if self.mouse_alligned_start and self.clicking == True:
@@ -242,7 +256,7 @@ class Menu :
             book.book()
             
         elif self.mouse_alligned_tutorial and self.clicking == True:
-            from tutorial import Tutorial
+            from guide import Tutorial
             tut = Tutorial()
             tut.run()
             pygame.quit()
@@ -251,7 +265,12 @@ class Menu :
             self.running = False
             pygame.quit()
             sys.exit(1)
-                
+
+        elif self.mouse_alligned_practice and self.clicking == True:
+            pass
+            
+                    
+
     def runmenu(self):
 
         self.clicking = False
