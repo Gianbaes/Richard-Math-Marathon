@@ -101,7 +101,7 @@ class Game:
 #=============SETUPS=================================================
               
     def setup(self):
-              
+            
 
         self.bg = pygame.image.load(os.path.join(BASE_DIR, 'data', 'images', 'Background.png')).convert_alpha()
         self.bg = pygame.transform.scale(self.bg,(WINDOW_WIDTH, WINDOW_HEIGHT))
@@ -867,13 +867,13 @@ class Game:
             self.RdELspeed = 10
             self.obstaclespeed = 15
         if self.difficulty == "Medium":
-            self.questspeed = 8
+            self.questspeed = 10
             self.RdELspeed = 7
-            self.obstaclespeed = 18
-        if self.difficulty == "Hard":
-            self.questspeed = 12
-            self.RdELspeed = 3
             self.obstaclespeed = 20
+        if self.difficulty == "Hard":
+            self.questspeed = 15
+            self.RdELspeed = 3
+            self.obstaclespeed = 25
         
 
     def starcollection(self ):
@@ -1043,6 +1043,7 @@ class Game:
                 self.display_surface.blit(stars, (1105, self.stars_y) )
 
             self.countdown()
+            self.difficultyGAME()
 
 
 #=================ELAPSE============================================================================================================
@@ -1161,7 +1162,7 @@ class Game:
                 self.questionsfunc()
                 self.obstaclemovement()
                 self.loadingobstacle()
-                self.difficultyGAME()
+                
                 
                 self.loadingRdEL()
                 self.RdELmovement()
