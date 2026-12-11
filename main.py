@@ -1,4 +1,5 @@
 from config import  *
+import json
 
 
 class Menu :
@@ -14,7 +15,7 @@ class Menu :
         self.running = True
         self.pickingdiff = False 
 
-        self.difficulty = "Easy"
+        
 
         self.display_surface.fill('yellow')
 
@@ -36,6 +37,18 @@ class Menu :
                         WINDOW_WIDTH // 2 - 120,
                         WINDOW_HEIGHT // 2 
                 )
+
+        if not os.path.exists("savefile.json") or os.path.getsize("savefile.json") == 0:
+            with open("savefile.json", "w") as f :  
+                    json.dump({"HIGH_SCORE": 0, "STARS" : 0, "DIFFICULTY" : "Easy"}, f)   
+
+        if os.path.exists("savefile.json"):
+            with open("savefile.json", "r") as savedata :
+                    data = json.load(savedata)
+
+                    self.difficulty = data["DIFFICULTY"]
+
+                     
 
 
     def menubuttons(self):
@@ -153,6 +166,14 @@ class Menu :
                 self.difficulty = "Medium"
             if self.mouse_alligned_Hard and self.clicking == True:
                 self.difficulty = "Hard"
+
+            with open("savefile.json", "r") as savedata :
+                data = json.load(savedata)
+
+            data["DIFFICULTY"] = self.difficulty
+            
+            with open("savefile.json", "w") as savedata :
+                json.dump(data, savedata , indent = 4)
                      
     def difficultychoice_highlights(self):
 
