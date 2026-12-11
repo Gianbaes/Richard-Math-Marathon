@@ -548,97 +548,99 @@ class Game:
             if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_ESCAPE :
                             returning = True
+        if not self.settings_open :
         
-        self.pausebg_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
-        self.pausebg_dark.fill ((0, 0, 0, 100))
-        self.display_surface.blit(self.pausebg_dark, (0,0))
+            self.pausebg_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+            self.pausebg_dark.fill ((0, 0, 0, 100))
+            self.display_surface.blit(self.pausebg_dark, (0,0))
 
-        menupause = pygame.Rect(0, 0, 400, 550)
-        menupause.center = (
-                WINDOW_WIDTH // 2,
-                WINDOW_HEIGHT // 2
-        )
+            menupause = pygame.Rect(0, 0, 400, 550)
+            menupause.center = (
+                    WINDOW_WIDTH // 2,
+                    WINDOW_HEIGHT // 2
+            )
 
-        pygame.draw.rect(self.display_surface,(0, 0, 15), menupause, border_radius = 20)
+            pygame.draw.rect(self.display_surface,(0, 0, 15), menupause, border_radius = 20)
 
-        mouse_X, mouse_Y = pygame.mouse.get_pos()
-        
+            mouse_X, mouse_Y = pygame.mouse.get_pos()
+            
 
-        font = pygame.font.Font(None, 90)
-        resume_text = font.render(f"Resume", True, self.colorbutton_resume)
-        resume_rect = resume_text.get_rect(center =
-                                            (600,130)
-                                    )
+            font = pygame.font.Font(None, 90)
+            resume_text = font.render(f"Resume", True, self.colorbutton_resume)
+            resume_rect = resume_text.get_rect(center =
+                                                (600,130)
+                                        )
 
-        font = pygame.font.Font(None, 90)
-        settings_text = font.render(f"Settings", True, self.colorbutton_settings)
-        settings_rect = settings_text.get_rect(center =
-                                            (600,230)
-                                    )
-        
-        font = pygame.font.Font(None, 100)
-        return_text = font.render(f"Return", True, self.colorbutton_return)
-        return_rect = return_text.get_rect(center =
-                                            (600,430)
-                                    )
+            font = pygame.font.Font(None, 90)
+            settings_text = font.render(f"Settings", True, self.colorbutton_settings)
+            settings_rect = settings_text.get_rect(center =
+                                                (600,230)
+                                        )
+            
+            font = pygame.font.Font(None, 100)
+            return_text = font.render(f"Return", True, self.colorbutton_return)
+            return_rect = return_text.get_rect(center =
+                                                (600,430)
+                                        )
 
-        font = pygame.font.Font(None, 100)
-        reset_text = font.render(f"Reset", True, self.colorbutton_reset)
-        reset_rect = reset_text.get_rect(center =
-                                            (600,330)
-                                    )
+            font = pygame.font.Font(None, 100)
+            reset_text = font.render(f"Reset", True, self.colorbutton_reset)
+            reset_rect = reset_text.get_rect(center =
+                                                (600,330)
+                                        )
 
-        font = pygame.font.Font(None, 100)
-        quit_text = font.render(f"Quit", True, self.colorbutton_quit)
-        quit_rect = quit_text.get_rect(center =
-                                            (600,530)
-                                    )
+            font = pygame.font.Font(None, 100)
+            quit_text = font.render(f"Quit", True, self.colorbutton_quit)
+            quit_rect = quit_text.get_rect(center =
+                                                (600,530)
+                                        )
 
-        
-        self.mouse_alligned_resume = resume_rect.collidepoint((mouse_X, mouse_Y))
-        self.mouse_alligned_settings = settings_rect.collidepoint((mouse_X, mouse_Y))
-        self.mouse_alligned_return = return_rect.collidepoint((mouse_X, mouse_Y))
-        self.mouse_alligned_reset = reset_rect.collidepoint((mouse_X, mouse_Y))
-        self.mouse_alligned_quit = quit_rect.collidepoint((mouse_X, mouse_Y))
+            
+            self.mouse_alligned_resume = resume_rect.collidepoint((mouse_X, mouse_Y))
+            self.mouse_alligned_settings = settings_rect.collidepoint((mouse_X, mouse_Y))
+            self.mouse_alligned_return = return_rect.collidepoint((mouse_X, mouse_Y))
+            self.mouse_alligned_reset = reset_rect.collidepoint((mouse_X, mouse_Y))
+            self.mouse_alligned_quit = quit_rect.collidepoint((mouse_X, mouse_Y))
 
-        if self.mouse_alligned_resume:
-            self.colorbutton_resume = "yellow"
-        else:
-            self.colorbutton_resume = self.colorbutton 
+            if self.mouse_alligned_resume:
+                self.colorbutton_resume = "yellow"
+            else:
+                self.colorbutton_resume = self.colorbutton 
 
-        if self.mouse_alligned_settings:
-            self.colorbutton_settings = "yellow"
-        else:
-            self.colorbutton_settings = self.colorbutton 
+            if self.mouse_alligned_settings:
+                self.colorbutton_settings = "yellow"
+            else:
+                self.colorbutton_settings = self.colorbutton 
 
-        if self.mouse_alligned_return :
-            self.colorbutton_return = "yellow"
-        else:
-            self.colorbutton_return = self.colorbutton
+            if self.mouse_alligned_return :
+                self.colorbutton_return = "yellow"
+            else:
+                self.colorbutton_return = self.colorbutton
 
-        if self.mouse_alligned_reset :
-            self.colorbutton_reset = "yellow"
-        else:
-            self.colorbutton_reset = self.colorbutton
+            if self.mouse_alligned_reset :
+                self.colorbutton_reset = "yellow"
+            else:
+                self.colorbutton_reset = self.colorbutton
 
-        if self.mouse_alligned_quit :
-            self.colorbutton_quit = "yellow"
-        else:
-            self.colorbutton_quit = self.colorbutton 
+            if self.mouse_alligned_quit :
+                self.colorbutton_quit = "yellow"
+            else:
+                self.colorbutton_quit = self.colorbutton 
 
-        resume_text = font.render(f"Resume", True, self.colorbutton_resume)
-        settings_text = font.render(f"Settings", True, self.colorbutton_settings)
-        return_text = font.render(f"Return", True, self.colorbutton_return)
-        reset_text = font.render(f"Reset", True, self.colorbutton_reset)
-        quit_text = font.render(f"Quit", True, self.colorbutton_quit)
+            resume_text = font.render(f"Resume", True, self.colorbutton_resume)
+            settings_text = font.render(f"Settings", True, self.colorbutton_settings)
+            return_text = font.render(f"Return", True, self.colorbutton_return)
+            reset_text = font.render(f"Reset", True, self.colorbutton_reset)
+            quit_text = font.render(f"Quit", True, self.colorbutton_quit)
 
-        self.display_surface.blit(resume_text, resume_rect)
-        self.display_surface.blit(settings_text, settings_rect)
-        self.display_surface.blit(return_text, return_rect)
-        self.display_surface.blit(reset_text, reset_rect)
-        self.display_surface.blit(quit_text, quit_rect)
+            self.display_surface.blit(resume_text, resume_rect)
+            self.display_surface.blit(settings_text, settings_rect)
+            self.display_surface.blit(return_text, return_rect)
+            self.display_surface.blit(reset_text, reset_rect)
+            self.display_surface.blit(quit_text, quit_rect)
 
         def pausemenu_settings():
+            
             self.colorbutton = "white"
                         
             self.colorbutton_Easy = self.colorbutton
@@ -647,16 +649,9 @@ class Game:
             self.colorbutton_Back = self.colorbutton
             
             
-            clicking = False
-            returning = False 
-            for event in pygame.event.get():
-                if event.type == pygame.MOUSEBUTTONDOWN:
-                    if event.button == 1:
-                        clicking = True
-                if event.type == pygame.KEYDOWN:
-                        if event.key == pygame.K_ESCAPE :
-                                returning = True
-    
+            
+
+            
             self.pausebg_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
             self.pausebg_dark.fill ((0, 0, 0, 100))
             self.display_surface.blit(self.pausebg_dark, (0,0))
@@ -675,19 +670,19 @@ class Game:
             font = pygame.font.Font(None, 100)
             Easy_text = font.render(f"Easy", True, self.colorbutton_Easy)
             Easy_rect = Easy_text.get_rect(center =
-                                                (700,330)
+                                                (670,330)
                                         )
     
             font = pygame.font.Font(None, 100)
             Medium_text = font.render(f"Medium", True, self.colorbutton_Medium)
             Medium_rect = Medium_text.get_rect(center =
-                                                (700,430)
+                                                (670,430)
                                         )
             
             font = pygame.font.Font(None, 100)
             Hard_text = font.render(f"Hard", True, self.colorbutton_Hard)
             Hard_rect = Hard_text.get_rect(center =
-                                                (700,530)
+                                                (670,530)
                                         )
     
             font = pygame.font.Font(None, 100)
@@ -736,6 +731,11 @@ class Game:
             self.display_surface.blit(Medium_text, Medium_rect)
             self.display_surface.blit(Hard_text, Hard_rect)
             self.display_surface.blit(Back_text, Back_rect)
+
+            if self.mouse_alligned_Back and clicking == True :
+                self.settings_open = False
+
+
                  
      #============IF conditions====================================
         
@@ -762,9 +762,9 @@ class Game:
             pygame.quit()
             sys.exit(1)
 
-        if self.settings_open :
-            pausemenu_settings()
         
+        if self.settings_open:
+            pausemenu_settings()
 
 
 
