@@ -81,7 +81,7 @@ class Game:
 
         if not os.path.exists("savefile.json") or os.path.getsize("savefile.json") == 0:
             with open("savefile.json", "w") as f :  
-                    json.dump({"HIGH_SCORE": 0, "STARS" : 0}, f)     
+                    json.dump({"HIGH_SCORE": 0, "STARS" : 0, "DIFFICULTY" : "Easy"}, f)     
 
         if os.path.exists("savefile.json"):
             with open("savefile.json", "r") as savedata :
@@ -89,6 +89,7 @@ class Game:
 
                     self.highscore = data["HIGH_SCORE"]
                     self.starcollected = data["STARS"]
+                    self.difficulty = data["DIFFICULTY"]
 
         
         
@@ -100,7 +101,7 @@ class Game:
 #=============SETUPS=================================================
               
     def setup(self):
-        self.difficultyProgression()        
+              
 
         self.bg = pygame.image.load(os.path.join(BASE_DIR, 'data', 'images', 'Background.png')).convert_alpha()
         self.bg = pygame.transform.scale(self.bg,(WINDOW_WIDTH, WINDOW_HEIGHT))
@@ -860,17 +861,20 @@ class Game:
 
 
 
-    def difficultyProgression(self):
-        if self.score >= 30:
-            self.questspeed += 2
-        elif self.score >= 50:
-            self.questspeed += 2
-        elif self.score >= 60:
-            self.questspeed += 0.5
-        elif self.score >= 70:
-            self.questspeed += 0.5
-
-        print(self.questspeed)
+    def difficultyGAME(self):
+        if self.difficulty == "Easy":
+            self.questspeed = 5
+            self.RdELspeed = 10
+            self.obstaclespeed = 15
+        if self.difficulty == "Medium":
+            self.questspeed = 8
+            self.RdELspeed = 7
+            self.obstaclespeed = 18
+        if self.difficulty == "Hard":
+            self.questspeed = 12
+            self.RdELspeed = 3
+            self.obstaclespeed = 20
+        
 
     def starcollection(self ):
 
@@ -1157,6 +1161,7 @@ class Game:
                 self.questionsfunc()
                 self.obstaclemovement()
                 self.loadingobstacle()
+                self.difficultyGAME()
                 
                 self.loadingRdEL()
                 self.RdELmovement()
