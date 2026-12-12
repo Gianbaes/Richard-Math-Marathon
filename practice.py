@@ -229,7 +229,7 @@ class Practice():
         
         if (self.input != self.answerforquest and self.input is not None)  and self.delayBetweenQuest == 0 :
             self.delayBetweenQuest = pygame.time.get_ticks()
-            
+
         if (self.input != self.answerforquest and self.input is not None):
             if self.answerforquest == a :
                 self.showbuttons = self.buttonslist[2]
@@ -303,11 +303,20 @@ class Practice():
             BACKbutton_rect = BACKbutton_text.get_rect(
                 center = (50,40 ))
 
+            font = pygame.font.Font(None, 50)
+            book_text = font.render("BOOK", True, "Yellow")
+            book_rect =book_text.get_rect(
+                center = (1150,40 ))
+
             mouse_alligned_BACKbutton = BACKbutton_rect.collidepoint((mouse_X, mouse_Y))
+
+            mouse_alligned_book = book_rect.collidepoint((mouse_X, mouse_Y))
 
             self.display_surface.fill ((15, 25, 60))
 
             self.display_surface.blit (BACKbutton_text, BACKbutton_rect)
+
+            self.display_surface.blit (book_text, book_rect)
 
 
             self.buttons()
@@ -317,11 +326,16 @@ class Practice():
 
 
 
-            if mouse_alligned_BACKbutton and clicking :
+            if mouse_alligned_BACKbutton and self.clicking == True :
                 from main import Menu
                 pygame.quit
                 menu = Menu()
-                menu.runmenu() 
+                menu.runmenu()
+            elif mouse_alligned_book and self.clicking == True:
+                from book import Book
+                pygame.quit()
+                book = Book()
+                book.book() 
             else:
                 pass  
 
