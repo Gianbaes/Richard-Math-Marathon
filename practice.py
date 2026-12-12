@@ -123,10 +123,10 @@ class Practice():
 
     def nextquest(self):
         self.setup()
-        self.buttons()
+        
         self.formula = (270, 80)
 
-    
+
         self.buttonpressed = 0
         self.input = None
         
@@ -221,18 +221,16 @@ class Practice():
         if self.input == self.answerforquest and self.delayBetweenQuest == 0 :
             self.delayBetweenQuest = pygame.time.get_ticks()
             
-
-            
+      
         elif self.input == None:
             
             pass
 
         
-        
-        if self.input != self.answerforquest and self.input is not None :
-            
+        if (self.input != self.answerforquest and self.input is not None)  and self.delayBetweenQuest == 0 :
             self.delayBetweenQuest = pygame.time.get_ticks()
-
+            
+        if (self.input != self.answerforquest and self.input is not None):
             if self.answerforquest == a :
                 self.showbuttons = self.buttonslist[2]
             if self.answerforquest == b :
@@ -241,16 +239,17 @@ class Practice():
                 self.showbuttons3 = self.buttonslist[2]
         
 
-        if self.delayBetweenQuest != 0 : #delayy before nect question
-                elapsed = pygame.time.get_ticks() - self.delayBetweenQuest 
+        if self.delayBetweenQuest != 0 : #delayy before next question
+            elapsed = pygame.time.get_ticks() - self.delayBetweenQuest 
+           
+            
+
+            if elapsed >= 1000 :
                 
-
-                if elapsed >= 1000 :
-                        self.nextquest()
-
-                        self.delayBetweenQuest = 0
-                        elapsed = 0
-        
+                self.nextquest()
+             
+                elapsed = 0
+                self.delayBetweenQuest = 0
 
         self.showbuttons = pygame.transform.scale(self.showbuttons, (300,200))
         self.showbuttons2 = pygame.transform.scale(self.showbuttons2, (300,200))
