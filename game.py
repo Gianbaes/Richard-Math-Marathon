@@ -95,7 +95,8 @@ class Game:
                     self.difficulty = data["DIFFICULTY"]
 
         
-        
+        pygame.mixer.music.load(os.path.join(BASE_DIR, 'data', 'music', 'Bgmusic.wav'))
+        pygame.mixer.music.set_volume(0.3)
 
         self.setup()
         self.obstacle_setup()
@@ -1078,10 +1079,7 @@ class Game:
 
             if not self.state_lost and not self.pause and self.start :
                 self.time += dt * 2
-                pygame.mixer.music.load(os.path.join(BASE_DIR, 'data', 'music', 'Bgmusic.wav'))
-                pygame.mixer.music.set_volume(0.8)
-                pygame.mixer.music.play(-1)
-
+                
             font = pygame.font.Font(None, 50)
             timer = font.render(f"Score: {int(self.score)}", True, "white")
 
@@ -1302,8 +1300,19 @@ class Game:
            
 #================================================================================================================================            
 
+            if  self.start and not self.state_lost and not self.pause:
+                if not pygame.mixer.music.get_busy():
+                    pygame.mixer.music.play(-1)
+                 
+            if self.pause or self.state_lost:
+                pygame.mixer.music.pause()
+            else:
+                pygame.mixer.music.unpause()
 
             if not self.state_lost and not self.pause and self.start:
+                
+
+                
                 self.slowdowntime()
 
                 self.player.update(dt)
