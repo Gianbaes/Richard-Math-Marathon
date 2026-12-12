@@ -32,7 +32,7 @@ class Menu :
         self.colorbutton_Medium = "white" 
         self.colorbutton_Hard = "white" 
 
-        self.choice_rect = pygame.Rect(0, 0, 240, 250)
+        self.choice_rect = pygame.Rect(0, 0, 290, 250)
                     
         self.choice_rect.center = (
                         WINDOW_WIDTH // 2 - 120,
