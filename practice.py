@@ -215,7 +215,8 @@ class Practice():
             else: 
                
                 self.showbuttons3 = self.buttonslist[3]
-                
+
+ 
 
         if self.input == self.answerforquest and self.delayBetweenQuest == 0 :
             self.delayBetweenQuest = pygame.time.get_ticks()
@@ -231,9 +232,13 @@ class Practice():
         if self.input != self.answerforquest and self.input is not None :
             
             self.delayBetweenQuest = pygame.time.get_ticks()
-        
-               
 
+            if self.answerforquest == a :
+                self.showbuttons = self.buttonslist[2]
+            if self.answerforquest == b :
+                self.showbuttons2 = self.buttonslist[2]
+            if self.answerforquest == c :
+                self.showbuttons3 = self.buttonslist[2]
         
 
         if self.delayBetweenQuest != 0 : #delayy before nect question
@@ -302,7 +307,7 @@ class Practice():
             mouse_alligned_BACKbutton = BACKbutton_rect.collidepoint((mouse_X, mouse_Y))
 
             self.display_surface.fill ((15, 25, 60))
-            
+
             self.display_surface.blit (BACKbutton_text, BACKbutton_rect)
 
 
