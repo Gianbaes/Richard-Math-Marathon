@@ -123,6 +123,7 @@ class Practice():
 
     def nextquest(self):
         self.setup()
+        self.buttons()
         self.formula = (270, 80)
 
     
@@ -300,6 +301,8 @@ class Practice():
 
             mouse_alligned_BACKbutton = BACKbutton_rect.collidepoint((mouse_X, mouse_Y))
 
+            self.display_surface.fill ((15, 25, 60))
+            
             self.display_surface.blit (BACKbutton_text, BACKbutton_rect)
 
 
