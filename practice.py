@@ -12,6 +12,9 @@ class Practice():
         self.delayBetweenQuest = 0
         self.buttonpressed = 0
         self.input = None
+        self.clicking = False
+
+        self.formula = (300,300)
 
         self.setup()
 
@@ -102,7 +105,24 @@ class Practice():
         self.answerforquest = self.answers[self.thequestion]
 
         random.shuffle(self.optionsforquest) #random coices
- 
+
+    def questionsfunc(self):
+         
+        if self.thequestion in self.questions_equations:
+            image = self.questions_equations[self.thequestion]
+        elif self.thequestion in self.questions_formulas:
+            image = self.questions_formulas[self.thequestion]
+        elif self.thequestion in self.questions_examples:
+            image = self.questions_examples[self.thequestion]
+
+        image =  pygame.transform.scale(image, (400,200))
+
+        
+        
+        self.display_surface.blit(image, self.formula)
+
+
+
     def buttons (self):
     
         mouse_X, mouse_Y = pygame.mouse.get_pos()
@@ -256,7 +276,10 @@ class Practice():
                     sys.exit(1)
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if event.button == 1:
-                        clicking = True  
+                            self.clicking = True
+                if event.type == pygame.MOUSEBUTTONUP:
+                    if event.button == 1:
+                            self.clicking = False  
 
             mouse_X, mouse_Y = pygame.mouse.get_pos()
 
@@ -271,6 +294,8 @@ class Practice():
 
 
             self.buttons()
+
+            self.questionsfunc()
 
 
 
