@@ -7,6 +7,8 @@ import random
 class Game:
     def __init__(self):
         pygame.init()
+        pygame.mixer.init()
+
         self.display_surface = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
         pygame.display.set_caption("Richard_Math_Marathon")
 
@@ -1040,9 +1042,7 @@ class Game:
            
         
         else:
-            self.questspeed = 5
-            self.RdELspeed = 10
-            self.obstaclespeed = 15
+            self.difficultyGAME()
 
             self.player.gravity = 2
             self.player.jumpheight = -25
@@ -1078,6 +1078,9 @@ class Game:
 
             if not self.state_lost and not self.pause and self.start :
                 self.time += dt * 2
+                pygame.mixer.music.load(os.path.join(BASE_DIR, 'data', 'music', 'Bgmusic.wav'))
+                pygame.mixer.music.set_volume(0.8)
+                pygame.mixer.music.play(-1)
 
             font = pygame.font.Font(None, 50)
             timer = font.render(f"Score: {int(self.score)}", True, "white")
@@ -1301,6 +1304,8 @@ class Game:
 
 
             if not self.state_lost and not self.pause and self.start:
+                self.slowdowntime()
+
                 self.player.update(dt)
                 self.buttons()
                 self.questmovement()
@@ -1311,7 +1316,7 @@ class Game:
                 
                 self.loadingRdEL()
                 self.RdELmovement()
-                self.slowdowntime()
+                
                 
                 
             elif self.state_lost:
