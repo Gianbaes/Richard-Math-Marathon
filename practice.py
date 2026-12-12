@@ -308,6 +308,11 @@ class Practice():
             book_rect =book_text.get_rect(
                 center = (1150,40 ))
 
+            font = pygame.font.Font(None, 100)
+            head_text = font.render("PRACTICE MODE", True, "Yellow")
+            head_rect =head_text.get_rect(
+                center = (600,40 ))
+
             mouse_alligned_BACKbutton = BACKbutton_rect.collidepoint((mouse_X, mouse_Y))
 
             mouse_alligned_book = book_rect.collidepoint((mouse_X, mouse_Y))
@@ -318,6 +323,7 @@ class Practice():
 
             self.display_surface.blit (book_text, book_rect)
 
+            self.display_surface.blit (head_text, head_rect)
 
             self.buttons()
 
