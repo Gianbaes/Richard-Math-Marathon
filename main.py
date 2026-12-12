@@ -32,7 +32,7 @@ class Menu :
         self.colorbutton_Medium = "white" 
         self.colorbutton_Hard = "white" 
 
-        self.choice_rect = pygame.Rect(0, 0, 290, 250)
+        self.choice_rect = pygame.Rect(0, 0, 310, 240)
                     
         self.choice_rect.center = (
                         WINDOW_WIDTH // 2 - 120,
@@ -54,14 +54,14 @@ class Menu :
 
         mouse_X, mouse_Y = pygame.mouse.get_pos()
 
-        font = pygame.font.Font(None, 60)
+        font = pygame.font.Font(None, 70)
         start_text = font.render(f"Start", True, self.colorbutton_start)
         start_rect = start_text.get_rect(
             center = (WINDOW_WIDTH//2 - 350,
                     WINDOW_HEIGHT//2 - 100)
         )
 
-        font = pygame.font.Font(None, 60)
+        font = pygame.font.Font(None, 70)
         difficulty_text = font.render(f"Difficulty", True, self.colorbutton_difficulty)
         difficulty_rect = difficulty_text.get_rect(
             center = (WINDOW_WIDTH//2 - 350,
@@ -69,14 +69,14 @@ class Menu :
         )
         
 
-        font = pygame.font.Font(None, 60)
+        font = pygame.font.Font(None, 70)
         book_text = font.render(f"Book", True, self.colorbutton_book)
         book_rect = book_text.get_rect(
         center = (WINDOW_WIDTH//2 - 350,
             WINDOW_HEIGHT//2 + 100 )
         )
 
-        font = pygame.font.Font(None, 60)
+        font = pygame.font.Font(None, 70)
         tutorial_text = font.render(f"Guide", True, self.colorbutton_tutorial)
         tutorial_rect = tutorial_text.get_rect(
             center = (WINDOW_WIDTH//2 - 350,
@@ -154,17 +154,18 @@ class Menu :
             self.mouse_alligned_Medium = Medium_rect.collidepoint((mouse_X, mouse_Y))
             self.mouse_alligned_Hard = Hard_rect.collidepoint((mouse_X, mouse_Y)) 
 
-            if self.mouse_alligned_Easy :
+            if self.mouse_alligned_Easy or self.difficulty == "Easy":
                 self.colorbutton_Easy = "yellow"
+               
             else:
-                self.colorbutton_Easy = "white" 
-    
-            if self.mouse_alligned_Medium:
+                self.colorbutton_Easy = "white"
+             
+            if self.mouse_alligned_Medium or self.difficulty == "Medium":
                 self.colorbutton_Medium = "yellow" 
             else:
                 self.colorbutton_Medium = "white" 
     
-            if self.mouse_alligned_Hard :
+            if self.mouse_alligned_Hard or self.difficulty == "Hard":
                 self.colorbutton_Hard = "yellow"
             else:
                 self.colorbutton_Hard = "white" 
@@ -184,22 +185,7 @@ class Menu :
             with open("savefile.json", "w") as savedata :
                 json.dump(data, savedata , indent = 4)
                      
-    def difficultychoice_highlights(self):
-
-        if self.difficulty == "Easy":
-            self.colorbutton_Easy = "yellow"
-        else:
-            self.colorbutton_Easy = "white"
-
-        if self.difficulty == "Medium":
-            self.colorbutton_Medium = "yellow" 
-        else:
-            self.colorbutton_Medium = "white"
-
-        if self.difficulty == "Hard":
-            self.colorbutton_Hard = "yellow"
-        else:
-            self.colorbutton_Hard = "white"
+    
 
 
     def button_highlights(self):
@@ -299,7 +285,7 @@ class Menu :
 
             self.buttonfunctions()
 
-            self.difficultychoice_highlights()
+          
 
 
             pygame.display.update()                
