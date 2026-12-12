@@ -14,7 +14,7 @@ class Practice():
         self.input = None
         self.clicking = False
 
-        self.formula = (300,300)
+        self.formula = (270,80)
 
         self.setup()
 
@@ -115,13 +115,23 @@ class Practice():
         elif self.thequestion in self.questions_examples:
             image = self.questions_examples[self.thequestion]
 
-        image =  pygame.transform.scale(image, (400,200))
+        image =  pygame.transform.scale(image, (700,300))
 
         
         
         self.display_surface.blit(image, self.formula)
 
+    def nextquest(self):
+        self.setup()
+        self.formula = (270, 80)
 
+    
+        self.buttonpressed = 0
+        self.input = None
+        
+        self.loselives = False
+    
+        self.questionsfunc()
 
     def buttons (self):
     
