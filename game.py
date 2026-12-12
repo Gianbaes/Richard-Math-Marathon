@@ -265,6 +265,11 @@ class Game:
             self.showbuttons_2 = self.showbuttons2.get_rect(center = (580,600 ))
             self.showbuttons_3 = self.showbuttons3.get_rect(center = (980,600 ))
 
+            #I figure inflate ip works here as I also used them in my obstacle and it works fine  12/12
+            self.showbuttons_1.inflate_ip(30,30)
+            self.showbuttons_2.inflate_ip(30,30)
+            self.showbuttons_3.inflate_ip(30,30)
+
             
             mouse_alligned_button1 = self.showbuttons_1.collidepoint((mouse_X, mouse_Y))
             mouse_alligned_button2 = self.showbuttons_2.collidepoint((mouse_X, mouse_Y))
