@@ -23,6 +23,12 @@ Gameboosts :
   -  2x Star (10% chance of spawnibg) > gives you double the stars DURATION = 20 SECS
   -  slowtime (10% chance of spawning) > slows down the time DURATION = 10 SECS
 
+Practice MODE
+ -  NO TIME
+ - NO SCORES
+ - REVEALS THE CORRECT ANSWER
+ - "CASUAL GAMEMODE"
+
 
 
 # Learnings 
