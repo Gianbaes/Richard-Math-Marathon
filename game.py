@@ -19,6 +19,7 @@ class Game:
         self.highscore = 0
         self.time = 0
         self.input = None
+        self.mutesound = False
   
         self.correct = False
         self.incorrect = False
@@ -245,7 +246,7 @@ class Game:
         
 
         for i in range(random.randint(1, 1)):
-            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [0,0,0,0,10 ]) [0] #percentage (note lso change NextRdEL)
+            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [0,0,0,10,0 ]) [0] #percentage (note lso change NextRdEL)
 
             self.RdEL_list.append({"type": self.TheRdEL,
                                     "x": 1100 + (i * 50),
@@ -1234,23 +1235,23 @@ class Game:
 
 #=================ELAPSE============================================================================================================
 
-            if self.doublestarduration != 0 : #delayy before 2xstar ruj out
-                self.doublestarelapsed = pygame.time.get_ticks() - self.doublestarduration
+            if self.doublestarduration != 0  and not self.pause : #delayy before 2xstar ruj out
+                self.doublestarelapsed += dt * 1000
                 
                 if self.doublestarelapsed >= 20000 :
                     self.doubledstars = False
                     self.doublestarduration = 0
 
 
-            if self.slowtimeduration != 0 : #delayy before slowtime ruj out
-                self.slowtimelapsed = pygame.time.get_ticks() - self.slowtimeduration
+            if self.slowtimeduration != 0  and not self.pause : #delayy before slowtime ruj out
+                self.slowtimelapsed  += dt * 1000
                 
                 if self.slowtimelapsed >= 10000 :
                     self.slowtime = False
                     self.slowtimeduration = 0
 
-            if self.shieldduration != 0 : #delayy before slowtime ruj out
-                self.shieldelapse = pygame.time.get_ticks() - self.shieldduration
+            if self.shieldduration != 0  and not self.pause : #delayy before slowtime ruj out
+                self.shieldelapse += dt * 1000 
                 
                 if self.shieldelapse >= 15000 :
                     self.shieldactive = False
@@ -1261,7 +1262,7 @@ class Game:
 #================== Duartion =======================================================================================================  
         
 
-            if self.doubledstars : #2xstar cooldown bar
+            if self.doubledstars  : #2xstar cooldown bar
 
                 self.doublestars_effect = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
                 self.doublestars_effect.fill ((50, 50, 0, 100))
@@ -1350,7 +1351,7 @@ class Game:
            
 #================================================================================================================================            
 
-            if  self.start and not self.state_lost and not self.pause:
+            if  self.start and not self.state_lost and not self.pause and not self.mutesound:
                 if not pygame.mixer.music.get_busy():
                     pygame.mixer.music.play(-1)
                  
