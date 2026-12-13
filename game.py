@@ -51,6 +51,7 @@ class Game:
         self.starcollected = 0    
 
         self.combo = 0 
+        self.lastcombo = self.combo
 
         self.running = True
         self.clicking = False
@@ -1057,30 +1058,22 @@ class Game:
             self.player.gravity = 2
             self.player.jumpheight = -25
 
-    def combotext(self, dt):
-        if self.combo >= 2:
+    def combotext(self):
+        if self.combo > self.lastcombo:
+            if self.combo >= 2 :
 
-            self.combofade = True 
-            self.combotime = 1
-            self.combo_y = 500
+                self.combofade = True 
+                self.combotime = 1.5
+                self.combo_y = 500
 
-        #fading text for lcombo  
-        if self.combotime > 0 :
+        self.lastcombo = self.combo
 
-            self.combotime -= dt
-
-            font = pygame.font.Font(None, 70)
-            combo_Text = font.render(f"{int(self.combo)}x COMBOO ", True, "Yellow")
-
-            combo_Text.set_alpha(int(255 * (self.combotime)))
-
-            self.display_surface.blit(combo_Text,  self.combo_y) 
         
 
          
 #==================================MAIN======================================================================================================
 
-    def run (self):
+    def run (self): 
 
         self.clicking = False
         while self.running:
@@ -1218,6 +1211,18 @@ class Game:
 
                 self.display_surface.blit(stars, (1105, self.stars_y) )
 
+            #fading text for lcombo  
+            if self.combotime > 0 :
+    
+                self.combotime -= dt
+    
+                font = pygame.font.Font(None, 70)
+                combo_Text = font.render(f"{int(self.combo)}x COMBOO ", True, "Yellow")
+    
+                combo_Text.set_alpha(int(255 * (self.combotime)))
+    
+                self.display_surface.blit(combo_Text, (900, self.combo_y)) 
+
             self.countdown()
             self.difficultyGAME()
 
@@ -1354,7 +1359,7 @@ class Game:
                 self.obstaclemovement()
                 self.loadingobstacle()
 
-                self.combotext(dt)
+                self.combotext()
                 
                 
                 self.loadingRdEL()
