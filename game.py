@@ -245,7 +245,7 @@ class Game:
         
 
         for i in range(random.randint(1, 1)):
-            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [1,6,1,1,1 ]) [0] #percentage (note lso change NextRdEL)
+            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [0,0,0,0,10 ]) [0] #percentage (note lso change NextRdEL)
 
             self.RdEL_list.append({"type": self.TheRdEL,
                                     "x": 1100 + (i * 50),
@@ -1044,6 +1044,9 @@ class Game:
     def slowdowntime(self):
 
         if self.slowtime:
+            self.slowtime_effect = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+            self.slowtime_effect.fill ((0, 0, 10, 100))
+            self.display_surface.blit(self.slowtime_effect, (0,0))
             self.questspeed = 3
             self.RdELspeed = 5
             self.obstaclespeed = 5
@@ -1259,6 +1262,11 @@ class Game:
         
 
             if self.doubledstars : #2xstar cooldown bar
+
+                self.doublestars_effect = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+                self.doublestars_effect.fill ((50, 50, 0, 100))
+                self.display_surface.blit(self.doublestars_effect, (0,0))
+
                 for RdEL in self.RdEL_list:    
                     image = self.RdEL["2xStar"]
                     image = pygame.transform.scale(image,(60, 50))
@@ -1308,6 +1316,11 @@ class Game:
 
 
             if self.shieldactive : #shield cooldown bar
+                self.shieldeffect_effect = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+                self.shieldeffect_effect.fill ((0, 50, 0, 100))
+                self.display_surface.blit(self.shieldeffect_effect, (0,0))
+
+
                 for RdEL in self.RdEL_list:    
                     image = self.RdEL["Shield"]
                     image = pygame.transform.scale(image,(60, 50))
