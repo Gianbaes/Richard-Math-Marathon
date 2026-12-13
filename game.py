@@ -44,7 +44,9 @@ class Game:
         self.starstime =  0
         self.stars_y = 0
 
-        self.starcollected = 0     
+        self.starcollected = 0    
+
+        self.combo = 0 
 
         self.running = True
         self.clicking = False
@@ -346,6 +348,7 @@ class Game:
             if self.input == self.answerforquest and self.delayBetweenQuest == 0 :
                 self.delayBetweenQuest = pygame.time.get_ticks()
                 self.score += 1
+                self.combo += 1
                 self.correct = True
 
                 
@@ -363,6 +366,7 @@ class Game:
                 if not self.shieldactive :
                     
                     self.lives -= 1
+                    self.combo = 0
                     self.incorrect = True
                     self.livesfade = True 
                     self.livestime = 1
@@ -821,6 +825,7 @@ class Game:
 
                     self.formula = newquestpos 
         if distance <= min_d and not self.incorrect :
+                self.combo = 0
                 if self.shieldactive:
                     self.shieldactive = False
                     self.incorrect = False
@@ -858,7 +863,7 @@ class Game:
         if distance <= min_d and not self.incorrect :              
             self.nextobstacle()           
         if self.obstaclerect.colliderect(self.player.rect) and not self.incorrect:
-
+            self.combo = 0
             if not self.shieldactive  :
                 self.delayBetweenobj = pygame.time.get_ticks()               
                 self.lives -= 1
@@ -1190,6 +1195,8 @@ class Game:
 
             self.countdown()
             self.difficultyGAME()
+
+            print(self.combo)
 
 
 #=================ELAPSE============================================================================================================

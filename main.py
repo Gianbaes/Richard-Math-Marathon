@@ -83,7 +83,7 @@ class Menu :
                     WINDOW_HEIGHT//2 + 200)
         )
 
-    #Lower Part =====================================================================
+     #Lower Part =====================================================================
         font = pygame.font.Font(None, 80)
         quit_text = font.render(f"Quit", True, self.colorbutton_quit)
         quit_rect = quit_text.get_rect(
