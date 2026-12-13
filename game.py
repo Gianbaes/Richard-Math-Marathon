@@ -40,6 +40,10 @@ class Game:
         self.livesgaintime =  0
         self.livesgain_y = 0
 
+        self.combofade = False 
+        self.combotime =  0
+        self.combo_y = 500
+
         self.starsfade = False 
         self.starstime =  0
         self.stars_y = 0
@@ -1053,6 +1057,27 @@ class Game:
             self.player.gravity = 2
             self.player.jumpheight = -25
 
+    def combotext(self, dt):
+        if self.combo >= 2:
+
+            self.combofade = True 
+            self.combotime = 1
+            self.combo_y = 500
+
+        #fading text for lcombo  
+        if self.combotime > 0 :
+
+            self.combotime -= dt
+
+            font = pygame.font.Font(None, 70)
+            combo_Text = font.render(f"{int(self.combo)}x COMBOO ", True, "Yellow")
+
+            combo_Text.set_alpha(int(255 * (self.combotime)))
+
+            self.display_surface.blit(combo_Text,  self.combo_y) 
+        
+
+         
 #==================================MAIN======================================================================================================
 
     def run (self):
@@ -1328,6 +1353,8 @@ class Game:
                 self.questionsfunc()
                 self.obstaclemovement()
                 self.loadingobstacle()
+
+                self.combotext(dt)
                 
                 
                 self.loadingRdEL()
