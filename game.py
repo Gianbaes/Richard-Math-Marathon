@@ -657,6 +657,7 @@ class Game:
             self.display_surface.blit(reset_text, reset_rect)
             self.display_surface.blit(quit_text, quit_rect)
 
+        #-----------------------==========-=-=-=-=-=-=-=-=-=-=-
         def pausemenu_settings():
             
             self.colorbutton = "white"
@@ -665,6 +666,7 @@ class Game:
             self.colorbutton_Medium = self.colorbutton
             self.colorbutton_Hard = self.colorbutton
             self.colorbutton_Back = self.colorbutton
+            self.colorbutton_mutesound = self.colorbutton
             
 
             self.pausebg_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
@@ -699,6 +701,12 @@ class Game:
             Hard_rect = Hard_text.get_rect(center =
                                                 (670,530)
                                         )
+
+            font = pygame.font.Font(None, 100)
+            mutesound_text = font.render(f"Mutesound", True, self.colorbutton_mutesound)
+            mutesound_rect = mutesound_text.get_rect(center =
+                                                (600,230)
+                                                    )
     
             font = pygame.font.Font(None, 100)
             Back_text = font.render(f"Back", True, self.colorbutton_Back)
@@ -711,6 +719,7 @@ class Game:
             self.mouse_alligned_Medium = Medium_rect.collidepoint((mouse_X, mouse_Y))
             self.mouse_alligned_Hard = Hard_rect.collidepoint((mouse_X, mouse_Y))
             self.mouse_alligned_Back = Back_rect.collidepoint((mouse_X, mouse_Y))
+            self.mouse_alligned_mutesound = mutesound_rect.collidepoint((mouse_X, mouse_Y))
             
 
             if self.mouse_alligned_Easy or self.difficulty == "Easy":
@@ -732,23 +741,41 @@ class Game:
                 self.colorbutton_Back = "yellow"
             else:
                 self.colorbutton_Back = "White"
-        
 
+            if self.mutesound :
+                self.colorbutton_mutesound  = "red"    
+            elif self.mouse_alligned_mutesound :
+                self.colorbutton_mutesound  = "yellow"
+            else:
+                self.colorbutton_mutesound  = "Green"
+
+        
+            
 
             Easy_text = font.render(f"Easy", True, self.colorbutton_Easy)
             Medium_text = font.render(f"Medium", True, self.colorbutton_Medium)
             Hard_text = font.render(f"Hard", True, self.colorbutton_Hard)
             Back_text = font.render(f"Back", True, self.colorbutton_Back)
+            mutesound_text = font.render(f"Mutesound", True, self.colorbutton_mutesound)
     
     
             self.display_surface.blit(Easy_text, Easy_rect)
             self.display_surface.blit(Medium_text, Medium_rect)
             self.display_surface.blit(Hard_text, Hard_rect)
             self.display_surface.blit(Back_text, Back_rect)
+            self.display_surface.blit(mutesound_text, mutesound_rect)
 
 
             if self.mouse_alligned_Back and clicking == True :
                 self.settings_open = False
+
+            if self.mouse_alligned_mutesound and clicking == True and not self.mutesound :
+                pygame.mixer.music.pause()
+                self.mutesound = True
+            elif self.mouse_alligned_mutesound and clicking == True and self.mutesound :
+                pygame.mixer.music.unpause()
+                self.mutesound = False
+           
             if self.mouse_alligned_Easy and self.clicking == True:
                 self.difficulty = "Easy"
             if self.mouse_alligned_Medium and self.clicking == True:
@@ -772,6 +799,7 @@ class Game:
             self.pause = False
         if self.mouse_alligned_settings and clicking == True and not self.settings_open :
             self.settings_open = True
+            clicking = False
             
         if self.mouse_alligned_reset and clicking == True :
             pygame.quit()
@@ -1230,8 +1258,7 @@ class Game:
             self.countdown()
             self.difficultyGAME()
 
-            print(self.combo)
-
+        
 
 #=================ELAPSE============================================================================================================
 
@@ -1355,7 +1382,7 @@ class Game:
                 if not pygame.mixer.music.get_busy():
                     pygame.mixer.music.play(-1)
                  
-            if self.pause or self.state_lost:
+            if self.pause or self.state_lost or self.mutesound:
                 pygame.mixer.music.pause()
             else:
                 pygame.mixer.music.unpause()
