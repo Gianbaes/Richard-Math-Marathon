@@ -66,8 +66,12 @@ class Game:
 
       
         self.loselives = False
+
         self.pause = False
         self.settings_open = False
+        self.settings_difficulty_open = False
+
+
         self.losethegame = False
         self.state_lost = False
         self.gamerunning = True
@@ -667,14 +671,104 @@ class Game:
 
 #===============================SETTINGS==========================================================================
         def pausemenu_settings():
-            
+
+
+            def pausemenu_settings_difficulty():
+                self.colorbutton = "white"
+                                        
+                self.colorbutton_Easy = self.colorbutton
+                self.colorbutton_Medium = self.colorbutton
+                self.colorbutton_Hard = self.colorbutton
+                self.colorbutton_Back = self.colorbutton
+
+                self.pausebg_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+                self.pausebg_dark.fill ((0, 0, 0, 100))
+                self.display_surface.blit(self.pausebg_dark, (0,0))
+
+                menupause = pygame.Rect(0, 0, 400, 550)
+                menupause.center = (
+                        WINDOW_WIDTH // 2,
+                        WINDOW_HEIGHT // 2
+                )
+        
+                pygame.draw.rect(self.display_surface,(0, 0, 15), menupause, border_radius = 20)
+        
+                mouse_X, mouse_Y = pygame.mouse.get_pos()
+
+                font = pygame.font.Font(None, 100)
+                Easy_text = font.render(f"Easy", True, self.colorbutton_Easy)
+                Easy_rect = Easy_text.get_rect(center =
+                                                    (670,330)
+                                            )
+        
+                font = pygame.font.Font(None, 100)
+                Medium_text = font.render(f"Medium", True, self.colorbutton_Medium)
+                Medium_rect = Medium_text.get_rect(center =
+                                                    (670,430)
+                                            )
+                
+                font = pygame.font.Font(None, 100)
+                Hard_text = font.render(f"Hard", True, self.colorbutton_Hard)
+                Hard_rect = Hard_text.get_rect(center =
+                                                    (670,530)
+                                            )
+
+                font = pygame.font.Font(None, 100)
+                Back_text = font.render(f"Back", True, self.colorbutton_Back)
+                Back_rect = Back_text.get_rect(center =
+                                                    (600,130)
+                                            )
+
+                self.mouse_alligned_Easy = Easy_rect.collidepoint((mouse_X, mouse_Y))
+                self.mouse_alligned_Medium = Medium_rect.collidepoint((mouse_X, mouse_Y))
+                self.mouse_alligned_Hard = Hard_rect.collidepoint((mouse_X, mouse_Y))
+
+                if self.mouse_alligned_Easy or self.difficulty == "Easy":
+                    self.colorbutton_Easy = "yellow"
+                else:
+                    self.colorbutton_Easy = "White" 
+        
+                if self.mouse_alligned_Medium or self.difficulty == "Medium":
+                    self.colorbutton_Medium = "yellow"
+                else:
+                    self.colorbutton_Medium = "White" 
+        
+                if self.mouse_alligned_Hard or self.difficulty == "Hard" :
+                    self.colorbutton_Hard = "yellow"
+                else:
+                    self.colorbutton_Hard = "White"
+        
+                if self.mouse_alligned_Back :
+                    self.colorbutton_Back = "yellow"
+                else:
+                    self.colorbutton_Back = "White"
+
+                Easy_text = font.render(f"Easy", True, self.colorbutton_Easy)
+                Medium_text = font.render(f"Medium", True, self.colorbutton_Medium)
+                Hard_text = font.render(f"Hard", True, self.colorbutton_Hard)
+                Back_text = font.render(f"Back", True, self.colorbutton_Back)
+
+                self.display_surface.blit(Easy_text, Easy_rect)
+                self.display_surface.blit(Medium_text, Medium_rect)
+                self.display_surface.blit(Hard_text, Hard_rect)
+                self.display_surface.blit(Back_text, Back_rect)
+
+                if self.mouse_alligned_Back and clicking == True :
+                    self.settings_difficulty_open = False  
+                    pass
+
+                if self.mouse_alligned_Easy and self.clicking == True:
+                    self.difficulty = "Easy"
+                if self.mouse_alligned_Medium and self.clicking == True:
+                    self.difficulty = "Medium"
+                if self.mouse_alligned_Hard and self.clicking == True:
+                    self.difficulty = "Hard"
+
             self.colorbutton = "white"
-                        
-            self.colorbutton_Easy = self.colorbutton
-            self.colorbutton_Medium = self.colorbutton
-            self.colorbutton_Hard = self.colorbutton
-            self.colorbutton_Back = self.colorbutton
+           
             self.colorbutton_mutesound = self.colorbutton
+            self.colorbutton_difficulty = self.colorbutton
+            self.colorbutton_Back = self.colorbutton
             
 
             self.pausebg_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
@@ -692,28 +786,18 @@ class Game:
             mouse_X, mouse_Y = pygame.mouse.get_pos()
             
     
-            font = pygame.font.Font(None, 100)
-            Easy_text = font.render(f"Easy", True, self.colorbutton_Easy)
-            Easy_rect = Easy_text.get_rect(center =
-                                                (670,330)
-                                        )
-    
-            font = pygame.font.Font(None, 100)
-            Medium_text = font.render(f"Medium", True, self.colorbutton_Medium)
-            Medium_rect = Medium_text.get_rect(center =
-                                                (670,430)
-                                        )
             
-            font = pygame.font.Font(None, 100)
-            Hard_text = font.render(f"Hard", True, self.colorbutton_Hard)
-            Hard_rect = Hard_text.get_rect(center =
-                                                (670,530)
-                                        )
 
             font = pygame.font.Font(None, 100)
             mutesound_text = font.render(f"Mutesound", True, self.colorbutton_mutesound)
             mutesound_rect = mutesound_text.get_rect(center =
                                                 (600,230)
+                                                    )
+            
+            font = pygame.font.Font(None, 100)
+            difficulty_settings_text = font.render(f"Difficulty", True, self.colorbutton_difficulty)
+            difficulty_settings_rect = difficulty_settings_text.get_rect(center =
+                                                (600,330)
                                                     )
     
             font = pygame.font.Font(None, 100)
@@ -723,32 +807,11 @@ class Game:
                                         )
     
     
-            self.mouse_alligned_Easy = Easy_rect.collidepoint((mouse_X, mouse_Y))
-            self.mouse_alligned_Medium = Medium_rect.collidepoint((mouse_X, mouse_Y))
-            self.mouse_alligned_Hard = Hard_rect.collidepoint((mouse_X, mouse_Y))
+        
             self.mouse_alligned_Back = Back_rect.collidepoint((mouse_X, mouse_Y))
             self.mouse_alligned_mutesound = mutesound_rect.collidepoint((mouse_X, mouse_Y))
+            self.mouse_alligned_difficulty_settings = difficulty_settings_rect.collidepoint((mouse_X, mouse_Y))
             
-
-            if self.mouse_alligned_Easy or self.difficulty == "Easy":
-                self.colorbutton_Easy = "yellow"
-            else:
-                self.colorbutton_Easy = "White" 
-    
-            if self.mouse_alligned_Medium or self.difficulty == "Medium":
-                self.colorbutton_Medium = "yellow"
-            else:
-                self.colorbutton_Medium = "White" 
-    
-            if self.mouse_alligned_Hard or self.difficulty == "Hard" :
-                self.colorbutton_Hard = "yellow"
-            else:
-                self.colorbutton_Hard = "White"
-    
-            if self.mouse_alligned_Back :
-                self.colorbutton_Back = "yellow"
-            else:
-                self.colorbutton_Back = "White"
 
 
 
@@ -757,21 +820,15 @@ class Game:
             else:
                 self.colorbutton_mutesound  = "Green"
 
-        
-            
-
-            Easy_text = font.render(f"Easy", True, self.colorbutton_Easy)
-            Medium_text = font.render(f"Medium", True, self.colorbutton_Medium)
-            Hard_text = font.render(f"Hard", True, self.colorbutton_Hard)
+    
             Back_text = font.render(f"Back", True, self.colorbutton_Back)
             mutesound_text = font.render(f"Mutesound", True, self.colorbutton_mutesound)
+            difficulty_settings_text = font.render(f"Difficulty", True, self.colorbutton_difficulty)
     
     
-            self.display_surface.blit(Easy_text, Easy_rect)
-            self.display_surface.blit(Medium_text, Medium_rect)
-            self.display_surface.blit(Hard_text, Hard_rect)
             self.display_surface.blit(Back_text, Back_rect)
             self.display_surface.blit(mutesound_text, mutesound_rect)
+            self.display_surface.blit(difficulty_settings_text, difficulty_settings_rect)
 
 
             if self.mouse_alligned_Back and clicking == True :
@@ -783,13 +840,13 @@ class Game:
             elif self.mouse_alligned_mutesound and clicking == True and self.mutesound :
                 pygame.mixer.music.unpause()
                 self.mutesound = False
-           
-            if self.mouse_alligned_Easy and self.clicking == True:
-                self.difficulty = "Easy"
-            if self.mouse_alligned_Medium and self.clicking == True:
-                self.difficulty = "Medium"
-            if self.mouse_alligned_Hard and self.clicking == True:
-                self.difficulty = "Hard"
+
+            if self.mouse_alligned_difficulty_settings and clicking == True and not self.settings_difficulty_open :
+                self.settings_difficulty_open = True
+                clicking = False
+
+            if self.settings_difficulty_open:
+                pausemenu_settings_difficulty()
 
 
             with open("savefile.json", "r") as savedata :
@@ -800,6 +857,9 @@ class Game:
             
             with open("savefile.json", "w") as savedata :
                 json.dump(data, savedata , indent = 4)
+
+                
+
 
 
                  
@@ -832,6 +892,7 @@ class Game:
         
         if self.settings_open:
             pausemenu_settings()
+        
 
         
 
