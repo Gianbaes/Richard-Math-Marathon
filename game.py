@@ -19,7 +19,6 @@ class Game:
         self.highscore = 0
         self.time = 0
         self.input = None
-        self.mutesound = False
   
         self.correct = False
         self.incorrect = False
@@ -100,7 +99,7 @@ class Game:
 
         if not os.path.exists("savefile.json") or os.path.getsize("savefile.json") == 0:
             with open("savefile.json", "w") as f :  
-                    json.dump({"HIGH_SCORE": 0, "STARS" : 0, "DIFFICULTY" : "Easy"}, f)     
+                    json.dump({"HIGH_SCORE": 0, "STARS" : 0, "DIFFICULTY" : "Easy", "MUTE_SOUND" : False}, f)     
 
         if os.path.exists("savefile.json"):
             with open("savefile.json", "r") as savedata :
@@ -109,6 +108,7 @@ class Game:
                     self.highscore = data["HIGH_SCORE"]
                     self.starcollected = data["STARS"]
                     self.difficulty = data["DIFFICULTY"]
+                    self.mutesound = data["MUTE_SOUND"]
 
         
         pygame.mixer.music.load(os.path.join(BASE_DIR, 'data', 'music', 'Bgmusic.wav'))
@@ -665,7 +665,7 @@ class Game:
             self.display_surface.blit(reset_text, reset_rect)
             self.display_surface.blit(quit_text, quit_rect)
 
-        #-----------------------==========-=-=-=-=-=-=-=-=-=-=-
+#===============================SETTINGS==========================================================================
         def pausemenu_settings():
             
             self.colorbutton = "white"
@@ -750,10 +750,10 @@ class Game:
             else:
                 self.colorbutton_Back = "White"
 
+
+
             if self.mutesound :
                 self.colorbutton_mutesound  = "red"    
-            elif self.mouse_alligned_mutesound :
-                self.colorbutton_mutesound  = "yellow"
             else:
                 self.colorbutton_mutesound  = "Green"
 
@@ -791,10 +791,12 @@ class Game:
             if self.mouse_alligned_Hard and self.clicking == True:
                 self.difficulty = "Hard"
 
+
             with open("savefile.json", "r") as savedata :
                 data = json.load(savedata)
 
             data["DIFFICULTY"] = self.difficulty
+            data["MUTE_SOUND"] = self.mutesound
             
             with open("savefile.json", "w") as savedata :
                 json.dump(data, savedata , indent = 4)

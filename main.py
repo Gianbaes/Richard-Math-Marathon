@@ -41,7 +41,7 @@ class Menu :
 
         if not os.path.exists("savefile.json") or os.path.getsize("savefile.json") == 0:
             with open("savefile.json", "w") as f :  
-                    json.dump({"HIGH_SCORE": 0, "STARS" : 0, "DIFFICULTY" : "Easy"}, f)   
+                    json.dump({"HIGH_SCORE": 0, "STARS" : 0, "DIFFICULTY" : "Easy", "MUTE_SOUND" : False}, f)  
 
         if os.path.exists("savefile.json"):
             with open("savefile.json", "r") as savedata :
