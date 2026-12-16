@@ -45,6 +45,12 @@ class Game:
         self.combotime =  0
         self.combo_y = 500
 
+        self.RdEL_textfade = False 
+        self.RdEL_texttime =  0
+        self.RdEL_text_y = 100
+
+        self.receivedRdEL = "None"
+
         self.starsfade = False 
         self.starstime =  0
         self.stars_y = 0
@@ -958,6 +964,8 @@ class Game:
                 self.nextRdEL(RdEL)  
 
             if RdEL["rect"].colliderect(self.player.rect):
+                self.textRdEL(RdEL)
+
                 if RdEL["type"] == "star":
                     self.starcollection()
                     self.starsfade = True 
@@ -1025,6 +1033,26 @@ class Game:
         RdEL["rect"].topleft = (RdEL["x"], RdEL["y"] )
             
         self.loadingRdEL()    
+
+    def textRdEL(self, RdEL):
+            
+            self.RdEL_textfade = True 
+            self.RdEL_texttime = 2
+            self.RdEL_text_y = 100
+            if RdEL["type"] == "2xStar":
+                self.receivedRdEL = "2x stars"
+            elif RdEL["type"] == "Slow":
+                self.receivedRdEL = "Slow Time"
+            elif RdEL["type"] == "Shield":
+                self.receivedRdEL = "Shield"
+            else:
+                self.receivedRdEL = "None"
+                self.RdEL_textfade = False
+                self.RdEL_texttime = 0
+                self.RdEL_text_y = 250
+
+            
+          
 
     def nextobstacle(self):
         self.theobstacle = random.choice(list(self.obstacle.keys()))
@@ -1243,7 +1271,7 @@ class Game:
 
                 self.display_surface.blit(stars, (1105, self.stars_y) )
 
-            #fading text for lcombo  
+            #fading text for combo  
             if self.combotime > 0 :
     
                 self.combotime -= dt
@@ -1254,6 +1282,17 @@ class Game:
                 combo_Text.set_alpha(int(255 * (self.combotime)))
     
                 self.display_surface.blit(combo_Text, (900, self.combo_y)) 
+
+            if self.RdEL_texttime > 0 :
+                
+                self.RdEL_texttime -= dt
+    
+                font = pygame.font.Font(None, 70)
+                RdEL_texttime = font.render(f"Gained {self.receivedRdEL}" , True, "Green")
+    
+                RdEL_texttime.set_alpha(int(255 * (self.RdEL_texttime)))
+    
+                self.display_surface.blit(RdEL_texttime, (760, self.RdEL_text_y))
 
             self.countdown()
             self.difficultyGAME()
@@ -1401,6 +1440,7 @@ class Game:
                 self.loadingobstacle()
 
                 self.combotext()
+   
                 
                 
                 self.loadingRdEL()
