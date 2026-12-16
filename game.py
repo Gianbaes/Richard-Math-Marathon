@@ -50,6 +50,7 @@ class Game:
         self.RdEL_text_y = 100
 
         self.receivedRdEL = "None"
+        self.receivedRdEL_duration = "None"
 
         self.starsfade = False 
         self.starstime =  0
@@ -1041,19 +1042,22 @@ class Game:
             self.RdEL_text_y = 100
             if RdEL["type"] == "2xStar":
                 self.receivedRdEL = "2x stars"
+                self.receivedRdEL_duration = "20s"
             elif RdEL["type"] == "Slow":
                 self.receivedRdEL = "Slow Time"
+                self.receivedRdEL_duration = "10s"
             elif RdEL["type"] == "Shield":
                 self.receivedRdEL = "Shield"
+                self.receivedRdEL_duration = "15s"
             else:
                 self.receivedRdEL = "None"
+                self.receivedRdEL_duration = "None"
                 self.RdEL_textfade = False
                 self.RdEL_texttime = 0
                 self.RdEL_text_y = 250
 
             
           
-
     def nextobstacle(self):
         self.theobstacle = random.choice(list(self.obstacle.keys()))
     
@@ -1287,12 +1291,12 @@ class Game:
                 
                 self.RdEL_texttime -= dt
     
-                font = pygame.font.Font(None, 70)
-                RdEL_texttime = font.render(f"Gained {self.receivedRdEL}" , True, "Green")
+                font = pygame.font.Font(None, 80)
+                RdEL_texttime = font.render(f"Gained {self.receivedRdEL} for {self.receivedRdEL_duration}" , True, "Green")
     
                 RdEL_texttime.set_alpha(int(255 * (self.RdEL_texttime)))
     
-                self.display_surface.blit(RdEL_texttime, (760, self.RdEL_text_y))
+                self.display_surface.blit(RdEL_texttime, (700, self.RdEL_text_y))
 
             self.countdown()
             self.difficultyGAME()
