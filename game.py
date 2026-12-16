@@ -757,7 +757,7 @@ class Game:
 
                 if self.mouse_alligned_BackToSettings and clicking == True :
                     self.settings_difficulty_open = False
-                    
+                    clicking = False
                      
 
                 if self.mouse_alligned_Easy and clicking == True:
@@ -775,7 +775,7 @@ class Game:
 
                 self.pausebg_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
                 self.pausebg_dark.fill ((0, 0, 0, 100))
-                #self.display_surface.blit(self.pausebg_dark, (0,0))
+                self.display_surface.blit(self.pausebg_dark, (0,0))
         
                 menupause = pygame.Rect(0, 0, 400, 550)
                 menupause.center = (
@@ -794,15 +794,15 @@ class Game:
                                                         )
 
                 font = pygame.font.Font(None, 50)
-                mutesound_text = font.render(f"Mute", True, "Green")
+                mutesound_text = font.render("Mute", True, "Green")
                 mutesound_rect = mutesound_text.get_rect(center =
-                                                    (630,330)
+                                                    (630,280)
                                                         )
 
                 font = pygame.font.Font(None, 50)
-                unmutesound_text = font.render(f"Unmute", True, "Red")
+                unmutesound_text = font.render("Unmute", True, "Red")
                 unmutesound_rect = unmutesound_text.get_rect(center =
-                                                    (630,330)
+                                                    (630,280)
                                                         )
                 
 
@@ -844,9 +844,11 @@ class Game:
                 if self.mouse_alligned_mutesound and clicking == True and not self.mutesound :
                     pygame.mixer.music.pause()
                     self.mutesound = True
-                elif self.mouse_alligned_unmutesound and clicking == True and self.mutesound :
+                    clicking = False
+                if self.mouse_alligned_unmutesound and clicking == True and self.mutesound :
                     pygame.mixer.music.unpause()
                     self.mutesound = False
+                    clicking = False
 
 
             self.colorbutton = "white"
@@ -923,7 +925,7 @@ class Game:
             self.display_surface.blit(difficulty_settings_text, difficulty_settings_rect)
 
 
-            if self.mouse_alligned_Back and clicking == True and not self.settings_difficulty_open:
+            if self.mouse_alligned_Back and clicking == True and not self.settings_difficulty_open and not self.settings_music_open and not self.settings_difficulty_open :
                 self.settings_open = False
                 clicking = False
                 
@@ -932,7 +934,7 @@ class Game:
                 self.settings_difficulty_open = True
                 clicking = False
 
-            if self.mouse_alligned_Music and clicking == True and not self.settings_music_open :
+            if self.mouse_alligned_Music and clicking == True and not self.settings_music_open and not self.settings_music_open :
                 self.settings_music_open = True
                 clicking = False
                             
