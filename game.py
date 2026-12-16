@@ -44,13 +44,14 @@ class Game:
         self.combofade = False 
         self.combotime =  0
         self.combo_y = 500
-
+#========================RdEL received text========================
         self.RdEL_textfade = False 
         self.RdEL_texttime =  0
         self.RdEL_text_y = 100
 
         self.receivedRdEL = "None"
         self.receivedRdEL_duration = "None"
+        self.receivedRdEL_color = "None"
 
         self.starsfade = False 
         self.starstime =  0
@@ -1034,30 +1035,7 @@ class Game:
         RdEL["rect"].topleft = (RdEL["x"], RdEL["y"] )
             
         self.loadingRdEL()    
-
-    def textRdEL(self, RdEL):
-            
-            self.RdEL_textfade = True 
-            self.RdEL_texttime = 2
-            self.RdEL_text_y = 100
-            if RdEL["type"] == "2xStar":
-                self.receivedRdEL = "2x stars"
-                self.receivedRdEL_duration = "20s"
-            elif RdEL["type"] == "Slow":
-                self.receivedRdEL = "Slow Time"
-                self.receivedRdEL_duration = "10s"
-            elif RdEL["type"] == "Shield":
-                self.receivedRdEL = "Shield"
-                self.receivedRdEL_duration = "15s"
-            else:
-                self.receivedRdEL = "None"
-                self.receivedRdEL_duration = "None"
-                self.RdEL_textfade = False
-                self.RdEL_texttime = 0
-                self.RdEL_text_y = 250
-
-            
-          
+        
     def nextobstacle(self):
         self.theobstacle = random.choice(list(self.obstacle.keys()))
     
@@ -1077,7 +1055,6 @@ class Game:
         self.obstaclerect.topleft = (self.obstacle_pos[0] + 10, self.obstacle_pos[1] + 30)
 
         self.obstaclerect.inflate_ip(-40, -50)
-
 
 
     def difficultyGAME(self):
@@ -1132,6 +1109,29 @@ class Game:
 
         self.lastcombo = self.combo
 
+    def textRdEL(self, RdEL):
+                
+        self.RdEL_textfade = True 
+        self.RdEL_texttime = 2
+        self.RdEL_text_y = 100
+        if RdEL["type"] == "2xStar":
+            self.receivedRdEL = "2x stars"
+            self.receivedRdEL_duration = "20s"
+            self.receivedRdEL_color = "Yellow"
+        elif RdEL["type"] == "Slow":
+            self.receivedRdEL = "Slow Time"
+            self.receivedRdEL_duration = "10s"
+            self.receivedRdEL_color = "Gray"
+        elif RdEL["type"] == "Shield":
+            self.receivedRdEL = "Shield"
+            self.receivedRdEL_duration = "15s"
+            self.receivedRdEL_color = "Green"
+        else:
+            self.receivedRdEL = "None"
+            self.receivedRdEL_duration = "None"
+            self.RdEL_textfade = False
+            self.RdEL_texttime = 0
+            self.RdEL_text_y = 250
         
 
          
@@ -1292,7 +1292,7 @@ class Game:
                 self.RdEL_texttime -= dt
     
                 font = pygame.font.Font(None, 80)
-                RdEL_texttime = font.render(f"Gained {self.receivedRdEL} for {self.receivedRdEL_duration}" , True, "Green")
+                RdEL_texttime = font.render(f"Gained {self.receivedRdEL}[{self.receivedRdEL_duration}] " , True,  self.receivedRdEL_color)
     
                 RdEL_texttime.set_alpha(int(255 * (self.RdEL_texttime)))
     
