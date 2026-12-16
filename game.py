@@ -759,14 +759,14 @@ class Game:
                     
                      
 
-                if self.mouse_alligned_Easy and self.clicking == True:
+                if self.mouse_alligned_Easy and clicking == True:
                     self.difficulty = "Easy"
-                if self.mouse_alligned_Medium and self.clicking == True:
+                if self.mouse_alligned_Medium and clicking == True:
                     self.difficulty = "Medium"
-                if self.mouse_alligned_Hard and self.clicking == True:
+                if self.mouse_alligned_Hard and clicking == True:
                     self.difficulty = "Hard"
 
-                    
+
 
             self.colorbutton = "white"
            
