@@ -770,11 +770,12 @@ class Game:
             def pausemenu_settings_music(self, clicking):
                 self.colorbutton = "white"
 
-                self.colorbutton_mutesound = self.colorbutton
+                self.colorbutton_background_sound = self.colorbutton
+                self.colorbutton_BackToSettings = self.colorbutton
 
                 self.pausebg_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
                 self.pausebg_dark.fill ((0, 0, 0, 100))
-                self.display_surface.blit(self.pausebg_dark, (0,0))
+                #self.display_surface.blit(self.pausebg_dark, (0,0))
         
                 menupause = pygame.Rect(0, 0, 400, 550)
                 menupause.center = (
@@ -786,11 +787,24 @@ class Game:
         
                 mouse_X, mouse_Y = pygame.mouse.get_pos()
 
-                font = pygame.font.Font(None, 100)
-                mutesound_text = font.render(f"Mutesound", True, self.colorbutton_mutesound)
-                mutesound_rect = mutesound_text.get_rect(center =
-                                                    (630,230)
+                font = pygame.font.Font(None, 50)
+                background_sound_text = font.render(f"BackgroundSound", True, self.colorbutton_background_sound)
+                background_sound_rect = background_sound_text.get_rect(center =
+                                                    (600,230)
                                                         )
+
+                font = pygame.font.Font(None, 50)
+                mutesound_text = font.render(f"Mute", True, "Green")
+                mutesound_rect = mutesound_text.get_rect(center =
+                                                    (630,330)
+                                                        )
+
+                font = pygame.font.Font(None, 50)
+                unmutesound_text = font.render(f"Unmute", True, "Red")
+                unmutesound_rect = unmutesound_text.get_rect(center =
+                                                    (630,330)
+                                                        )
+                
 
                 font = pygame.font.Font(None, 100)
                 BackToSettings_text = font.render(f"Back", True, self.colorbutton_BackToSettings)
@@ -799,7 +813,10 @@ class Game:
                                             )
 
                 self.mouse_alligned_BackToSettings = BackToSettings_rect.collidepoint((mouse_X, mouse_Y))
+                self.mouse_alligned_background_sound = background_sound_rect.collidepoint((mouse_X, mouse_Y))
+
                 self.mouse_alligned_mutesound = mutesound_rect.collidepoint((mouse_X, mouse_Y))
+                self.mouse_alligned_unmutesound = unmutesound_rect.collidepoint((mouse_X, mouse_Y))
 
                 if self.mouse_alligned_BackToSettings :
                     self.colorbutton_BackToSettings = "yellow"
@@ -808,18 +825,26 @@ class Game:
 
 
                 BackToSettings_text = font.render(f"Back", True, self.colorbutton_BackToSettings)
-                mutesound_text = font.render(f"Mutesound", True, self.colorbutton_mutesound)
+
+                font = pygame.font.Font(None, 50)
+                background_sound_text = font.render(f"Background Sound", True, self.colorbutton_background_sound)
 
                 self.display_surface.blit(BackToSettings_text, BackToSettings_rect)
-                self.display_surface.blit(mutesound_text, mutesound_rect)
+                self.display_surface.blit(background_sound_text, background_sound_rect)
+
+                if not self.mutesound :
+                    self.display_surface.blit(mutesound_text, mutesound_rect)
+                else:
+                    self.display_surface.blit(unmutesound_text, unmutesound_rect)
 
                 if self.mouse_alligned_BackToSettings and clicking == True :
                     self.settings_music_open = False
+                    clicking = False
 
                 if self.mouse_alligned_mutesound and clicking == True and not self.mutesound :
                     pygame.mixer.music.pause()
                     self.mutesound = True
-                elif self.mouse_alligned_mutesound and clicking == True and self.mutesound :
+                elif self.mouse_alligned_unmutesound and clicking == True and self.mutesound :
                     pygame.mixer.music.unpause()
                     self.mutesound = False
 
@@ -928,9 +953,6 @@ class Game:
                 json.dump(data, savedata , indent = 4)
 
                 
-
-
-
                  
      #============IF conditions====================================
         
