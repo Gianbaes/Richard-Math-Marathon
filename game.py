@@ -67,6 +67,8 @@ class Game:
       
         self.loselives = False
 
+        self.toggle_hitbox = True
+
         self.pause = False
         self.settings_open = False
         self.settings_difficulty_open = False
@@ -856,6 +858,8 @@ class Game:
             self.colorbutton_Music = self.colorbutton
             self.colorbutton_difficulty = self.colorbutton
             self.colorbutton_Back = self.colorbutton
+            self.colorbutton_hitboxON = "green"
+            self.colorbutton_hitboxOFF = "red"
             
 
             self.pausebg_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
@@ -886,6 +890,18 @@ class Game:
             difficulty_settings_rect = difficulty_settings_text.get_rect(center =
                                                 (600,330)
                                                     )
+
+            font = pygame.font.Font(None, 100)
+            hitbox_on_text = font.render(f"Hitbox_ON", True, self.colorbutton_hitboxON)
+            hitbox_on_rect = hitbox_on_text.get_rect(center =
+                                                (600,430)
+                                                    )
+
+            font = pygame.font.Font(None, 100)
+            hitbox_off_text = font.render(f"Hitbox_OFF", True, self.colorbutton_hitboxOFF)
+            hitbox_off_rect = hitbox_off_text.get_rect(center =
+                                                (600,430)
+                                                    )
     
             font = pygame.font.Font(None, 100)
             Back_text = font.render(f"Back", True, self.colorbutton_Back)
@@ -898,6 +914,8 @@ class Game:
             self.mouse_alligned_Back = Back_rect.collidepoint((mouse_X, mouse_Y))
             self.mouse_alligned_Music = Music_rect.collidepoint((mouse_X, mouse_Y))
             self.mouse_alligned_difficulty_settings = difficulty_settings_rect.collidepoint((mouse_X, mouse_Y))
+            self.mouse_alligned_hitbox_on = hitbox_on_rect.collidepoint((mouse_X, mouse_Y))
+            self.mouse_alligned_hitbox_off = hitbox_off_rect.collidepoint((mouse_X, mouse_Y))
             
             if self.mouse_alligned_Back :
                 self.colorbutton_Back = "yellow"
@@ -914,15 +932,24 @@ class Game:
             else:
                 self.colorbutton_Music = "white"
 
+            
+
     
             Back_text = font.render(f"Back", True, self.colorbutton_Back)
             Music_text = font.render(f"Music", True, self.colorbutton_Music)
             difficulty_settings_text = font.render(f"Difficulty", True, self.colorbutton_difficulty)
+            hitbox_on_text = font.render(f"Hitbox_ON", True, self.colorbutton_hitboxON)
+            hitbox_off_text = font.render(f"Hitbox_OFF", True, self.colorbutton_hitboxOFF)
     
     
             self.display_surface.blit(Back_text, Back_rect)
             self.display_surface.blit(Music_text, Music_rect)
             self.display_surface.blit(difficulty_settings_text, difficulty_settings_rect)
+
+            if self.toggle_hitbox :
+                self.display_surface.blit(hitbox_on_text, hitbox_on_rect)
+            else:
+                self.display_surface.blit(hitbox_off_text, hitbox_off_rect)
 
 
             if self.mouse_alligned_Back and clicking == True and not self.settings_difficulty_open and not self.settings_music_open and not self.settings_difficulty_open :
@@ -937,7 +964,14 @@ class Game:
             if self.mouse_alligned_Music and clicking == True and not self.settings_music_open and not self.settings_music_open :
                 self.settings_music_open = True
                 clicking = False
-                            
+
+            if self.mouse_alligned_hitbox_on and clicking == True and self.toggle_hitbox:
+                self.toggle_hitbox = False
+                clicking = False
+
+            if self.mouse_alligned_hitbox_off and clicking == True and not self.toggle_hitbox:
+                self.toggle_hitbox = True
+                clicking = False
 
             if self.settings_difficulty_open:
                 pausemenu_settings_difficulty(self, clicking)
@@ -1044,8 +1078,9 @@ class Game:
         
 
         distance = obstaclepos.distance_to(target)
-        
-        pygame.draw.rect(self.display_surface, (255,0,0), self.obstaclerect, 2) 
+
+        if self.toggle_hitbox:
+            pygame.draw.rect(self.display_surface, (255,0,0), self.obstaclerect, 2) 
 
         if not self.state_lost and not self.pause: 
 
@@ -1103,8 +1138,9 @@ class Game:
             
 
             distanced = RdELpos.distance_to(target)
-            
-            pygame.draw.rect(self.display_surface, (255,0,0), RdEL["rect"], 2) 
+
+            if self.toggle_hitbox:
+                pygame.draw.rect(self.display_surface, (255,0,0), RdEL["rect"], 2) 
 
             if not self.state_lost and not self.pause: 
 
