@@ -67,8 +67,6 @@ class Game:
       
         self.loselives = False
 
-        self.toggle_hitbox = True
-
         self.pause = False
         self.settings_open = False
         self.settings_difficulty_open = False
@@ -106,7 +104,7 @@ class Game:
 
         if not os.path.exists("savefile.json") or os.path.getsize("savefile.json") == 0:
             with open("savefile.json", "w") as f :  
-                    json.dump({"HIGH_SCORE": 0, "STARS" : 0, "DIFFICULTY" : "Easy", "MUTE_SOUND" : False}, f)     
+                    json.dump({"HIGH_SCORE": 0, "STARS" : 0, "DIFFICULTY" : "Easy", "MUTE_SOUND" : False, "HITBOX_ON" : False}, f)     
 
         if os.path.exists("savefile.json"):
             with open("savefile.json", "r") as savedata :
@@ -116,6 +114,7 @@ class Game:
                     self.starcollected = data["STARS"]
                     self.difficulty = data["DIFFICULTY"]
                     self.mutesound = data["MUTE_SOUND"]
+                    self.toggle_hitbox = data["HITBOX_ON"]
 
         
         pygame.mixer.music.load(os.path.join(BASE_DIR, 'data', 'music', 'Bgmusic.wav'))
@@ -891,22 +890,22 @@ class Game:
                                                 (600,330)
                                                     )
 
-            font = pygame.font.Font(None, 100)
+            font = pygame.font.Font(None, 80)
             hitbox_on_text = font.render(f"Hitbox_ON", True, self.colorbutton_hitboxON)
             hitbox_on_rect = hitbox_on_text.get_rect(center =
-                                                (600,430)
+                                                (610,430)
                                                     )
 
-            font = pygame.font.Font(None, 100)
+            font = pygame.font.Font(None, 80)
             hitbox_off_text = font.render(f"Hitbox_OFF", True, self.colorbutton_hitboxOFF)
             hitbox_off_rect = hitbox_off_text.get_rect(center =
-                                                (600,430)
+                                                (610,430)
                                                     )
     
             font = pygame.font.Font(None, 100)
             Back_text = font.render(f"Back", True, self.colorbutton_Back)
             Back_rect = Back_text.get_rect(center =
-                                                (600,130)
+                                                (610,130)
                                         )
     
     
@@ -984,6 +983,7 @@ class Game:
 
             data["DIFFICULTY"] = self.difficulty
             data["MUTE_SOUND"] = self.mutesound
+            data["HITBOX_ON"] = self.toggle_hitbox
             
             with open("savefile.json", "w") as savedata :
                 json.dump(data, savedata , indent = 4)
