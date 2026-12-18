@@ -71,6 +71,7 @@ class Game:
         self.settings_open = False
         self.settings_difficulty_open = False
         self.settings_music_open = False
+        self.settings_setkeybinds_open = False
 
 
         self.losethegame = False
@@ -861,6 +862,56 @@ class Game:
                     self.mutesound = False
                     clicking = False
 
+            def pausemenu_settings_setkeybinds(self, clicking):
+                self.colorbutton = "white"
+
+                self.setkeybindA_text_color = self.colorbutton 
+                self.setkeybindB_text_color = self.colorbutton 
+                self.setkeybindC_text_color = self.colorbutton 
+
+                self.colorbutton_BackToSettings = self.colorbutton
+
+                self.pausebg_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+                self.pausebg_dark.fill ((0, 0, 0, 100))
+                self.display_surface.blit(self.pausebg_dark, (0,0))
+        
+                menupause = pygame.Rect(0, 0, 400, 550)
+                menupause.center = (
+                        WINDOW_WIDTH // 2,
+                        WINDOW_HEIGHT // 2
+                )
+        
+                pygame.draw.rect(self.display_surface,(0, 0, 15), menupause, border_radius = 20)
+
+                mouse_X, mouse_Y = pygame.mouse.get_pos()
+
+                font = pygame.font.Font(None, 100)
+                BackToSettings_text = font.render(f"BackToSettings", True, self.colorbutton_BackToSettings)
+                BackToSettings_rect = BackToSettings_text.get_rect(center =
+                                                    (610,130)
+                                            )
+
+                self.mouse_alligned_BackToSettings = BackToSettings_rect.collidepoint((mouse_X, mouse_Y))
+
+                if self.mouse_alligned_BackToSettings :
+                    self.colorbutton_BackToSettings = "yellow"
+                else:
+                    self.colorbutton_BackToSettings = "White"
+
+                BackToSettings_text = font.render(f"Back", True, self.colorbutton_BackToSettings)
+
+                self.display_surface.blit(BackToSettings_text, BackToSettings_rect)
+
+
+                #====== if condtions =======================
+
+                if self.mouse_alligned_BackToSettings and clicking == True :
+                        self.settings_setkeybinds_open = False
+                        clicking = False
+
+                
+
+
 
             self.colorbutton = "white"
            
@@ -895,16 +946,16 @@ class Game:
                                                 (630,230)
                                                     )
             
-            font = pygame.font.Font(None, 100)
+            font = pygame.font.Font(None, 75)
             difficulty_settings_text = font.render(f"Difficulty", True, self.colorbutton_difficulty)
             difficulty_settings_rect = difficulty_settings_text.get_rect(center =
                                                 (600,330)
                                                     )
 
-            font = pygame.font.Font(None, 80)
+            font = pygame.font.Font(None, 70 )
             keybinds_text = font.render(f"Set Keybinds", True, self.colorbutton_difficulty)
             keybinds_rect = keybinds_text.get_rect(center =
-                                                (600,430)
+                                                (610,430)
                                                     )
 
             font = pygame.font.Font(None, 80)
@@ -962,10 +1013,13 @@ class Game:
             Back_text = font.render(f"Back", True, self.colorbutton_Back)
             Music_text = font.render(f"Music", True, self.colorbutton_Music)
             difficulty_settings_text = font.render(f"Difficulty", True, self.colorbutton_difficulty)
-            keybinds_text = font.render(f"Set Keybinds", True, self.colorbutton_keybinds)
             hitbox_on_text = font.render(f"Hitbox_ON", True, self.colorbutton_hitboxON)
             hitbox_off_text = font.render(f"Hitbox_OFF", True, self.colorbutton_hitboxOFF)
-    
+                
+
+            font = pygame.font.Font(None, 75 )
+            keybinds_text = font.render(f"Set Keybinds", True, self.colorbutton_keybinds)
+           
     
             self.display_surface.blit(Back_text, Back_rect)
             self.display_surface.blit(Music_text, Music_rect)
@@ -978,24 +1032,28 @@ class Game:
                 self.display_surface.blit(hitbox_off_text, hitbox_off_rect)
 
 
-            if self.mouse_alligned_Back and clicking == True and not self.settings_difficulty_open and not self.settings_music_open and not self.settings_difficulty_open :
+            if self.mouse_alligned_Back and clicking == True and not self.settings_difficulty_open                  and not self.settings_music_open and not self.settings_difficulty_open and not self.settings_setkeybinds_open:
                 self.settings_open = False
                 clicking = False
                 
 
-            if self.mouse_alligned_difficulty_settings and clicking == True and not self.settings_difficulty_open :
+            if self.mouse_alligned_difficulty_settings and clicking == True and not self.settings_difficulty_open   and not self.settings_difficulty_open and not self.settings_music_open and not self.settings_difficulty_open and not self.settings_setkeybinds_open:
                 self.settings_difficulty_open = True
                 clicking = False
 
-            if self.mouse_alligned_Music and clicking == True and not self.settings_music_open and not self.settings_music_open :
+            if self.mouse_alligned_Music and clicking == True and not self.settings_music_open                      and not self.settings_difficulty_open and not self.settings_music_open and not self.settings_difficulty_open and not self.settings_setkeybinds_open  :
                 self.settings_music_open = True
                 clicking = False
 
-            if self.mouse_alligned_hitbox_on and clicking == True and self.toggle_hitbox:
+            if self.mouse_alligned_keybinds and clicking == True and not self.settings_setkeybinds_open             and not self.settings_difficulty_open and not self.settings_music_open and not self.settings_difficulty_open and not self.settings_setkeybinds_open :
+                self.settings_setkeybinds_open = True
+                clicking = False
+
+            if self.mouse_alligned_hitbox_on and clicking == True and self.toggle_hitbox                            and not self.settings_difficulty_open and not self.settings_music_open and not self.settings_difficulty_open and not self.settings_setkeybinds_open:
                 self.toggle_hitbox = False
                 clicking = False
 
-            if self.mouse_alligned_hitbox_off and clicking == True and not self.toggle_hitbox:
+            if self.mouse_alligned_hitbox_off and clicking == True and not self.toggle_hitbox                       and not self.settings_difficulty_open and not self.settings_music_open and not self.settings_difficulty_open and not self.settings_setkeybinds_open:
                 self.toggle_hitbox = True
                 clicking = False
 
@@ -1003,6 +1061,8 @@ class Game:
                 pausemenu_settings_difficulty(self, clicking)
             if self.settings_music_open:
                 pausemenu_settings_music(self, clicking)
+            if self.settings_setkeybinds_open:
+                pausemenu_settings_setkeybinds(self, clicking)
 
 
             with open("savefile.json", "r") as savedata :
