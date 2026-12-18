@@ -81,6 +81,10 @@ class Game:
         self.slowtime = False
         self.shieldactive = False
 
+        self.keyA = False
+        self.keyB = False
+        self.keyC = False
+
         self.doublestarelapsed = 0
         self.slowtimelapsed = 0
         self.shieldelapse = 0
@@ -313,18 +317,20 @@ class Game:
 
             #assign self.input on button press
             
-            if mouse_alligned_button1 and self.clicking and self.buttonpressed == 0:
+            if (mouse_alligned_button1 and self.clicking and self.buttonpressed == 0) or self.keyA :
                 self.input = a
                 self.buttonpressed = 1
+                self.keyA = False
                 
-            elif mouse_alligned_button2 and self.clicking and self.buttonpressed == 0:
+            elif( mouse_alligned_button2 and self.clicking and self.buttonpressed == 0) or self.keyB :
                 self.input = b
                 self.buttonpressed = 2
+                self.keyB = False
       
-            elif mouse_alligned_button3 and self.clicking and self.buttonpressed == 0:
+            elif (mouse_alligned_button3 and self.clicking and self.buttonpressed == 0) or self.keyC :
                 self.input = c
                 self.buttonpressed = 3
-
+                self.keyC = False
 
 
             #button press anf if correct and incorrect chnge button image respectively
@@ -1021,7 +1027,7 @@ class Game:
             pausemenu_settings(self, clicking)
         
 
-        
+ 
 
     def loadingobstacle(self):
         
@@ -1346,6 +1352,15 @@ class Game:
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_ESCAPE :
                             self.pause = True
+
+
+                    #key bindigs
+                    if event.key == pygame.K_a :
+                            self.keyA = True
+                    if event.key == pygame.K_s :
+                            self.keyB = True
+                    if event.key == pygame.K_d :
+                            self.keyC = True
                
                     if event.key == pygame.K_SPACE :
                         self.player.jumping()
