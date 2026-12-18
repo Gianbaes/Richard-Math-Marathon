@@ -273,14 +273,15 @@ class Game:
             "star"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'stars.png')).convert_alpha(),  (50, 50)),
             "2xStar" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', '2xStars.png')).convert_alpha(), (50, 50)),
             "Slow" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'slow.png')).convert_alpha(), (50, 50)),
-            "Shield" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'Shield.png')).convert_alpha(), (75, 50))
+            "Shield" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'Shield.png')).convert_alpha(), (75, 50)),
+            "Blackheart": pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'Blackheart.png')).convert_alpha(), (75, 50))
         }
 
         self.RdEL_list = []
         
 
         for i in range(random.randint(1, 1)):
-            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [1,6,1,1,1 ]) [0] #percentage (note lso change NextRdEL)
+            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [0,0,0,0,0, 10]) [0] #percentage (note lso change NextRdEL)
 
             self.RdEL_list.append({"type": self.TheRdEL,
                                     "x": 1100 + (i * 50),
@@ -1400,6 +1401,8 @@ class Game:
                 elif RdEL["type"] == "Shield":
                     self.shieldactive = True
                     self.shieldduration = pygame.time.get_ticks()
+                elif RdEL["type"] == "Blackheart" :
+                    self.losethegame = True
         
         
                 self.nextRdEL(RdEL)
@@ -1422,7 +1425,7 @@ class Game:
         self.questionsfunc()
 
     def nextRdEL(self, RdEL):
-        self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [1,6,1,1,1]) [0]
+        self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [0,0,0,0,0,10]) [0]
 
         RdEL["type"] = self.TheRdEL #use the new element fro the line above
             
