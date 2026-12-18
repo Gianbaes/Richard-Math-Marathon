@@ -539,7 +539,9 @@ class Game:
 
         
         self.display_surface.blit (retry_text, retry_rect)
-        self.display_surface.blit (continue_text, continue_rect)
+
+        if self.starcollected >= 10 :
+            self.display_surface.blit (continue_text, continue_rect)
         
         mouse_alligned_retry = retry_rect.collidepoint((mouse_X, mouse_Y))    
         mouse_alligned_continue = continue_rect.collidepoint((mouse_X, mouse_Y))
