@@ -729,7 +729,7 @@ class Game:
                 font = pygame.font.Font(None, 100)
                 BackToSettings_text = font.render(f"Back", True, self.colorbutton_BackToSettings)
                 BackToSettings_rect = BackToSettings_text.get_rect(center =
-                                                    (600,130)
+                                                    (550,130)
                                             )
 
                 self.mouse_alligned_Easy = Easy_rect.collidepoint((mouse_X, mouse_Y))
@@ -821,7 +821,7 @@ class Game:
                 font = pygame.font.Font(None, 100)
                 BackToSettings_text = font.render(f"Back", True, self.colorbutton_BackToSettings)
                 BackToSettings_rect = BackToSettings_text.get_rect(center =
-                                                    (600,130)
+                                                    (550,130)
                                             )
 
                 self.mouse_alligned_BackToSettings = BackToSettings_rect.collidepoint((mouse_X, mouse_Y))
@@ -886,9 +886,9 @@ class Game:
                 mouse_X, mouse_Y = pygame.mouse.get_pos()
 
                 font = pygame.font.Font(None, 100)
-                BackToSettings_text = font.render(f"BackToSettings", True, self.colorbutton_BackToSettings)
+                BackToSettings_text = font.render(f"Back", True, self.colorbutton_BackToSettings)
                 BackToSettings_rect = BackToSettings_text.get_rect(center =
-                                                    (610,130)
+                                                    (550,130)
                                             )
 
                 self.mouse_alligned_BackToSettings = BackToSettings_rect.collidepoint((mouse_X, mouse_Y))
@@ -910,8 +910,6 @@ class Game:
                         clicking = False
 
                 
-
-
 
             self.colorbutton = "white"
            
@@ -973,7 +971,7 @@ class Game:
             font = pygame.font.Font(None, 100)
             Back_text = font.render(f"Back", True, self.colorbutton_Back)
             Back_rect = Back_text.get_rect(center =
-                                                (610,130)
+                                                (550,130)
                                         )
     
     
