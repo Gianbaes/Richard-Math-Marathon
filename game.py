@@ -82,10 +82,6 @@ class Game:
         self.slowtime = False
         self.shieldactive = False
 
-        self.keyA_bind = pygame.K_a
-        self.keyB_bind = pygame.K_s
-        self.keyC_bind = pygame.K_d
-
         self.keyA = False
         self.keyB = False
         self.keyC = False
@@ -117,7 +113,15 @@ class Game:
 
         if not os.path.exists("savefile.json") or os.path.getsize("savefile.json") == 0:
             with open("savefile.json", "w") as f :  
-                    json.dump({"HIGH_SCORE": 0, "STARS" : 0, "DIFFICULTY" : "Easy", "MUTE_SOUND" : False, "HITBOX_ON" : False}, f)     
+                    json.dump({"HIGH_SCORE": 0, 
+                               "STARS" : 0,
+                                "DIFFICULTY" : "Easy", 
+                                "MUTE_SOUND" : False,
+                                "HITBOX_ON" : False, 
+                                "ButtonA" : pygame.K_a , 
+                                "ButtonB" : pygame.K_s ,
+                                "ButtonC" : pygame.K_d}, f) 
+             
 
         if os.path.exists("savefile.json"):
             with open("savefile.json", "r") as savedata :
@@ -128,6 +132,9 @@ class Game:
                     self.difficulty = data["DIFFICULTY"]
                     self.mutesound = data["MUTE_SOUND"]
                     self.toggle_hitbox = data["HITBOX_ON"]
+                    self.keyA_bind = data["ButtonA"]
+                    self.keyB_bind = data["ButtonB"]
+                    self.keyC_bind = data["ButtonC"]
 
         
         pygame.mixer.music.load(os.path.join(BASE_DIR, 'data', 'music', 'Bgmusic.wav'))
@@ -1136,6 +1143,9 @@ class Game:
             data["DIFFICULTY"] = self.difficulty
             data["MUTE_SOUND"] = self.mutesound
             data["HITBOX_ON"] = self.toggle_hitbox
+            data["ButtonA"] = self.keyA_bind
+            data["ButtonB"] = self.keyB_bind
+            data["ButtonC"] = self.keyC_bind
             
             with open("savefile.json", "w") as savedata :
                 json.dump(data, savedata , indent = 4)
