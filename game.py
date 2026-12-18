@@ -867,6 +867,7 @@ class Game:
             self.colorbutton_Music = self.colorbutton
             self.colorbutton_difficulty = self.colorbutton
             self.colorbutton_Back = self.colorbutton
+            self.colorbutton_keybinds = self.colorbutton
             self.colorbutton_hitboxON = "green"
             self.colorbutton_hitboxOFF = "red"
             
@@ -901,15 +902,21 @@ class Game:
                                                     )
 
             font = pygame.font.Font(None, 80)
+            keybinds_text = font.render(f"Set Keybinds", True, self.colorbutton_difficulty)
+            keybinds_rect = keybinds_text.get_rect(center =
+                                                (600,430)
+                                                    )
+
+            font = pygame.font.Font(None, 80)
             hitbox_on_text = font.render(f"Hitbox_ON", True, self.colorbutton_hitboxON)
             hitbox_on_rect = hitbox_on_text.get_rect(center =
-                                                (610,430)
+                                                (610,530)
                                                     )
 
             font = pygame.font.Font(None, 80)
             hitbox_off_text = font.render(f"Hitbox_OFF", True, self.colorbutton_hitboxOFF)
             hitbox_off_rect = hitbox_off_text.get_rect(center =
-                                                (610,430)
+                                                (610,530)
                                                     )
     
             font = pygame.font.Font(None, 100)
@@ -923,6 +930,7 @@ class Game:
             self.mouse_alligned_Back = Back_rect.collidepoint((mouse_X, mouse_Y))
             self.mouse_alligned_Music = Music_rect.collidepoint((mouse_X, mouse_Y))
             self.mouse_alligned_difficulty_settings = difficulty_settings_rect.collidepoint((mouse_X, mouse_Y))
+            self.mouse_alligned_keybinds = keybinds_rect.collidepoint((mouse_X, mouse_Y))
             self.mouse_alligned_hitbox_on = hitbox_on_rect.collidepoint((mouse_X, mouse_Y))
             self.mouse_alligned_hitbox_off = hitbox_off_rect.collidepoint((mouse_X, mouse_Y))
             
@@ -941,12 +949,20 @@ class Game:
             else:
                 self.colorbutton_Music = "white"
 
+            if self.mouse_alligned_keybinds :
+                self.colorbutton_keybinds = "yellow"
+            else:
+                self.colorbutton_keybinds = "white"
+
+            
+
             
 
     
             Back_text = font.render(f"Back", True, self.colorbutton_Back)
             Music_text = font.render(f"Music", True, self.colorbutton_Music)
             difficulty_settings_text = font.render(f"Difficulty", True, self.colorbutton_difficulty)
+            keybinds_text = font.render(f"Set Keybinds", True, self.colorbutton_keybinds)
             hitbox_on_text = font.render(f"Hitbox_ON", True, self.colorbutton_hitboxON)
             hitbox_off_text = font.render(f"Hitbox_OFF", True, self.colorbutton_hitboxOFF)
     
@@ -954,6 +970,7 @@ class Game:
             self.display_surface.blit(Back_text, Back_rect)
             self.display_surface.blit(Music_text, Music_rect)
             self.display_surface.blit(difficulty_settings_text, difficulty_settings_rect)
+            self.display_surface.blit(keybinds_text, keybinds_rect)
 
             if self.toggle_hitbox :
                 self.display_surface.blit(hitbox_on_text, hitbox_on_rect)
@@ -1030,8 +1047,6 @@ class Game:
         if self.settings_open:
             pausemenu_settings(self, clicking)
         
-
- 
 
     def loadingobstacle(self):
         
