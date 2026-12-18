@@ -27,6 +27,7 @@ class Menu :
         self.colorbutton_tutorial = self.colorbutton
         self.colorbutton_quit = self.colorbutton
         self.colorbutton_practice = self.colorbutton
+        self.colorbutton_shop = self.colorbutton
 
         self.colorbutton_Easy = "white" 
         self.colorbutton_Medium = "white" 
@@ -104,7 +105,14 @@ class Menu :
             center = (WINDOW_WIDTH//2 - 150,
                     WINDOW_HEIGHT//2 + 325)
         )
-        
+
+        font = pygame.font.Font(None, 80)
+        shop_text = font.render(f"Shop", True, self.colorbutton_shop)
+        shop_rect = shop_text.get_rect(
+            center = (WINDOW_WIDTH//2 + 240,
+                    WINDOW_HEIGHT//2 + 325)
+        )
+
 
         
         self.display_surface.blit (start_text, start_rect)
@@ -113,6 +121,7 @@ class Menu :
         self.display_surface.blit (tutorial_text, tutorial_rect)
         self.display_surface.blit (quit_text, quit_rect)
         self.display_surface.blit (practice_text, practice_rect)
+        self.display_surface.blit (shop_text, shop_rect)
 
         self.mouse_alligned_choices = self.choice_rect.collidepoint((mouse_X , mouse_Y))
 
@@ -122,6 +131,7 @@ class Menu :
         self.mouse_alligned_tutorial = tutorial_rect.collidepoint((mouse_X, mouse_Y)) 
         self.mouse_alligned_quit = quit_rect.collidepoint((mouse_X, mouse_Y)) 
         self.mouse_alligned_practice = practice_rect.collidepoint((mouse_X, mouse_Y)) 
+        self.mouse_alligned_shop = shop_rect.collidepoint((mouse_X, mouse_Y))
 
     def difficultychoice(self):
     
@@ -226,6 +236,11 @@ class Menu :
         else:
             self.colorbutton_practice = self.colorbutton  
 
+        if self.mouse_alligned_shop :
+            self.colorbutton_shop = "white"
+        else:
+            self.colorbutton_shop = self.colorbutton  
+
     def buttonfunctions(self):
         if self.mouse_alligned_start and self.clicking == True:
             from game import Game
@@ -263,6 +278,12 @@ class Menu :
             from practice import Practice
             prc = Practice()
             prc.run()
+            pygame.quit()
+
+        elif self.mouse_alligned_shop and self.clicking == True:
+            from shop import Shop
+            shop = Shop()
+            shop.run()
             pygame.quit()
             
                     
