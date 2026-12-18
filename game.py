@@ -305,6 +305,29 @@ class Game:
             self.showbuttons = self.buttonslist[0]
             self.showbuttons2 = self.buttonslist[0]
             self.showbuttons3 = self.buttonslist[0]
+            
+            buttonA_currentkeybind = pygame.key.name(self.keyA_bind).upper()
+            buttonB_currentkeybind = pygame.key.name(self.keyB_bind).upper()
+            buttonC_currentkeybind = pygame.key.name(self.keyC_bind).upper()
+
+            font = pygame.font.Font(None, 55)
+            bUttonA_text = font.render(f"{ buttonA_currentkeybind }"  , True, "white")
+            bUttonA_rect = bUttonA_text.get_rect(topright =
+                                                (180+ 150, 600 - 40)
+                                        )
+
+            font = pygame.font.Font(None, 55)
+            bUttonB_text = font.render(f"{ buttonB_currentkeybind }", True, "white")
+            bUttonB_rect = bUttonB_text.get_rect(topright =
+                                                (580+ 150, 600 - 40)
+                                        )
+
+            font = pygame.font.Font(None, 55)
+            bUttonC_text = font.render(f"{ buttonC_currentkeybind }", True, "white")
+            bUttonC_rect = bUttonC_text.get_rect(topright =
+                                                (980+ 150, 600 - 40)
+                                        )
+
 
             self.showbuttons_1 = self.showbuttons.get_rect(center = (180,600 ))
             self.showbuttons_2 = self.showbuttons2.get_rect(center = (580,600 ))
@@ -442,8 +465,11 @@ class Game:
             self.display_surface.blit(self.showbuttons2 , self.showbuttons_2)
             self.display_surface.blit(self.showbuttons3 , self.showbuttons_3)
 
-            
-                
+            self.display_surface.blit(bUttonA_text, bUttonA_rect)
+            self.display_surface.blit(bUttonB_text, bUttonB_rect)
+            self.display_surface.blit(bUttonC_text, bUttonC_rect)
+
+    
 
             font = pygame.font.Font(None, 40)
             a = font.render(str(a), True, "Blue")
