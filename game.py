@@ -523,26 +523,49 @@ class Game:
         mouse_X, mouse_Y = pygame.mouse.get_pos()
 
 
-        font = pygame.font.Font(None, 100)
+        font = pygame.font.Font(None, 50)
         retry_text = font.render(f"Retry", True, "Red")
         retry_rect = retry_text.get_rect(center =
                                         (650,510)
                                     )
-            
+
+        font = pygame.font.Font(None, 50)
+        continue_text = font.render(f"Continue - cost 10 lives", True, "Red")
+        continue_rect = continue_text.get_rect(center =
+                                        (650,470)
+                                    )
+           
         self.display_surface.blit( LOSEdow, (150,120))
 
         
         self.display_surface.blit (retry_text, retry_rect)
+        self.display_surface.blit (continue_text, continue_rect)
         
-        mouse_alligned_retry = retry_rect.collidepoint((mouse_X, mouse_Y)) 
-            
-        
+        mouse_alligned_retry = retry_rect.collidepoint((mouse_X, mouse_Y))    
+        mouse_alligned_continue = continue_rect.collidepoint((mouse_X, mouse_Y))
 
         if mouse_alligned_retry and clicking == True :
                 pygame.quit()
                 game = Game ()
-                game.run()             
-            
+                game.run()        
+
+        if mouse_alligned_continue and clicking == True:
+                self.lives = 1
+                self.starcollected -= 10
+                self.losethegame = False
+                self.state_lost = False
+                self.nextquest()
+                self.nextobstacle()
+
+                with open("savefile.json", "r") as savedata :
+                    data = json.load(savedata)
+
+                data["STARS"] = self.starcollected
+
+                with open("savefile.json", "w") as savedata :
+                    json.dump(data, savedata , indent = 4)
+              
+                
 
         pygame.display.update()
 
