@@ -38,7 +38,9 @@ class Game:
 
         self.livesgainfade = False 
         self.livesgaintime =  0
-        self.livesgain_y = 0
+
+        self.livesgainfade2 = False 
+        self.livesgaintime2 =  0
 
         self.combofade = False 
         self.combotime =  0
@@ -274,14 +276,15 @@ class Game:
             "2xStar" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', '2xStars.png')).convert_alpha(), (50, 50)),
             "Slow" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'slow.png')).convert_alpha(), (50, 50)),
             "Shield" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'Shield.png')).convert_alpha(), (75, 50)),
-            "Blackheart": pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'Blackheart.png')).convert_alpha(), (75, 50))
+            "Blackheart": pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'Blackheart.png')).convert_alpha(), (75, 50)),
+            "Goldheart": pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'RoadElements', 'Goldheart.png')).convert_alpha(), (75, 50))
         }
 
         self.RdEL_list = []
         
 
         for i in range(random.randint(1, 1)):
-            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [0,0,0,0,0, 10]) [0] #percentage (note lso change NextRdEL)
+            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 1, 6 , 0.5 , 0.5 , 1 , 0.5 ,0.5 ]) [0] #percentage (note lso change NextRdEL)
 
             self.RdEL_list.append({"type": self.TheRdEL,
                                     "x": 1100 + (i * 50),
@@ -1403,7 +1406,10 @@ class Game:
                     self.shieldduration = pygame.time.get_ticks()
                 elif RdEL["type"] == "Blackheart" :
                     self.losethegame = True
-        
+                elif RdEL["type"] == "Goldheart" :
+                    self.lives += 2
+                    self.livesgainfade2 = True 
+                    self.livesgaintime2 =  1
         
                 self.nextRdEL(RdEL)
 
@@ -1425,7 +1431,7 @@ class Game:
         self.questionsfunc()
 
     def nextRdEL(self, RdEL):
-        self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [0,0,0,0,0,10]) [0]
+        self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 1, 6 , 0.5 , 0.5 , 1 , 0.5 ,0.5 ]) [0]
 
         RdEL["type"] = self.TheRdEL #use the new element fro the line above
             
@@ -1686,6 +1692,18 @@ class Game:
                 livesg.set_alpha(int(255 * (self.livesgaintime)))
 
                 self.display_surface.blit(livesg, (270, self.lives_y) )
+
+            #double lives gain
+            if self.livesgaintime2 > 0 :
+            
+                self.livesgaintime2 -= dt
+
+                font = pygame.font.Font(None, 50)
+                livesg2 = font.render("Lives: +2", True, "Red")
+
+                livesg2.set_alpha(int(255 * (self.livesgaintime2)))
+
+                self.display_surface.blit(livesg2, (270, self.lives_y) )
 
             #fading text for stars    
             if self.starstime > 0 :
