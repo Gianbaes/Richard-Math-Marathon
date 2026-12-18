@@ -90,6 +90,10 @@ class Game:
         self.keyB = False
         self.keyC = False
 
+        self.changingkeyA = False
+        self.changingkeyB = False
+        self.changingkeyC = False
+
         self.doublestarelapsed = 0
         self.slowtimelapsed = 0
         self.shieldelapse = 0
@@ -864,6 +868,7 @@ class Game:
 
             def pausemenu_settings_setkeybinds(self, clicking):
                 self.colorbutton = "white"
+               
 
                 self.setkeybindA_text_color = self.colorbutton 
                 self.setkeybindB_text_color = self.colorbutton 
@@ -925,6 +930,29 @@ class Game:
                 else:
                     self.colorbutton_BackToSettings = "White"
 
+                if self.mouse_alligned_setkeybindA and clicking:
+                    self.changingkeyA = True
+                if self.changingkeyA: 
+                    self.setkeybindA_text_color = "yellow"
+                else:
+                    self.setkeybindA_text_color = "white"
+
+                if self.mouse_alligned_setkeybindB and clicking:
+                    self.changingkeyB = True
+                if self.changingkeyB: 
+                    self.setkeybindB_text_color = "yellow"
+                else:
+                    self.setkeybindB_text_color = "white"
+
+                if self.mouse_alligned_setkeybindC and clicking:
+                    self.changingkeyC = True
+                if self.changingkeyC: 
+                    self.setkeybindC_text_color = "yellow"
+                else:
+                    self.setkeybindC_text_color = "white"
+                    
+                
+
                 BackToSettings_text = font.render(f"Back", True, self.colorbutton_BackToSettings)
                 setkeybindA_text = font.render(f"Button A = { buttonA_currentkeybind }", True, self.setkeybindA_text_color)
                 setkeybindB_text = font.render(f"Button B = { buttonB_currentkeybind }", True, self.setkeybindB_text_color)
@@ -936,11 +964,17 @@ class Game:
                 self.display_surface.blit(setkeybindC_text, setkeybindC_rect)
 
 
+
+
                 #====== if condtions =======================
+
 
                 if self.mouse_alligned_BackToSettings and clicking == True :
                         self.settings_setkeybinds_open = False
                         clicking = False
+
+                
+
 
                 
 
@@ -1463,6 +1497,16 @@ class Game:
                     if event.key == pygame.K_ESCAPE :
                             self.pause = True
 
+                    if self.changingkeyA:
+                        self.keyA_bind = event.key
+                        self.changingkeyA = False
+                    if self.changingkeyB:
+                        self.keyB_bind = event.key
+                        self.changingkeyB = False
+                    if self.changingkeyC:
+                        self.keyC_bind = event.key
+                        self.changingkeyC = False
+                   
 
                     #key bindigs
                     if event.key == self.keyA_bind :
@@ -1471,6 +1515,7 @@ class Game:
                             self.keyB = True
                     if event.key == self.keyC_bind :
                             self.keyC = True
+
 
                 
                
