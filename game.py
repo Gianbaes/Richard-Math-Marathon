@@ -891,7 +891,34 @@ class Game:
                                                     (550,130)
                                             )
 
+                buttonA_currentkeybind = pygame.key.name(self.keyA_bind).upper()
+                buttonB_currentkeybind = pygame.key.name(self.keyB_bind).upper()
+                buttonC_currentkeybind = pygame.key.name(self.keyC_bind).upper()
+
+                font = pygame.font.Font(None, 75)
+                setkeybindA_text = font.render(f"Button A = { buttonA_currentkeybind }"  , True, self.setkeybindA_text_color)
+                setkeybindA_rect = setkeybindA_text.get_rect(center =
+                                                    (600,230)
+                                            )
+
+                font = pygame.font.Font(None, 75)
+                setkeybindB_text = font.render(f"Button B = { buttonB_currentkeybind }", True, self.setkeybindB_text_color)
+                setkeybindB_rect = setkeybindB_text.get_rect(center =
+                                                    (600,330)
+                                            )
+
+                font = pygame.font.Font(None, 75)
+                setkeybindC_text = font.render(f"Button C = { buttonC_currentkeybind }", True, self.setkeybindC_text_color)
+                setkeybindC_rect = setkeybindC_text.get_rect(center =
+                                                    (600,430)
+                                            )
+
+
+
                 self.mouse_alligned_BackToSettings = BackToSettings_rect.collidepoint((mouse_X, mouse_Y))
+                self.mouse_alligned_setkeybindA = setkeybindA_rect.collidepoint((mouse_X, mouse_Y))
+                self.mouse_alligned_setkeybindB = setkeybindB_rect.collidepoint((mouse_X, mouse_Y))
+                self.mouse_alligned_setkeybindC = setkeybindC_rect.collidepoint((mouse_X, mouse_Y))
 
                 if self.mouse_alligned_BackToSettings :
                     self.colorbutton_BackToSettings = "yellow"
@@ -899,8 +926,14 @@ class Game:
                     self.colorbutton_BackToSettings = "White"
 
                 BackToSettings_text = font.render(f"Back", True, self.colorbutton_BackToSettings)
+                setkeybindA_text = font.render(f"Button A = { buttonA_currentkeybind }", True, self.setkeybindA_text_color)
+                setkeybindB_text = font.render(f"Button B = { buttonB_currentkeybind }", True, self.setkeybindB_text_color)
+                setkeybindC_text = font.render(f"Button C = { buttonC_currentkeybind }", True, self.setkeybindC_text_color)
 
                 self.display_surface.blit(BackToSettings_text, BackToSettings_rect)
+                self.display_surface.blit(setkeybindA_text, setkeybindA_rect)
+                self.display_surface.blit(setkeybindB_text, setkeybindB_rect)
+                self.display_surface.blit(setkeybindC_text, setkeybindC_rect)
 
 
                 #====== if condtions =======================
