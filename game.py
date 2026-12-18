@@ -81,6 +81,10 @@ class Game:
         self.slowtime = False
         self.shieldactive = False
 
+        self.keyA_bind = pygame.K_a
+        self.keyB_bind = pygame.K_s
+        self.keyC_bind = pygame.K_d
+
         self.keyA = False
         self.keyB = False
         self.keyC = False
@@ -1355,12 +1359,14 @@ class Game:
 
 
                     #key bindigs
-                    if event.key == pygame.K_a :
+                    if event.key == self.keyA_bind :
                             self.keyA = True
-                    if event.key == pygame.K_s :
+                    if event.key == self.keyB_bind :
                             self.keyB = True
-                    if event.key == pygame.K_d :
+                    if event.key == self.keyC_bind :
                             self.keyC = True
+
+                
                
                     if event.key == pygame.K_SPACE :
                         self.player.jumping()
