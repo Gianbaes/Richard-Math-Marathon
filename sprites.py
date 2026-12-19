@@ -5,9 +5,9 @@ class Player(pygame.sprite.Sprite):
     def __init__ (self, pos, groups):
         #self.image =  pygame.image.load(os.path.join(BASE_DIR, 'data', 'Player', 'person0.png')).convert_alpha()
         self.frames_right = [
-            pygame.image.load (os.path.join(BASE_DIR, 'data', 'Player', 'person0.png')).convert_alpha(),
-            pygame.image.load (os.path.join(BASE_DIR, 'data', 'Player', 'person1.png')).convert_alpha(),
-            pygame.image.load (os.path.join(BASE_DIR, 'data', 'Player', 'person2.png')).convert_alpha()
+            pygame.image.load (os.path.join(BASE_DIR, 'data', 'Player','Skin1', 'person0.png')).convert_alpha(),
+            pygame.image.load (os.path.join(BASE_DIR, 'data', 'Player','Skin1', 'person1.png')).convert_alpha(),
+            pygame.image.load (os.path.join(BASE_DIR, 'data', 'Player','Skin1', 'person2.png')).convert_alpha()
             ]
         
         self.moving = True
