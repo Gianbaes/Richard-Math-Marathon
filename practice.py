@@ -14,11 +14,16 @@ class Practice():
         self.input = None
         self.clicking = False
 
-        self.formula = (270,80)
+        self.formula = (210,100)
 
         self.setup()
 
+        
+
     def setup(self):
+
+        self.bg = pygame.image.load(os.path.join(BASE_DIR, 'data', 'images', 'practicebg.png' )).convert_alpha()
+        self.bg = pygame.transform.scale(self.bg, ( WINDOW_WIDTH, WINDOW_HEIGHT))
         
         self.buttonslist = [
             pygame.image.load(os.path.join(BASE_DIR, 'data', 'buttons', 'Normal.png')).convert_alpha(),
@@ -298,20 +303,17 @@ class Practice():
 
             mouse_X, mouse_Y = pygame.mouse.get_pos()
 
-            font = pygame.font.Font(None, 50)
+            font = pygame.font.Font(None, 75)
             BACKbutton_text = font.render("BACK", True, "Yellow")
             BACKbutton_rect = BACKbutton_text.get_rect(
-                center = (50,40 ))
+                center = (100,500 ))
 
             font = pygame.font.Font(None, 50)
             book_text = font.render("BOOK", True, "Yellow")
             book_rect =book_text.get_rect(
                 center = (1150,40 ))
 
-            font = pygame.font.Font(None, 100)
-            head_text = font.render("PRACTICE MODE", True, "Yellow")
-            head_rect =head_text.get_rect(
-                center = (600,40 ))
+            
 
             mouse_alligned_BACKbutton = BACKbutton_rect.collidepoint((mouse_X, mouse_Y))
 
@@ -319,11 +321,12 @@ class Practice():
 
             self.display_surface.fill ((15, 25, 60))
 
+            self.display_surface.blit( self.bg, (0,0))
+
             self.display_surface.blit (BACKbutton_text, BACKbutton_rect)
 
             self.display_surface.blit (book_text, book_rect)
 
-            self.display_surface.blit (head_text, head_rect)
 
             self.buttons()
 
