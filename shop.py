@@ -377,6 +377,22 @@ class Shop():
             self.boughttext()
             self.usingtext()
 
+            with open("owned.json", "r") as owned :
+                data = json.load(owned)
+
+            data["Slot1"] = self.slot1buy
+            data["Slot2"] = self.slot2buy
+            data["Slot3"] = self.slot3buy
+            data["Slot4"] = self.slot4buy
+
+            data["Slot1using"] = self.slot1using 
+            data["Slot2using"] = self.slot2using 
+            data["Slot3using"] = self.slot3using 
+            data["Slot4using"] = self.slot4using 
+            
+            with open("owned.json", "w") as owned :
+                json.dump(data, owned , indent = 4)
+
 
 
             if mouse_alligned_BACKbutton and self.clicking == True :

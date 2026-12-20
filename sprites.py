@@ -1,13 +1,51 @@
 from config import * 
+import json
 
 
 class Player(pygame.sprite.Sprite):
     def __init__ (self, pos, groups):
-        #self.image =  pygame.image.load(os.path.join(BASE_DIR, 'data', 'Player', 'person0.png')).convert_alpha()
+
+        if not os.path.exists("owned.json") or os.path.getsize("owned.json") == 0:
+            with open("owned.json", "w") as f :  
+                    json.dump({ 
+                                "Slot1": True, 
+                                "Slot1using" : True,
+                                "Slot2" : False, 
+                                "Slot2using" : False,
+                                "Slot3" : True, 
+                                "Slot3using" : True , 
+                                "Slot4" : False ,
+                                "Slot4using" : False
+
+                                }, f) 
+
+        if os.path.exists("owned.json"):
+            with open("owned.json", "r") as owned :
+                    data = json.load(owned)
+
+                    self.slot1using = data["Slot1using"]
+                    self.slot2using = data["Slot2using"]
+                    self.slot3using = data["Slot3using"]
+                    self.slot4using = data["Slot4using"]
+
+        if self.slot3using and not self.slot4using :
+            self.choosedskin = 0
+        elif self.slot4using and not self.slot3using:
+            self.choosedskin = 1
+    
+
+        self.playerskinfile =[ 
+                            'Skin1',
+                            'Skin2'        
+                        ]
+            
+        self.playerskin = self.playerskinfile[self.choosedskin]
+
+
         self.frames_right = [
-            pygame.image.load (os.path.join(BASE_DIR, 'data', 'Player','Skin1', 'person0.png')).convert_alpha(),
-            pygame.image.load (os.path.join(BASE_DIR, 'data', 'Player','Skin1', 'person1.png')).convert_alpha(),
-            pygame.image.load (os.path.join(BASE_DIR, 'data', 'Player','Skin1', 'person2.png')).convert_alpha()
+            pygame.image.load (os.path.join(BASE_DIR, 'data', 'Player', self.playerskin , 'person0.png')).convert_alpha(),
+            pygame.image.load (os.path.join(BASE_DIR, 'data', 'Player', self.playerskin , 'person1.png')).convert_alpha(),
+            pygame.image.load (os.path.join(BASE_DIR, 'data', 'Player', self.playerskin , 'person2.png')).convert_alpha()
             ]
         
         self.moving = True
