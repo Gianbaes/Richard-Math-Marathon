@@ -147,19 +147,19 @@ class Shop():
         self.shop_slot3bought_text = font.render(f"USE", True, self.shoptext_color_slot3bought)
         self.shop_slot4bought_text = font.render(f"USE", True, self.shoptext_color_slot4bought)
 
-        if self.mouse_alligned_shop_slot1bought and self.clicking and not self.slot1using:
+        if self.mouse_alligned_shop_slot1bought and self.clicking and not self.slot1using and self.slot1buy :
             self.slot1using = True
             self.slot2using = False
 
-        elif self.mouse_alligned_shop_slot2bought and self.clicking and not self.slot2using:
+        elif self.mouse_alligned_shop_slot2bought and self.clicking and not self.slot2using and self.slot2buy :
             self.slot2using = True
             self.slot1using = False
 
-        if self.mouse_alligned_shop_slot3bought and self.clicking and not self.slot3using:
+        if self.mouse_alligned_shop_slot3bought and self.clicking and not self.slot3using and self.slot3buy :
             self.slot3using = True
             self.slot4using = False
 
-        elif self.mouse_alligned_shop_slot4bought and self.clicking and not self.slot4using:
+        elif self.mouse_alligned_shop_slot4bought and self.clicking and not self.slot4using and self.slot4buy : 
             self.slot4using = True
             self.slot3using = False
 
@@ -222,16 +222,16 @@ class Shop():
 
 
 
-        if self.slot1using :
+        if self.slot1using and self.slot1buy :
             self.display_surface.blit(self.shop_slot1using_text, self.shop_slot1using_rect)
             
-        if self.slot2using :
+        if self.slot2using and self.slot2buy :
             self.display_surface.blit(self.shop_slot2using_text, self.shop_slot2using_rect)
             
-        if self.slot3using :
+        if self.slot3using and self.slot3buy :
             self.display_surface.blit(self.shop_slot3using_text, self.shop_slot3using_rect)
             
-        if self.slot4using :
+        if self.slot4using and self.slot4buy:
             self.display_surface.blit(self.shop_slot4using_text, self.shop_slot4using_rect)
 
     def shoptexts(self):
@@ -293,21 +293,25 @@ class Shop():
             self.shoptext_color_slot4 = "white"
 
 
-        if self.mouse_alligned_shop_slot1 and self.clicking and not self.slot1buy:
+        if self.mouse_alligned_shop_slot1 and self.clicking and not self.slot1buy and self.stars >= 20 :
+            
+            self.stars -= 20
             self.slot1buy = True
-            self.stars -= 20
             self.clicking = False
-        elif self.mouse_alligned_shop_slot2 and self.clicking and not  self.slot2buy:
+        elif self.mouse_alligned_shop_slot2 and self.clicking and not  self.slot2buy and self.stars >= 20 :
+            
+            self.stars -= 20
             self.slot2buy = True
-            self.stars -= 20
             self.clicking = False
-        elif self.mouse_alligned_shop_slot3 and self.clicking and not  self.slot3buy:
+        elif self.mouse_alligned_shop_slot3 and self.clicking and not  self.slot3buy and self.stars >= 30 :
+            
+            self.stars -= 30
             self.slot3buy = True
-            self.stars -= 30
             self.clicking = False
-        elif self.mouse_alligned_shop_slot4 and self.clicking and not  self.slot4buy:
-            self.slot4buy = True
+        elif self.mouse_alligned_shop_slot4 and self.clicking and not  self.slot4buy and self.stars >= 30 :
+            
             self.stars -= 30
+            self.slot4buy = True
             self.clicking = False
 
 
