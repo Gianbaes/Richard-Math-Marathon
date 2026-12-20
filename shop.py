@@ -14,7 +14,8 @@ class Shop():
 
         if not os.path.exists("owned.json") or os.path.getsize("owned.json") == 0:
             with open("owned.json", "w") as f :  
-                    json.dump({"Slot1": 0, 
+                    json.dump({ 
+                                "Slot1": True, 
                                 "Slot1using" : True,
                                 "Slot2" : False, 
                                 "Slot2using" : False,
@@ -22,16 +23,22 @@ class Shop():
                                 "Slot3using" : True , 
                                 "Slot4" : False ,
                                 "Slot4using" : False
+
                                 }, f) 
 
-        if os.path.exists("savefile.json"):
-            with open("savefile.json", "r") as savedata :
-                    data = json.load(savedata)
+        if os.path.exists("owned.json"):
+            with open("owned.json", "r") as owned :
+                    data = json.load(owned)
 
                     self.slot1buy = data["Slot1"]
                     self.slot2buy = data["Slot2"]
                     self.slot3buy = data["Slot3"]
                     self.slot4buy = data["Slot4"]
+
+                    self.slot1using = data["Slot1using"]
+                    self.slot2using = data["Slot2using"]
+                    self.slot3using = data["Slot3using"]
+                    self.slot4using = data["Slot4using"]
 
 
         if not os.path.exists("savefile.json") or os.path.getsize("savefile.json") == 0:
@@ -140,17 +147,92 @@ class Shop():
         self.shop_slot3bought_text = font.render(f"USE", True, self.shoptext_color_slot3bought)
         self.shop_slot4bought_text = font.render(f"USE", True, self.shoptext_color_slot4bought)
 
+        if self.mouse_alligned_shop_slot1bought and self.clicking and not self.slot1using:
+            self.slot1using = True
+            self.slot2using = False
 
-        if self.slot1buy :
+        elif self.mouse_alligned_shop_slot2bought and self.clicking and not self.slot2using:
+            self.slot2using = True
+            self.slot1using = False
+
+        if self.mouse_alligned_shop_slot3bought and self.clicking and not self.slot3using:
+            self.slot3using = True
+            self.slot4using = False
+
+        elif self.mouse_alligned_shop_slot4bought and self.clicking and not self.slot4using:
+            self.slot4using = True
+            self.slot3using = False
+
+
+        if self.slot1buy and not self.slot1using :
             self.display_surface.blit(self.shop_slot1bought_text, self.shop_slot1bought_rect)
-        if self.slot2buy :
+            
+        if self.slot2buy and not self.slot2using :
             self.display_surface.blit(self.shop_slot2bought_text, self.shop_slot2bought_rect)
-        if self.slot3buy :
+            
+        if self.slot3buy and not self.slot3using :
             self.display_surface.blit(self.shop_slot3bought_text, self.shop_slot3bought_rect)
-        if self.slot4buy :
+            
+        if self.slot4buy and not self.slot4using :
             self.display_surface.blit(self.shop_slot4bought_text, self.shop_slot4bought_rect)
-                 
+            
+    def usingtext(self):
 
+        self.shoptext_color_slot1using = "white"
+        self.shoptext_color_slot2using = "white"
+        self.shoptext_color_slot3using = "white"
+        self.shoptext_color_slot4using = "white"
+
+        mouse_X, mouse_Y = pygame.mouse.get_pos()
+        
+        font = pygame.font.Font(None, 70)
+        self.shop_slot1using_text = font.render(f"USING", True, self.shoptext_color_slot1using)
+        self.shop_slot1using_rect = self.shop_slot1using_text.get_rect(
+            center = ( 300 , 330 )
+        )
+
+        font = pygame.font.Font(None, 70)
+        self.shop_slot2using_text = font.render(f"USING", True, self.shoptext_color_slot2using)
+        self.shop_slot2using_rect = self.shop_slot2using_text.get_rect(
+            center = ( 300 , 580 )
+        )
+
+        font = pygame.font.Font(None, 70)
+        self.shop_slot3using_text = font.render(f"USING", True, self.shoptext_color_slot3using)
+        self.shop_slot3using_rect = self.shop_slot3using_text.get_rect(
+            center = ( 720 , 340 )
+        )
+
+        font = pygame.font.Font(None, 70)
+        self.shop_slot4using_text = font.render(f"USING", True, self.shoptext_color_slot4using)
+        self.shop_slot4using_rect = self.shop_slot4_text.get_rect(
+            center = ( 800 , 580 )
+        )
+
+        self.mouse_alligned_shop_slot1using = self.shop_slot1using_rect.collidepoint((mouse_X, mouse_Y)) 
+        self.mouse_alligned_shop_slot2using = self.shop_slot2using_rect.collidepoint((mouse_X, mouse_Y)) 
+        self.mouse_alligned_shop_slot3using = self.shop_slot3using_rect.collidepoint((mouse_X, mouse_Y)) 
+        self.mouse_alligned_shop_slot4using = self.shop_slot4using_rect.collidepoint((mouse_X, mouse_Y)) 
+
+
+        self.shop_slot1using_text = font.render(f"USING", True, self.shoptext_color_slot1using)
+        self.shop_slot2using_text = font.render(f"USING", True, self.shoptext_color_slot2using)
+        self.shop_slot3using_text = font.render(f"USING", True, self.shoptext_color_slot3using)
+        self.shop_slot4using_text = font.render(f"USING", True, self.shoptext_color_slot4using)
+
+
+
+        if self.slot1using :
+            self.display_surface.blit(self.shop_slot1using_text, self.shop_slot1using_rect)
+            
+        if self.slot2using :
+            self.display_surface.blit(self.shop_slot2using_text, self.shop_slot2using_rect)
+            
+        if self.slot3using :
+            self.display_surface.blit(self.shop_slot3using_text, self.shop_slot3using_rect)
+            
+        if self.slot4using :
+            self.display_surface.blit(self.shop_slot4using_text, self.shop_slot4using_rect)
 
     def shoptexts(self):
 
@@ -211,14 +293,22 @@ class Shop():
             self.shoptext_color_slot4 = "white"
 
 
-        if self.mouse_alligned_shop_slot1 and self.clicking :
+        if self.mouse_alligned_shop_slot1 and self.clicking and not self.slot1buy:
             self.slot1buy = True
-        elif self.mouse_alligned_shop_slot2 and self.clicking :
+            self.stars -= 20
+            self.clicking = False
+        elif self.mouse_alligned_shop_slot2 and self.clicking and not  self.slot2buy:
             self.slot2buy = True
-        elif self.mouse_alligned_shop_slot3 and self.clicking :
+            self.stars -= 20
+            self.clicking = False
+        elif self.mouse_alligned_shop_slot3 and self.clicking and not  self.slot3buy:
             self.slot3buy = True
-        elif self.mouse_alligned_shop_slot4 and self.clicking :
+            self.stars -= 30
+            self.clicking = False
+        elif self.mouse_alligned_shop_slot4 and self.clicking and not  self.slot4buy:
             self.slot4buy = True
+            self.stars -= 30
+            self.clicking = False
 
 
         self.shop_slot1_text = font.render(f"BUY 20 stars", True, self.shoptext_color_slot1)
@@ -235,8 +325,7 @@ class Shop():
         if not self.slot4buy:
             self.display_surface.blit(self.shop_slot4_text, self.shop_slot4_rect)
 
-        
-         
+              
 
     def run(self):
         running = True
@@ -286,6 +375,7 @@ class Shop():
             self.show_shops_items()
             self.shoptexts()
             self.boughttext()
+            self.usingtext()
 
 
 

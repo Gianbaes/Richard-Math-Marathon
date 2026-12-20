@@ -2,3 +2,5 @@
 __pycache__/
 score.json
 savefile.json
+owned.json
+
