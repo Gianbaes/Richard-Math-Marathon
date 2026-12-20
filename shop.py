@@ -10,6 +10,30 @@ class Shop():
         pygame.display.set_caption("Shop Window")
         self.display_surface.fill ((15, 25, 60))
 
+
+
+        if not os.path.exists("owned.json") or os.path.getsize("owned.json") == 0:
+            with open("owned.json", "w") as f :  
+                    json.dump({"Slot1": 0, 
+                                "Slot1using" : True,
+                                "Slot2" : False, 
+                                "Slot2using" : False,
+                                "Slot3" : True, 
+                                "Slot3using" : True , 
+                                "Slot4" : False ,
+                                "Slot4using" : False
+                                }, f) 
+
+        if os.path.exists("savefile.json"):
+            with open("savefile.json", "r") as savedata :
+                    data = json.load(savedata)
+
+                    self.slot1buy = data["Slot1"]
+                    self.slot2buy = data["Slot2"]
+                    self.slot3buy = data["Slot3"]
+                    self.slot4buy = data["Slot4"]
+
+
         if not os.path.exists("savefile.json") or os.path.getsize("savefile.json") == 0:
             with open("savefile.json", "w") as f :  
                     json.dump({"HIGH_SCORE": 0, 
@@ -54,6 +78,80 @@ class Shop():
          self.display_surface.blit(self.shop_slot3, ( 630, 150 ))
          self.display_surface.blit(self.shop_slot4, ( 630, 400 ))
 
+    def boughttext(self):
+        self.shoptext_color_slot1bought = "white"
+        self.shoptext_color_slot2bought = "white"
+        self.shoptext_color_slot3bought = "white"
+        self.shoptext_color_slot4bought = "white"
+
+        mouse_X, mouse_Y = pygame.mouse.get_pos()
+        
+        font = pygame.font.Font(None, 70)
+        self.shop_slot1bought_text = font.render(f"USE", True, self.shoptext_color_slot1bought)
+        self.shop_slot1bought_rect = self.shop_slot1bought_text.get_rect(
+            center = ( 300 , 330 )
+        )
+
+        font = pygame.font.Font(None, 70)
+        self.shop_slot2bought_text = font.render(f"USE", True, self.shoptext_color_slot2bought)
+        self.shop_slot2bought_rect = self.shop_slot2bought_text.get_rect(
+            center = ( 300 , 580 )
+        )
+
+        font = pygame.font.Font(None, 70)
+        self.shop_slot3bought_text = font.render(f"USE", True, self.shoptext_color_slot3bought)
+        self.shop_slot3bought_rect = self.shop_slot3bought_text.get_rect(
+            center = ( 720 , 340 )
+        )
+
+        font = pygame.font.Font(None, 70)
+        self.shop_slot4bought_text = font.render(f"USE", True, self.shoptext_color_slot4bought)
+        self.shop_slot4bought_rect = self.shop_slot4_text.get_rect(
+            center = ( 800 , 580 )
+        )
+
+        self.mouse_alligned_shop_slot1bought = self.shop_slot1bought_rect.collidepoint((mouse_X, mouse_Y)) 
+        self.mouse_alligned_shop_slot2bought = self.shop_slot2bought_rect.collidepoint((mouse_X, mouse_Y)) 
+        self.mouse_alligned_shop_slot3bought = self.shop_slot3bought_rect.collidepoint((mouse_X, mouse_Y)) 
+        self.mouse_alligned_shop_slot4bought = self.shop_slot4bought_rect.collidepoint((mouse_X, mouse_Y)) 
+
+        if self.mouse_alligned_shop_slot1bought :
+            self.shoptext_color_slot1bought = "yellow"
+        else:
+            self.shoptext_color_slot1bought = "white"
+
+        if self.mouse_alligned_shop_slot2bought :
+            self.shoptext_color_slot2bought = "yellow"
+        else:
+            self.shoptext_color_slot2bought = "white"
+
+        if self.mouse_alligned_shop_slot3bought :
+            self.shoptext_color_slot3bought = "yellow"
+        else:
+            self.shoptext_color_slot3bought = "white"
+
+        if self.mouse_alligned_shop_slot4bought :
+            self.shoptext_color_slot4bought = "yellow"
+        else:
+            self.shoptext_color_slot4bought = "white"
+
+        self.shop_slot1bought_text = font.render(f"USE", True, self.shoptext_color_slot1bought)
+        self.shop_slot2bought_text = font.render(f"USE", True, self.shoptext_color_slot2bought)
+        self.shop_slot3bought_text = font.render(f"USE", True, self.shoptext_color_slot3bought)
+        self.shop_slot4bought_text = font.render(f"USE", True, self.shoptext_color_slot4bought)
+
+
+        if self.slot1buy :
+            self.display_surface.blit(self.shop_slot1bought_text, self.shop_slot1bought_rect)
+        if self.slot2buy :
+            self.display_surface.blit(self.shop_slot2bought_text, self.shop_slot2bought_rect)
+        if self.slot3buy :
+            self.display_surface.blit(self.shop_slot3bought_text, self.shop_slot3bought_rect)
+        if self.slot4buy :
+            self.display_surface.blit(self.shop_slot4bought_text, self.shop_slot4bought_rect)
+                 
+
+
     def shoptexts(self):
 
         self.shoptext_color_slot1 = "white"
@@ -64,35 +162,35 @@ class Shop():
         mouse_X, mouse_Y = pygame.mouse.get_pos()
         
         font = pygame.font.Font(None, 70)
-        self.shop_slot1_text = font.render(f"BUY", True, self.shoptext_color_slot1)
+        self.shop_slot1_text = font.render(f"BUY 20 stars", True, self.shoptext_color_slot1)
         self.shop_slot1_rect = self.shop_slot1_text.get_rect(
-            center = ( 320 , 330 )
+            center = ( 300 , 330 )
         )
 
         font = pygame.font.Font(None, 70)
-        self.shop_slot2_text = font.render(f"BUY", True, self.shoptext_color_slot2)
+        self.shop_slot2_text = font.render(f"BUY 20 stars", True, self.shoptext_color_slot2)
         self.shop_slot2_rect = self.shop_slot2_text.get_rect(
-            center = ( 320 , 580 )
+            center = ( 300 , 580 )
         )
 
         font = pygame.font.Font(None, 70)
-        self.shop_slot3_text = font.render(f"BUY", True, self.shoptext_color_slot3)
-        self.shop_slot3_rect = self.shop_slot1_text.get_rect(
+        self.shop_slot3_text = font.render(f"BUY 30 stars", True, self.shoptext_color_slot3)
+        self.shop_slot3_rect = self.shop_slot3_text.get_rect(
             center = ( 720 , 340 )
         )
 
         font = pygame.font.Font(None, 70)
-        self.shop_slot4_text = font.render(f"BUY", True, self.shoptext_color_slot4)
-        self.shop_slot4_rect = self.shop_slot2_text.get_rect(
+        self.shop_slot4_text = font.render(f"BUY 30 stars", True, self.shoptext_color_slot4)
+        self.shop_slot4_rect = self.shop_slot4_text.get_rect(
             center = ( 720 , 580 )
         )
 
-        self.mouse_alligned_shop_slot1_= self.shop_slot1_rect.collidepoint((mouse_X, mouse_Y)) 
+        self.mouse_alligned_shop_slot1 = self.shop_slot1_rect.collidepoint((mouse_X, mouse_Y)) 
         self.mouse_alligned_shop_slot2 = self.shop_slot2_rect.collidepoint((mouse_X, mouse_Y)) 
         self.mouse_alligned_shop_slot3 = self.shop_slot3_rect.collidepoint((mouse_X, mouse_Y)) 
         self.mouse_alligned_shop_slot4 = self.shop_slot4_rect.collidepoint((mouse_X, mouse_Y)) 
 
-        if self.mouse_alligned_shop_slot1_:
+        if self.mouse_alligned_shop_slot1 :
             self.shoptext_color_slot1 = "yellow"
         else:
             self.shoptext_color_slot1 = "white"
@@ -112,17 +210,32 @@ class Shop():
         else:
             self.shoptext_color_slot4 = "white"
 
-        self.shop_slot1_text = font.render(f"BUY", True, self.shoptext_color_slot1)
-        self.shop_slot2_text = font.render(f"BUY", True, self.shoptext_color_slot2)
-        self.shop_slot3_text = font.render(f"BUY", True, self.shoptext_color_slot3)
-        self.shop_slot4_text = font.render(f"BUY", True, self.shoptext_color_slot4)
+
+        if self.mouse_alligned_shop_slot1 and self.clicking :
+            self.slot1buy = True
+        elif self.mouse_alligned_shop_slot2 and self.clicking :
+            self.slot2buy = True
+        elif self.mouse_alligned_shop_slot3 and self.clicking :
+            self.slot3buy = True
+        elif self.mouse_alligned_shop_slot4 and self.clicking :
+            self.slot4buy = True
 
 
-        self.display_surface.blit(self.shop_slot1_text, self.shop_slot1_rect)
-        self.display_surface.blit(self.shop_slot2_text, self.shop_slot2_rect)
+        self.shop_slot1_text = font.render(f"BUY 20 stars", True, self.shoptext_color_slot1)
+        self.shop_slot2_text = font.render(f"BUY 20 stars", True, self.shoptext_color_slot2)
+        self.shop_slot3_text = font.render(f"BUY 30 stars", True, self.shoptext_color_slot3)
+        self.shop_slot4_text = font.render(f"BUY 30 stars", True, self.shoptext_color_slot4)
 
-        self.display_surface.blit(self.shop_slot3_text, self.shop_slot3_rect)
-        self.display_surface.blit(self.shop_slot4_text, self.shop_slot4_rect)
+        if not self.slot1buy: 
+            self.display_surface.blit(self.shop_slot1_text, self.shop_slot1_rect)
+        if not self.slot2buy:
+            self.display_surface.blit(self.shop_slot2_text, self.shop_slot2_rect)
+        if not self.slot3buy:
+            self.display_surface.blit(self.shop_slot3_text, self.shop_slot3_rect)
+        if not self.slot4buy:
+            self.display_surface.blit(self.shop_slot4_text, self.shop_slot4_rect)
+
+        
          
 
     def run(self):
@@ -172,6 +285,7 @@ class Shop():
 
             self.show_shops_items()
             self.shoptexts()
+            self.boughttext()
 
 
 
