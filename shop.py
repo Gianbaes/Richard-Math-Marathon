@@ -10,6 +10,17 @@ class Shop():
         pygame.display.set_caption("Shop Window")
         self.display_surface.fill ((15, 25, 60))
 
+        self.clock = pygame.time.Clock()
+
+        self.stars20fade = False 
+        self.stars20time =  0
+        self.stars20_y = 40
+
+
+        self.stars30fade = False 
+        self.stars30time =  0
+        self.stars30_y = 40
+
 
 
         if not os.path.exists("owned.json") or os.path.getsize("owned.json") == 0:
@@ -296,21 +307,41 @@ class Shop():
         if self.mouse_alligned_shop_slot1 and self.clicking and not self.slot1buy and self.stars >= 20 :
             
             self.stars -= 20
+
+            self.stars20fade = True
+            self.stars20time = 1
+            self.stars20_y = 40
+
             self.slot1buy = True
             self.clicking = False
         elif self.mouse_alligned_shop_slot2 and self.clicking and not  self.slot2buy and self.stars >= 20 :
             
             self.stars -= 20
+
+            self.stars20fade = True
+            self.stars20time = 1
+            self.stars20_y = 40
+
             self.slot2buy = True
             self.clicking = False
         elif self.mouse_alligned_shop_slot3 and self.clicking and not  self.slot3buy and self.stars >= 30 :
             
             self.stars -= 30
+
+            self.stars30fade = True
+            self.stars30time = 1
+            self.stars30_y = 40
+
             self.slot3buy = True
             self.clicking = False
         elif self.mouse_alligned_shop_slot4 and self.clicking and not  self.slot4buy and self.stars >= 30 :
             
             self.stars -= 30
+
+            self.stars30fade = True
+            self.stars30time = 1
+            self.stars30_y = 40
+
             self.slot4buy = True
             self.clicking = False
 
@@ -351,6 +382,8 @@ class Shop():
                     if event.button == 1:
                             self.clicking = False  
 
+            dt = self.clock.tick() / 1000
+
             mouse_X, mouse_Y = pygame.mouse.get_pos()
 
             font = pygame.font.Font(None, 50)
@@ -380,6 +413,31 @@ class Shop():
             self.shoptexts()
             self.boughttext()
             self.usingtext()
+
+
+            if self.stars20time > 0 :
+               
+                self.stars20time -= dt
+
+                font = pygame.font.Font(None, 50)
+                stars20 = font.render("-20", True, "Yellow")
+
+                stars20.set_alpha(int(255 * (self.stars20time)))
+
+                self.display_surface.blit(stars20, (1150, self.stars20_y))
+
+            if self.stars30time > 0 :
+            
+                self.stars30time -= dt
+
+                font = pygame.font.Font(None, 50)
+                stars30 = font.render("-30", True, "Yellow")
+
+                stars30.set_alpha(int(255 * (self.stars30time)))
+
+                self.display_surface.blit(stars30, (1150, self.stars30_y) )
+
+
 
             with open("owned.json", "r") as owned :
                 data = json.load(owned)
