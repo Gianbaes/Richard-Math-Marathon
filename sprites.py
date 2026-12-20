@@ -22,9 +22,7 @@ class Player(pygame.sprite.Sprite):
         if os.path.exists("owned.json"):
             with open("owned.json", "r") as owned :
                     data = json.load(owned)
-
-                    self.slot1using = data["Slot1using"]
-                    self.slot2using = data["Slot2using"]
+                    
                     self.slot3using = data["Slot3using"]
                     self.slot4using = data["Slot4using"]
 

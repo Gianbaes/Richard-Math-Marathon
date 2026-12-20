@@ -113,6 +113,29 @@ class Game:
         self.richard = Richard((WINDOW_WIDTH//2 + 500, WINDOW_HEIGHT//2 + 50), [])
         self.formula = (self.richard.rect.x, self.richard.rect.y)
 
+        if not os.path.exists("owned.json") or os.path.getsize("owned.json") == 0:
+            with open("owned.json", "w") as f :  
+                    json.dump({ 
+                                "Slot1": True, 
+                                "Slot1using" : True,
+                                "Slot2" : False, 
+                                "Slot2using" : False,
+                                "Slot3" : True, 
+                                "Slot3using" : True , 
+                                "Slot4" : False ,
+                                "Slot4using" : False
+
+                                }, f) 
+
+        if os.path.exists("owned.json"):
+            with open("owned.json", "r") as owned :
+                    data = json.load(owned)
+
+                    self.slot1using = data["Slot1using"]
+                    self.slot2using = data["Slot2using"]
+
+
+
         if not os.path.exists("savefile.json") or os.path.getsize("savefile.json") == 0:
             with open("savefile.json", "w") as f :  
                     json.dump({"HIGH_SCORE": 0, 
@@ -149,9 +172,21 @@ class Game:
 #=============SETUPS=================================================
               
     def setup(self):
-            
 
-        self.bg = pygame.image.load(os.path.join(BASE_DIR, 'data', 'images', 'Background.png')).convert_alpha()
+        if self.slot1using and not self.slot2using :
+            self.choosedbg = 0
+        elif self.slot2using and not self.slot1using:
+            self.choosedbg = 1
+            
+        
+        self.backgfile =[ 
+                            'Background.png',
+                            'Cloudnightbg.png'        
+                        ]
+                    
+        self.backg = self.backgfile[self.choosedbg]   
+
+        self.bg = pygame.image.load(os.path.join(BASE_DIR, 'data', 'images', self.backg)).convert_alpha()
         self.bg = pygame.transform.scale(self.bg,(WINDOW_WIDTH, WINDOW_HEIGHT))
 
         self.midg = pygame.image.load(os.path.join(BASE_DIR, 'data', 'images', 'Midground.png')).convert_alpha()

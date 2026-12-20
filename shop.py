@@ -395,6 +395,16 @@ class Shop():
 
 
 
+            with open("savefile.json", "r") as savedata :
+                data = json.load(savedata)
+
+            data["STARS"] = self.stars
+
+            with open("savefile.json", "w") as savedata :
+                json.dump(data, savedata , indent = 4)
+
+
+
             if mouse_alligned_BACKbutton and self.clicking == True :
                 from main import Menu
                 pygame.quit
