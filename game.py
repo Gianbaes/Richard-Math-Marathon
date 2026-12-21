@@ -325,8 +325,14 @@ class Game:
         
 
         for i in range(random.randint(1, 1)):
-            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 1, 6 , 0.5 , 0.5 , 1 , 0.5 ,0.5 ]) [0] #percentage (note lso change NextRdEL)
-
+            if self.difficulty == "Easy":
+                self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 2,1,1,2,2,1,1 ]) [0] #percentage (note lso change NextRdEL)
+            elif self.difficulty == "Medium":
+                self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 1, 6 , 0.5 , 0.5 , 1 , 0.5 ,0.5 ]) [0] #percentage (note lso change NextRdEL)
+            elif self.difficulty == "Hard":
+                self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 0.50, 8, 0.25, 0.25, 0.25, 0.50, 0.25 ]) [0] #percentage (note lso change NextRdEL)
+            
+            
             self.RdEL_list.append({"type": self.TheRdEL,
                                     "x": 1100 + (i * 50),
                                     "y": 400 - (i ),
@@ -1455,7 +1461,6 @@ class Game:
                 self.nextRdEL(RdEL)
 
 
-
     def nextquest(self):
         self.setup()
         self.formula = (self.richard.rect.x, self.richard.rect.y)
@@ -1472,8 +1477,13 @@ class Game:
         self.questionsfunc()
 
     def nextRdEL(self, RdEL):
-        self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 1, 6 , 0.5 , 0.5 , 1 , 0.5 ,0.5 ]) [0]
-
+        if self.difficulty == "Easy":
+            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 2,1,1,2,2,1,1 ]) [0] #percentage (note lso change NextRdEL)
+        elif self.difficulty == "Medium":
+            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 1, 6 , 0.5 , 0.5 , 1 , 0.5 ,0.5 ]) [0] #percentage (note lso change NextRdEL)
+        elif self.difficulty == "Hard":
+            self.TheRdEL = random.choices(list(self.RdEL.keys()), weights = [ 0.50, 8, 0.25, 0.25, 0.25, 0.50, 0.25 ]) [0] #percentage (note lso change NextRdEL)
+                    
         RdEL["type"] = self.TheRdEL #use the new element fro the line above
             
         RdEL["x"] = 1300 # for setting pos bck
