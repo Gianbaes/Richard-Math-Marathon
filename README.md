@@ -1,5 +1,6 @@
 # Richard's Math Marathon:
 [text](main.py) ![text](data/images/preview.png) ![text](data/images/preview2.png) ![text](data/images/preview3.png) ![text](data/images/preview4.png) ![text](data/images/preview5.png)
+![alt text](data/images/preview6.png)![alt text](data/images/preview7.png) 
 
 # Why I made this game:
 A dedication for a teacher, who teaches maths and statistics. This game earns to give the player an experience with quiz like mechanics to better their skills. A player will be given a time before a question thrown by Sir Richard approaches the player, in that time he is presented 3 choices, he must find the correct answer before then to survive the marathon.
@@ -36,6 +37,8 @@ Practice mode
 No Time limit
 No score
 Casual gamemode
+
+== If run out of lives, Continue but cost stars (10 stars), gives 1 live
 
 
 
@@ -172,7 +175,7 @@ Week 9 :
 
  -  Display the keybinds on the upper right of the button choices with small text 
 
- -  If run out of lives, Continue but cost stars (5 stars), gives 1 live
+ -  If run out of lives, Continue but cost stars (10 stars), gives 1 live
 
 Road Elements:
  -  Black heart = Instant death potion RdEL
