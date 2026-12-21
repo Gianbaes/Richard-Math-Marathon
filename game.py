@@ -294,8 +294,14 @@ class Game:
             "car_b" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'obstacle', 'blue_car.png')).convert_alpha(), (175, 100)),
             "cone"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'obstacle', 'cone.png')).convert_alpha(),  (50, 100))
         }
+        if self.difficulty == "Easy" :
+            self.theobstacle = random.choices(list(self.obstacle.keys()), weights = [1,1,8]) [0] #random obsta
 
-        self.theobstacle = random.choices(list(self.obstacle.keys()), weights = [2,2,6]) [0] #random obsta
+        elif self.difficulty == "Medium" :
+            self.theobstacle = random.choices(list(self.obstacle.keys()), weights = [2,2,6]) [0] #random obsta
+
+        elif self.difficulty == "Hard" :
+            self.theobstacle = random.choices(list(self.obstacle.keys()), weights = [3,3,4]) [0] #random obsta
 
         self.obstaclerect = self.obstacle[self.theobstacle].get_rect()
         self.obstaclerect.topleft = (self.obstacle_pos[0] + 10, self.obstacle_pos[1] + 30)
@@ -1484,7 +1490,14 @@ class Game:
         self.loadingRdEL()    
         
     def nextobstacle(self):
-        self.theobstacle = random.choice(list(self.obstacle.keys()))
+        if self.difficulty == "Easy" :
+            self.theobstacle = random.choices(list(self.obstacle.keys()), weights = [1,1,8]) [0] #random obsta
+
+        elif self.difficulty == "Medium" :
+            self.theobstacle = random.choices(list(self.obstacle.keys()), weights = [2,2,6]) [0] #random obsta
+
+        elif self.difficulty == "Hard" :
+            self.theobstacle = random.choices(list(self.obstacle.keys()), weights = [3,3,4]) [0] #random obsta
     
         self.obstacle_pos = (1300, 400)
         self.obstacle_ENDpos = (-200, 400)
